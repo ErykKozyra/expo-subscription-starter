@@ -19,13 +19,16 @@ for (const device of devices) {
       stdio: 'inherit',
     });
     const out = path.join(root, 'store', 'screenshots', language, device.replace(/\s+/g, '-'));
+    fs.rmSync(out, { recursive: true, force: true }); // no files left over from an earlier set
     fs.mkdirSync(out, { recursive: true });
     const results = path.join(root, '.e2e', 'results');
     for (const dir of fs.readdirSync(results)) {
       const shots = path.join(results, dir, 'attempt-1', 'screenshots');
       if (!fs.existsSync(shots)) continue;
-      for (const file of fs.readdirSync(shots)) fs.copyFileSync(path.join(shots, file), path.join(out, file));
+      // e2e prefixes the capture order (001-); the label alone (01-onboarding) sets the store order.
+      for (const file of fs.readdirSync(shots)) fs.copyFileSync(path.join(shots, file), path.join(out, file.replace(/^\d+-/, '')));
     }
     console.log(`${language} on ${device}: ${fs.readdirSync(out).length} screenshots in ${path.relative(root, out)}`);
   }
+  execFileSync('xcrun', ['simctl', 'status_bar', device, 'clear']); // the test set a fixed 9:41 status bar
 }
