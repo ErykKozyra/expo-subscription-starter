@@ -7,6 +7,12 @@ An open source Expo starter for subscription apps, with the store-review paperwo
 [![Expo SDK 58](https://img.shields.io/badge/Expo%20SDK-58-000020.svg)](https://docs.expo.dev/versions/v58.0.0/)
 
 <p>
+  <a href="https://erykkozyra.github.io/expo-subscription-starter/">
+    <img src="site/public/og.png" width="100%" alt="The Expo starter that does the paperwork: the paywall screen in a phone frame, with paper cards for the privacy policy and the store listing that carry green check seals" />
+  </a>
+</p>
+
+<p>
   <img src="docs/media/screenshots/en/01-onboarding.png" width="180" alt="Onboarding screen" />
   <img src="docs/media/screenshots/en/02-onboarding-question.png" width="180" alt="Onboarding question" />
   <img src="docs/media/screenshots/en/03-paywall.png" width="180" alt="Paywall with plans, renewal terms and legal links" />
