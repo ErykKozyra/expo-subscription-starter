@@ -139,7 +139,7 @@ const shots = [...new Set([...page.matchAll(/data-shot="([^"]+)"/g)].map((match)
 const local = [
   ...[...html.matchAll(/(?:src|href)="(?!https?:|#|\.\/|data:)([^"]+)"/g)].map((match) => match[1]),
   ...[...style.matchAll(/url\('(?!data:)([^')]+)'\)/g)].map((match) => match[1]),
-  ...codes.flatMap((code) => shots.map((shot) => `screenshots/${code}/${shot}.png`)),
+  ...codes.flatMap((code) => shots.map((shot) => `screenshots/${code}/${shot}.webp`)),
   'og.png',
 ];
 const missing = [...new Set(local)].filter((file) => !fs.existsSync(path.join(out, file)));
