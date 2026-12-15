@@ -138,7 +138,7 @@ fs.writeFileSync(
 const shots = [...new Set([...page.matchAll(/data-shot="([^"]+)"/g)].map((match) => match[1]))];
 const local = [
   ...[...html.matchAll(/(?:src|href)="(?!https?:|#|\.\/|data:)([^"]+)"/g)].map((match) => match[1]),
-  ...[...style.matchAll(/url\('([^')]+)'\)/g)].map((match) => match[1]),
+  ...[...style.matchAll(/url\('(?!data:)([^')]+)'\)/g)].map((match) => match[1]),
   ...codes.flatMap((code) => shots.map((shot) => `screenshots/${code}/${shot}.png`)),
   'og.png',
 ];

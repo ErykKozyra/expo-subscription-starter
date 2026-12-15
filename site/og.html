@@ -20,91 +20,225 @@
         margin: 0;
       }
       body {
-        display: grid;
-        grid-template: 640px / 1fr 440px;
+        position: relative;
         width: 1280px;
         height: 640px;
         overflow: hidden;
-        background: #e9e5dc;
-        color: #241a15;
+        background:
+          radial-gradient(46% 60% at 6% 0%, #bdf3dc 0%, transparent 72%),
+          radial-gradient(40% 60% at 60% 0%, #c4e4ff 0%, transparent 76%),
+          radial-gradient(40% 50% at 30% 100%, #ddd3ff 0%, transparent 72%), linear-gradient(180deg, #d9eeff 0%, #eef8ff 100%);
+        color: #0b1c2c;
         font-family: 'Albert Sans', sans-serif;
         -webkit-font-smoothing: antialiased;
       }
       .text {
+        position: absolute;
+        inset: 0 420px 0 0;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 56px 40px 56px 64px;
+        padding: 52px 0 52px 64px;
       }
       .mark {
         display: flex;
         align-items: center;
         gap: 14px;
         font-size: 28px;
-        font-weight: 600;
+        font-weight: 650;
         letter-spacing: -0.02em;
       }
       .mark svg {
-        width: 40px;
-        height: 40px;
+        width: 42px;
+        height: 42px;
       }
       h1 {
-        font-size: 80px;
-        font-weight: 600;
+        font-size: 74px;
+        font-weight: 700;
         line-height: 0.98;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.045em;
+        white-space: nowrap;
+      }
+      h1 span {
+        display: block;
+        padding-bottom: 0.14em;
+        background: linear-gradient(92deg, #046a34 0%, #0a6577 52%, #4338ca 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
       p {
-        margin-top: 20px;
+        margin-top: 12px;
         font-size: 28px;
         white-space: nowrap;
-        font-weight: 500;
+        font-weight: 550;
         line-height: 1.25;
         letter-spacing: -0.015em;
+        color: #2c3d51;
       }
-      pre {
+      ul {
         display: flex;
-        gap: 28px;
+        gap: 12px;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px 10px 12px;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.85);
+        box-shadow: 0 8px 20px -8px rgb(11 28 44 / 0.3);
         font:
           500 22px 'Geist Mono',
           monospace;
       }
-      pre b {
+      li svg {
+        width: 28px;
+        height: 28px;
         color: #1e7f4f;
-        font-family: Menlo, monospace;
       }
-      .stage {
-        display: flex;
-        justify-content: center;
-        padding-top: 52px;
-        background: #1e7f4f;
-        overflow: hidden;
+      .panel {
+        position: absolute;
+        top: 96px;
+        right: 20px;
+        bottom: -40px;
+        width: 410px;
+        border-radius: 48px;
+        background:
+          radial-gradient(60% 80% at 10% 8%, #9fdcff 0%, transparent 60%),
+          radial-gradient(50% 72% at 94% 6%, #b9a8ff 0%, transparent 62%),
+          radial-gradient(70% 70% at 84% 100%, #58dfae 0%, transparent 60%),
+          linear-gradient(160deg, #4ba6ff 0%, #5cc4f2 46%, #46cf9d 100%);
+        box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.55);
       }
       .phone {
-        width: 316px;
-        height: 700px;
-        padding: 11px;
+        position: absolute;
+        top: 44px;
+        right: 72px;
+        width: 308px;
+        padding: 12px;
         border-radius: 52px;
-        background: #17110d;
+        background: linear-gradient(
+          135deg,
+          #fbfcfd 0%,
+          #c9cdd4 12%,
+          #8c929c 28%,
+          #eceef1 46%,
+          #99a0aa 64%,
+          #d5d9df 82%,
+          #f5f6f8 100%
+        );
+        box-shadow:
+          inset 0 0 0 2px rgb(70 76 88 / 0.5),
+          0 40px 70px -20px rgb(11 28 44 / 0.55);
+      }
+      .phone::before {
+        content: '';
+        position: absolute;
+        inset: 4px;
+        border-radius: 48px;
+        background: #05070a;
       }
       .phone div {
-        height: 100%;
-        border-radius: 41px;
+        position: relative;
+        height: 620px;
+        border-radius: 40px;
         background: #fff;
         overflow: hidden;
+      }
+      .phone div::after {
+        content: '';
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        width: 84px;
+        height: 25px;
+        margin-left: -42px;
+        border-radius: 13px;
+        background: #000;
       }
       .phone img {
         display: block;
         width: 102%;
         margin-left: -1%;
       }
+      .paper {
+        position: absolute;
+        width: 176px;
+        padding: 16px 16px 58px;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow:
+          0 2px 3px rgb(11 28 44 / 0.1),
+          0 22px 30px -8px rgb(30 80 130 / 0.4);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .paper small {
+        display: block;
+        margin-bottom: 12px;
+        color: #51627a;
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+      .paper i {
+        display: block;
+        height: 7px;
+        margin-top: 7px;
+        border-radius: 4px;
+        background: #e3e9f0;
+      }
+      .paper svg {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 40px;
+        height: 40px;
+        color: #1e7f4f;
+      }
+      .a {
+        top: 372px;
+        right: 322px;
+        transform: rotate(-8deg);
+      }
+      .b {
+        top: 150px;
+        right: 8px;
+        transform: rotate(7deg);
+      }
     </style>
   </head>
   <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="seal" viewBox="0 0 40 40">
+        <circle
+          cx="20"
+          cy="20"
+          r="15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="7"
+          stroke-dasharray="0.1 5.79"
+          stroke-linecap="round"
+        />
+        <circle cx="20" cy="20" r="15.5" fill="currentColor" />
+        <path
+          d="M12.5 20.5l5 5 10-11"
+          fill="none"
+          stroke="#fff"
+          stroke-width="3.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
     <div class="text">
       <div class="mark">
         <svg viewBox="0 0 26 26" aria-hidden="true">
-          <rect width="26" height="26" rx="5" fill="#1e7f4f" />
+          <rect width="26" height="26" rx="7" fill="#1e7f4f" />
           <path
             d="M7 13.5l4.2 4.2L19.5 9"
             fill="none"
@@ -117,15 +251,32 @@
         expo-subscription-starter
       </div>
       <div>
-        <h1>The open source Expo starter for subscription apps</h1>
-        <p>Store-review paperwork wired in and checked by code.</p>
+        <h1>The Expo starter that <span>does the paperwork.</span></h1>
+        <p>Open source, for subscription apps. Checked by code.</p>
       </div>
-      <pre><span><b>✓</b> pnpm check</span><span><b>✓</b> 8 languages</span><span><b>✓</b> MIT</span></pre>
+      <ul>
+        <li>
+          <svg><use href="#seal" /></svg>pnpm check
+        </li>
+        <li>
+          <svg><use href="#seal" /></svg>8 languages
+        </li>
+        <li>
+          <svg><use href="#seal" /></svg>MIT
+        </li>
+      </ul>
     </div>
-    <div class="stage">
-      <div class="phone">
-        <div><img src="../docs/media/screenshots/en/03-paywall.png" alt="" /></div>
-      </div>
+    <div class="panel"></div>
+    <div class="phone">
+      <div><img src="../docs/media/screenshots/en/03-paywall.png" alt="" /></div>
+    </div>
+    <div class="paper a">
+      Privacy policy<small>8 languages</small><i></i><i style="width: 86%"></i><i style="width: 62%"></i>
+      <svg><use href="#seal" /></svg>
+    </div>
+    <div class="paper b">
+      Store listing<small>13 store locales</small><i></i><i style="width: 70%"></i>
+      <svg><use href="#seal" /></svg>
     </div>
   </body>
 </html>
