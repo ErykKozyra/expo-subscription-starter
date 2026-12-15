@@ -2,22 +2,25 @@
 
 An open source Expo starter for subscription apps, with the store-review paperwork wired in and checked by code.
 
+- **iOS first.** Everything here is built and tested for the App Store. Android builds are not tested yet.
+- **Ready for coding agents.** `AGENTS.md`, seven skills and an MCP server give an agent the rules and the commands to check its own work.
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![check](https://github.com/ErykKozyra/expo-subscription-starter/actions/workflows/check.yml/badge.svg)](https://github.com/ErykKozyra/expo-subscription-starter/actions/workflows/check.yml)
 [![Expo SDK 58](https://img.shields.io/badge/Expo%20SDK-58-000020.svg)](https://docs.expo.dev/versions/v58.0.0/)
 
 <p>
   <a href="https://erykkozyra.github.io/expo-subscription-starter/">
-    <img src="site/public/og.png" width="100%" alt="The Expo starter that does the paperwork: the paywall screen in a phone frame, with paper cards for the privacy policy and the store listing that carry green check seals" />
+    <img src="docs/media/banner.webp" width="100%" alt="The Expo starter that does the paperwork: the paywall screen in a phone frame, with paper cards for the privacy policy and the store listing that carry green check seals" />
   </a>
 </p>
 
 <p>
-  <img src="docs/media/screenshots/en/01-onboarding.png" width="180" alt="Onboarding screen" />
-  <img src="docs/media/screenshots/en/02-onboarding-question.png" width="180" alt="Onboarding question" />
-  <img src="docs/media/screenshots/en/03-paywall.png" width="180" alt="Paywall with plans, renewal terms and legal links" />
-  <img src="docs/media/screenshots/en/04-home.png" width="180" alt="Home screen" />
-  <img src="docs/media/screenshots/en/05-settings.png" width="180" alt="Settings screen" />
+  <img src="docs/media/screenshots/en/01-onboarding.webp" width="180" alt="Onboarding screen" />
+  <img src="docs/media/screenshots/en/02-onboarding-question.webp" width="180" alt="Onboarding question" />
+  <img src="docs/media/screenshots/en/03-paywall.webp" width="180" alt="Paywall with plans, renewal terms and legal links" />
+  <img src="docs/media/screenshots/en/04-home.webp" width="180" alt="Home screen" />
+  <img src="docs/media/screenshots/en/05-settings.webp" width="180" alt="Settings screen" />
 </p>
 
 Website: https://erykkozyra.github.io/expo-subscription-starter/
