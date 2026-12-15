@@ -1,0 +1,322 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "version": "1.0.0",
+    "info": {
+      "en-US": {
+        "title": "Project Starter",
+        "subtitle": "Organize your day, privately",
+        "description": "Project Starter is a calm, private place to organize your day.\n\nEverything you create stays on your device. There is no account to create and nothing to sign up for.\n\n• Works offline once set up\n• Available in 8 languages\n• Light and dark appearance\n• Export and import your data at any time\n\nThe yearly plan starts with a 7-day free trial. The subscription renews automatically at the price shown in the app, until you cancel it at least 24 hours before the end of the current period in your Apple ID settings.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://example.com/project-starter/en/privacy/",
+        "keywords": [
+          "planner",
+          "tasks",
+          "checklist",
+          "productivity",
+          "focus",
+          "routine",
+          "habits",
+          "notes",
+          "offline",
+          "daily",
+          "focus time"
+        ],
+        "promoText": "Your content stays on your device. Try the yearly plan free for 7 days, or choose the monthly plan.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/en/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/en/privacy/"
+      },
+      "en-GB": {
+        "title": "Project Starter",
+        "subtitle": "Organise your day, privately",
+        "description": "Project Starter is a calm, private place to organize your day.\n\nEverything you create stays on your device. There is no account to create and nothing to sign up for.\n\n• Works offline once set up\n• Available in 8 languages\n• Light and dark appearance\n• Export and import your data at any time\n\nThe yearly plan starts with a 7-day free trial. The subscription renews automatically at the price shown in the app, until you cancel it at least 24 hours before the end of the current period in your Apple ID settings.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://example.com/project-starter/en/privacy/",
+        "keywords": [
+          "organiser",
+          "diary",
+          "schedule",
+          "reminders",
+          "tidy",
+          "to-do",
+          "lists",
+          "goals",
+          "journal",
+          "timetable",
+          "week",
+          "calendar"
+        ],
+        "promoText": "Your content stays on your device. Try the yearly plan free for 7 days, or choose the monthly plan.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/en/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/en/privacy/"
+      },
+      "en-AU": {
+        "title": "Project Starter",
+        "subtitle": "Organise your day, privately",
+        "description": "Project Starter is a calm, private place to organize your day.\n\nEverything you create stays on your device. There is no account to create and nothing to sign up for.\n\n• Works offline once set up\n• Available in 8 languages\n• Light and dark appearance\n• Export and import your data at any time\n\nThe yearly plan starts with a 7-day free trial. The subscription renews automatically at the price shown in the app, until you cancel it at least 24 hours before the end of the current period in your Apple ID settings.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://example.com/project-starter/en/privacy/",
+        "keywords": [
+          "workflow",
+          "priorities",
+          "notebook",
+          "personal",
+          "simple",
+          "minimal",
+          "declutter",
+          "agenda",
+          "track",
+          "plan",
+          "mindful",
+          "calm"
+        ],
+        "promoText": "Your content stays on your device. Try the yearly plan free for 7 days, or choose the monthly plan.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/en/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/en/privacy/"
+      },
+      "en-CA": {
+        "title": "Project Starter",
+        "subtitle": "Organize your day, privately",
+        "description": "Project Starter is a calm, private place to organize your day.\n\nEverything you create stays on your device. There is no account to create and nothing to sign up for.\n\n• Works offline once set up\n• Available in 8 languages\n• Light and dark appearance\n• Export and import your data at any time\n\nThe yearly plan starts with a 7-day free trial. The subscription renews automatically at the price shown in the app, until you cancel it at least 24 hours before the end of the current period in your Apple ID settings.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://example.com/project-starter/en/privacy/",
+        "keywords": [
+          "manager",
+          "tracker",
+          "daily planner",
+          "reminder",
+          "list maker",
+          "time",
+          "study",
+          "work",
+          "home",
+          "family",
+          "budget",
+          "secure"
+        ],
+        "promoText": "Your content stays on your device. Try the yearly plan free for 7 days, or choose the monthly plan.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/en/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/en/privacy/"
+      },
+      "de-DE": {
+        "title": "Project Starter",
+        "subtitle": "Den Tag privat organisieren",
+        "description": "Project Starter ist ein ruhiger, privater Ort, um deinen Tag zu organisieren.\n\nAlles, was du erstellst, bleibt auf deinem Gerät. Du brauchst kein Konto und musst dich nirgends anmelden.\n\n• Funktioniert offline, sobald eingerichtet\n• In 8 Sprachen verfügbar\n• Helles und dunkles Erscheinungsbild\n• Daten jederzeit exportieren und importieren\n\nDas Jahresabo beginnt mit 7 Tagen kostenlos. Das Abo verlängert sich automatisch zum in der App angezeigten Preis, bis du es mindestens 24 Stunden vor Ende des laufenden Zeitraums in den Einstellungen deiner Apple-ID kündigst.\n\nNutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nDatenschutzerklärung: https://example.com/project-starter/de/privacy/",
+        "keywords": [
+          "ordnung",
+          "planer",
+          "aufgaben",
+          "checkliste",
+          "produktivität",
+          "fokus",
+          "routine",
+          "gewohnheiten",
+          "notizen",
+          "offline"
+        ],
+        "promoText": "Deine Inhalte bleiben auf deinem Gerät. Teste das Jahresabo 7 Tage kostenlos oder wähle das Monatsabo.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/de/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/de/privacy/"
+      },
+      "fr-FR": {
+        "title": "Project Starter",
+        "subtitle": "Organisez votre journée",
+        "description": "Project Starter est un endroit calme et privé pour organiser votre journée.\n\nTout ce que vous créez reste sur votre appareil. Aucun compte à créer, aucune inscription.\n\n• Fonctionne hors ligne une fois configurée\n• Disponible en 8 langues\n• Apparence claire et sombre\n• Exportez et importez vos données à tout moment\n\nL'abonnement annuel commence par 7 jours d'essai gratuit. L'abonnement se renouvelle automatiquement au prix indiqué dans l'application, jusqu'à ce que vous l'annuliez au moins 24 heures avant la fin de la période en cours dans les réglages de votre identifiant Apple.\n\nConditions d'utilisation: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolitique de confidentialité: https://example.com/project-starter/fr/privacy/",
+        "keywords": [
+          "organiser",
+          "agenda",
+          "tâches",
+          "liste",
+          "productivité",
+          "concentration",
+          "routine",
+          "habitudes",
+          "notes",
+          "hors ligne",
+          "privé"
+        ],
+        "promoText": "Votre contenu reste sur votre appareil. Essayez l'abonnement annuel 7 jours gratuitement ou choisissez le mensuel.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/fr/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/fr/privacy/"
+      },
+      "fr-CA": {
+        "title": "Project Starter",
+        "subtitle": "Organisez votre journée",
+        "description": "Project Starter est un endroit calme et privé pour organiser votre journée.\n\nTout ce que vous créez reste sur votre appareil. Aucun compte à créer, aucune inscription.\n\n• Fonctionne hors ligne une fois configurée\n• Disponible en 8 langues\n• Apparence claire et sombre\n• Exportez et importez vos données à tout moment\n\nL'abonnement annuel commence par 7 jours d'essai gratuit. L'abonnement se renouvelle automatiquement au prix indiqué dans l'application, jusqu'à ce que vous l'annuliez au moins 24 heures avant la fin de la période en cours dans les réglages de votre identifiant Apple.\n\nConditions d'utilisation: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolitique de confidentialité: https://example.com/project-starter/fr/privacy/",
+        "keywords": [
+          "planificateur",
+          "rappels",
+          "horaire",
+          "objectifs",
+          "journal",
+          "semaine",
+          "calendrier",
+          "équilibre",
+          "simple",
+          "quotidien"
+        ],
+        "promoText": "Votre contenu reste sur votre appareil. Essayez l'abonnement annuel 7 jours gratuitement ou choisissez le mensuel.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/fr/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/fr/privacy/"
+      },
+      "es-ES": {
+        "title": "Project Starter",
+        "subtitle": "Organiza tu día en privado",
+        "description": "Project Starter es un lugar tranquilo y privado para organizar tu día.\n\nTodo lo que creas se queda en tu dispositivo. No necesitas crear una cuenta ni registrarte.\n\n• Funciona sin conexión una vez configurada\n• Disponible en 8 idiomas\n• Aspecto claro y oscuro\n• Exporta e importa tus datos cuando quieras\n\nEl plan anual empieza con 7 días de prueba gratis. La suscripción se renueva automáticamente al precio que se muestra en la aplicación, hasta que la canceles al menos 24 horas antes de que termine el periodo en curso, en los ajustes de tu ID de Apple.\n\nTérminos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolítica de privacidad: https://example.com/project-starter/es/privacy/",
+        "keywords": [
+          "organizar",
+          "agenda",
+          "tareas",
+          "lista",
+          "productividad",
+          "enfoque",
+          "rutina",
+          "hábitos",
+          "notas",
+          "sin conexión",
+          "privado"
+        ],
+        "promoText": "Tu contenido se queda en tu dispositivo. Prueba el plan anual 7 días gratis o elige el plan mensual.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/es/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/es/privacy/"
+      },
+      "es-MX": {
+        "title": "Project Starter",
+        "subtitle": "Organiza tu día en privado",
+        "description": "Project Starter es un lugar tranquilo y privado para organizar tu día.\n\nTodo lo que creas se queda en tu dispositivo. No necesitas crear una cuenta ni registrarte.\n\n• Funciona sin conexión una vez configurada\n• Disponible en 8 idiomas\n• Aspecto claro y oscuro\n• Exporta e importa tus datos cuando quieras\n\nEl plan anual empieza con 7 días de prueba gratis. La suscripción se renueva automáticamente al precio que se muestra en la aplicación, hasta que la canceles al menos 24 horas antes de que termine el periodo en curso, en los ajustes de tu ID de Apple.\n\nTérminos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolítica de privacidad: https://example.com/project-starter/es/privacy/",
+        "keywords": [
+          "planeador",
+          "recordatorios",
+          "horario",
+          "metas",
+          "diario",
+          "semana",
+          "calendario",
+          "pendientes",
+          "simple",
+          "minimalista",
+          "hogar"
+        ],
+        "promoText": "Tu contenido se queda en tu dispositivo. Prueba el plan anual 7 días gratis o elige el plan mensual.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/es/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/es/privacy/"
+      },
+      "it": {
+        "title": "Project Starter",
+        "subtitle": "Organizza la tua giornata",
+        "description": "Project Starter è un posto tranquillo e privato per organizzare la tua giornata.\n\nTutto ciò che crei resta sul tuo dispositivo. Non serve creare un account né registrarsi.\n\n• Funziona offline una volta configurata\n• Disponibile in 8 lingue\n• Aspetto chiaro e scuro\n• Esporta e importa i tuoi dati quando vuoi\n\nIl piano annuale inizia con 7 giorni di prova gratuita. L'abbonamento si rinnova automaticamente al prezzo mostrato nell'app, finché non lo annulli almeno 24 ore prima della fine del periodo in corso nelle impostazioni del tuo ID Apple.\n\nCondizioni d'uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nInformativa sulla privacy: https://example.com/project-starter/it/privacy/",
+        "keywords": [
+          "organizzare",
+          "agenda",
+          "attività",
+          "lista",
+          "produttività",
+          "concentrazione",
+          "routine",
+          "abitudini",
+          "note",
+          "offline"
+        ],
+        "promoText": "I tuoi contenuti restano sul tuo dispositivo. Prova il piano annuale gratis per 7 giorni o scegli quello mensile.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/it/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/it/privacy/"
+      },
+      "pt-BR": {
+        "title": "Project Starter",
+        "subtitle": "Organize seu dia, em privado",
+        "description": "O Project Starter é um lugar calmo e privado para organizar o seu dia.\n\nTudo o que você cria fica no seu dispositivo. Não é preciso criar conta nem se cadastrar.\n\n• Funciona offline depois de configurado\n• Disponível em 8 idiomas\n• Aparência clara e escura\n• Exporte e importe seus dados quando quiser\n\nO plano anual começa com 7 dias grátis. A assinatura é renovada automaticamente pelo preço mostrado no app, até você cancelar pelo menos 24 horas antes do fim do período atual nos ajustes do seu ID Apple.\n\nTermos de Uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolítica de Privacidade: https://example.com/project-starter/pt-BR/privacy/",
+        "keywords": [
+          "organizar",
+          "agenda",
+          "tarefas",
+          "lista",
+          "produtividade",
+          "foco",
+          "rotina",
+          "hábitos",
+          "notas",
+          "offline",
+          "privado",
+          "planejador"
+        ],
+        "promoText": "Seu conteúdo fica no seu dispositivo. Experimente o plano anual grátis por 7 dias ou escolha o mensal.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/pt-BR/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/pt-BR/privacy/"
+      },
+      "nl-NL": {
+        "title": "Project Starter",
+        "subtitle": "Organiseer je dag privé",
+        "description": "Project Starter is een rustige, privé plek om je dag te organiseren.\n\nAlles wat je maakt, blijft op je apparaat. Je hoeft geen account aan te maken of je ergens aan te melden.\n\n• Werkt offline na de installatie\n• Beschikbaar in 8 talen\n• Licht en donker uiterlijk\n• Exporteer en importeer je gegevens wanneer je wilt\n\nHet jaarabonnement begint met 7 dagen gratis. Het abonnement wordt automatisch verlengd tegen de prijs die in de app staat, tot je het opzegt, uiterlijk 24 uur voor het einde van de lopende periode, in de instellingen van je Apple-ID.\n\nGebruiksvoorwaarden: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacybeleid: https://example.com/project-starter/nl/privacy/",
+        "keywords": [
+          "organiseren",
+          "agenda",
+          "taken",
+          "lijst",
+          "productiviteit",
+          "focus",
+          "routine",
+          "gewoontes",
+          "notities",
+          "offline",
+          "privé"
+        ],
+        "promoText": "Je inhoud blijft op je apparaat. Probeer het jaarabonnement 7 dagen gratis of kies het maandabonnement.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/nl/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/nl/privacy/"
+      },
+      "pl": {
+        "title": "Project Starter",
+        "subtitle": "Zorganizuj dzień prywatnie",
+        "description": "Project Starter to spokojne, prywatne miejsce do organizowania dnia.\n\nWszystko, co tworzysz, zostaje na Twoim urządzeniu. Nie musisz zakładać konta ani się rejestrować.\n\n• Działa offline po konfiguracji\n• Dostępna w 8 językach\n• Jasny i ciemny motyw\n• Eksport i import danych w dowolnej chwili\n\nPlan roczny zaczyna się od 7 dni za darmo. Subskrypcja odnawia się automatycznie w cenie widocznej w aplikacji, dopóki jej nie anulujesz najpóźniej 24 godziny przed końcem bieżącego okresu w ustawieniach Apple ID.\n\nWarunki korzystania: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolityka prywatności: https://example.com/project-starter/pl/privacy/",
+        "keywords": [
+          "organizer",
+          "planer",
+          "zadania",
+          "lista",
+          "produktywność",
+          "skupienie",
+          "rutyna",
+          "nawyki",
+          "notatki",
+          "offline",
+          "prywatne"
+        ],
+        "promoText": "Twoje treści zostają na Twoim urządzeniu. Wypróbuj plan roczny przez 7 dni za darmo lub wybierz miesięczny.",
+        "marketingUrl": "https://example.com/project-starter/",
+        "supportUrl": "https://example.com/project-starter/pl/support/",
+        "privacyPolicyUrl": "https://example.com/project-starter/pl/privacy/"
+      }
+    },
+    "review": {
+      "firstName": "TEMPLATE",
+      "lastName": "TEMPLATE",
+      "email": "support@example.com",
+      "phone": "+48000000000",
+      "demoRequired": false,
+      "notes": "The app uses a hard paywall with a free trial. Purchase any plan with the sandbox account to access all features. No login is required."
+    },
+    "advisory": {
+      "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+      "contests": "NONE",
+      "gamblingSimulated": "NONE",
+      "horrorOrFearThemes": "NONE",
+      "matureOrSuggestiveThemes": "NONE",
+      "medicalOrTreatmentInformation": "NONE",
+      "profanityOrCrudeHumor": "NONE",
+      "sexualContentGraphicAndNudity": "NONE",
+      "sexualContentOrNudity": "NONE",
+      "violenceCartoonOrFantasy": "NONE",
+      "violenceRealistic": "NONE",
+      "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+      "gambling": false,
+      "unrestrictedWebAccess": false,
+      "kidsAgeBand": null,
+      "ageRatingOverride": "NONE",
+      "koreaAgeRatingOverride": "NONE"
+    }
+  }
+}

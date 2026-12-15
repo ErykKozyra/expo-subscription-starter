@@ -1,0 +1,263 @@
+{
+  "common": {
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "done": "Done",
+    "retry": "Retry",
+    "close": "Close",
+    "ok": "OK",
+    "back": "Back",
+    "loading": "Loading…",
+    "notNow": "Not now",
+    "openSettings": "Open Settings",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "selected": "Selected",
+    "on": "On",
+    "off": "Off"
+  },
+  "duration": {
+    "day_one": "{{count}} day",
+    "day_other": "{{count}} days",
+    "week_one": "{{count}} week",
+    "week_other": "{{count}} weeks",
+    "month_one": "{{count}} month",
+    "month_other": "{{count}} months",
+    "year_one": "{{count}} year",
+    "year_other": "{{count}} years"
+  },
+  "home": {
+    "title": "Project Starter",
+    "subtitle": "Your next app starts here.",
+    "badgeFree": "Free",
+    "badgePro": "Pro",
+    "openSettings": "Open settings"
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Continue",
+    "progress": "Step {{current}} of {{total}}",
+    "welcome": {
+      "title": "Made for your day",
+      "body": "Everything you need in one calm place. No account, no clutter."
+    },
+    "private": {
+      "title": "Private by default",
+      "body": "Your data stays on this device. Export it whenever you like."
+    },
+    "goal": {
+      "title": "What brings you here?",
+      "body": "Choose one. We will tailor the app to it.",
+      "organize": "Getting organized",
+      "saveTime": "Saving time",
+      "explore": "Just exploring"
+    },
+    "notifications": {
+      "title": "Stay on track",
+      "body": "Get a gentle reminder when it matters. You can change this anytime.",
+      "allow": "Allow notifications",
+      "later": "Maybe later"
+    }
+  },
+  "paywall": {
+    "headline": {
+      "default": "Unlock everything",
+      "organize": "Get organized for good",
+      "saveTime": "Save time every day",
+      "explore": "Explore everything, no limits"
+    },
+    "feature1": "All features, no limits",
+    "feature2": "Works offline, private by design",
+    "feature3": "New features with every update",
+    "periodUnit": {
+      "week": "week",
+      "month": "month",
+      "year": "year"
+    },
+    "plan": {
+      "week": "Weekly",
+      "month": "Monthly",
+      "year": "Yearly",
+      "lifetime": "Lifetime"
+    },
+    "billed": "{{price}} per {{period}}",
+    "billedLifetime": "{{price}} one-time purchase",
+    "trialThen": "{{duration}} free, then {{price}} per {{period}}",
+    "breakdownMonth": "Equals {{price}} per month",
+    "bestValue": "Best value",
+    "autoRenew": "Subscription renews automatically at {{price}} per {{period}} until cancelled. Cancel anytime in your Apple ID settings at least 24 hours before the current period ends.",
+    "lifetimeNote": "One payment, no subscription.",
+    "timeline": {
+      "todayTitle": "Today",
+      "todayBody": "Full access to every feature",
+      "reminderTitle": "Day {{day}}",
+      "reminderBody": "We remind you that your trial ends soon",
+      "reminderOffBody": "Turn on the reminder below to get a notification",
+      "billingTitle": "Day {{day}}",
+      "billingBody": "You are charged {{price}} unless you cancel before"
+    },
+    "ctaTrial": "Start free trial",
+    "ctaSubscribe": "Subscribe",
+    "ctaBuy": "Buy",
+    "restore": "Restore purchases",
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "remindMe": "Remind me before my trial ends",
+    "reminderScheduled": "We will remind you on {{date}}.",
+    "purchaseFailed": "The purchase did not go through. Please try again.",
+    "restoreNone": "No previous purchases were found for your Apple ID.",
+    "restoreSuccess": "Your purchases were restored.",
+    "notConfigured": "Purchases are not available in this build.",
+    "offlineTitle": "Connect to the internet to start your trial",
+    "offlineBody": "Prices load from the App Store, so we need a connection once.",
+    "unavailableTitle": "Plans are unavailable right now",
+    "unavailableBody": "Please try again in a moment. If you already subscribed, restore your purchases.",
+    "testMode": "Test mode, no real purchase"
+  },
+  "settings": {
+    "title": "Settings",
+    "subscription": {
+      "section": "Subscription",
+      "free": "Free plan",
+      "pro": "Pro",
+      "trialEnds": "Free trial, ends {{date}}",
+      "renews": "Renews {{date}}",
+      "expires": "Ends {{date}}",
+      "lifetime": "Lifetime access",
+      "upgrade": "Upgrade to Pro",
+      "restore": "Restore purchases",
+      "manage": "Manage subscription",
+      "cancel": "Cancel subscription",
+      "redeem": "Redeem offer code",
+      "unavailable": "Purchases are not available in this build."
+    },
+    "preferences": {
+      "section": "Preferences",
+      "language": "Language",
+      "system": "System",
+      "theme": "Appearance",
+      "themeLight": "Light",
+      "themeDark": "Dark"
+    },
+    "reminders": {
+      "section": "Reminders",
+      "trialReminder": "Remind me before my trial ends",
+      "denied": "Notifications are turned off for this app. Turn them on in Settings."
+    },
+    "privacy": {
+      "section": "Privacy",
+      "analytics": "Share usage statistics",
+      "analyticsHint": "Counts like screens opened. Never your content.",
+      "crashReports": "Send crash reports",
+      "crashReportsHint": "Technical details when the app crashes. Never your content."
+    },
+    "data": {
+      "section": "Your data",
+      "export": "Export data",
+      "import": "Import data"
+    },
+    "account": {
+      "section": "Account",
+      "signIn": "Sign in",
+      "signedInAs": "Signed in as {{email}}",
+      "signOut": "Sign out",
+      "backupNow": "Back up to cloud now",
+      "restoreFromCloud": "Restore from cloud",
+      "delete": "Delete account",
+      "pushNotifications": "Push notifications"
+    },
+    "support": {
+      "section": "Help",
+      "rate": "Rate the app",
+      "contact": "Contact support",
+      "legal": "Legal",
+      "version": "Version {{version}} ({{build}})",
+      "mailSubject": "{{app}} support",
+      "mailUnavailable": "No email app is set up. Write to us at {{email}}."
+    },
+    "debug": "Debug"
+  },
+  "backup": {
+    "exportDone": "Your export is ready.",
+    "importConfirmTitle": "Replace your data?",
+    "importConfirmBody": "This replaces all data on this device with the backup from {{date}}. This cannot be undone.",
+    "importConfirm": "Replace data",
+    "importDone": "Your data was imported.",
+    "errorWrongApp": "This backup belongs to a different app.",
+    "errorNewer": "This backup was made with a newer version of the app. Update the app and try again.",
+    "errorInvalid": "This file is not a valid backup."
+  },
+  "legal": {
+    "title": "Legal",
+    "businessInfo": "Business information",
+    "name": "Name",
+    "address": "Address",
+    "email": "Email",
+    "vatId": "VAT ID",
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "documents": "Documents"
+  },
+  "notifications": {
+    "channelName": "Reminders",
+    "trialTitle": "Your free trial ends soon",
+    "trialBody_one": "Your trial ends in {{count}} day. If you do not want to continue, cancel in Settings.",
+    "trialBody_other": "Your trial ends in {{count}} days. If you do not want to continue, cancel in Settings.",
+    "testTitle": "Test notification",
+    "testBody": "Notifications work in {{language}}."
+  },
+  "consent": {
+    "title": "Help us improve",
+    "body": "You decide what this app may send. Your content never leaves your device. You can change this anytime in Settings.",
+    "analytics": "Share usage statistics",
+    "crashReports": "Send crash reports",
+    "confirm": "Save and continue"
+  },
+  "errors": {
+    "boundaryTitle": "Something went wrong",
+    "boundaryBody": "The app ran into a problem. Your data is safe.",
+    "tryAgain": "Try again",
+    "migrationTitle": "We could not update your data",
+    "migrationBody": "Your data is safe and a copy was saved before the update. Export it or contact support so we can help.",
+    "exportData": "Export data",
+    "contactSupport": "Contact support"
+  },
+  "account": {
+    "signInTitle": "Sign in",
+    "signInBody": "Signing in is optional. It lets you back up your data to the cloud.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Send code",
+    "codeLabel": "6-digit code",
+    "verify": "Sign in",
+    "codeSent": "We sent a code to {{email}}.",
+    "signInFailed": "Sign-in failed. Please try again.",
+    "invalidEmail": "Enter a valid email address.",
+    "backupDone": "Backup uploaded.",
+    "restoreNone": "No cloud backup found.",
+    "deleteTitle": "Delete your account?",
+    "deleteBody": "This deletes your account and your cloud backups. Data on this device stays.",
+    "deleteSubscriptionNotice": "Your subscription is billed by Apple and continues after you delete your account. Cancel it in subscription management.",
+    "deleteConfirm": "Delete account",
+    "deletedTitle": "Your account was deleted",
+    "deletedBody": "Your account and cloud backups are gone. To also stop Sign in with Apple for this app, open Settings, tap your name, then Sign-In & Security, Sign in with Apple, choose the app and tap Stop Using Apple ID.",
+    "pushEnable": "Get push notifications",
+    "backupFailed": "Backup failed. Please try again.",
+    "restoreFailed": "Restore failed. Please try again.",
+    "deleteFailed": "Could not delete your account. Please try again or contact support.",
+    "or": "or",
+    "changeEmail": "Use a different email",
+    "signOutFailed": "Could not sign out. Check your connection and try again."
+  },
+  "a11y": {
+    "close": "Close",
+    "planSelected": "{{plan}}, selected",
+    "externalLink": "Opens in browser"
+  },
+  "demo": {
+    "item1": "Plan the week",
+    "item2": "Buy groceries",
+    "item3": "Call the dentist",
+    "item4": "Water the plants",
+    "item5": "Read for 20 minutes"
+  }
+}

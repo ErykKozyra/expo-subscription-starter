@@ -1,0 +1,263 @@
+{
+  "common": {
+    "continue": "Doorgaan",
+    "cancel": "Annuleer",
+    "done": "Klaar",
+    "retry": "Probeer opnieuw",
+    "close": "Sluit",
+    "ok": "OK",
+    "back": "Terug",
+    "loading": "Laden…",
+    "notNow": "Niet nu",
+    "openSettings": "Open Instellingen",
+    "errorGeneric": "Er ging iets mis. Probeer het opnieuw.",
+    "selected": "Geselecteerd",
+    "on": "Aan",
+    "off": "Uit"
+  },
+  "duration": {
+    "day_one": "{{count}} dag",
+    "day_other": "{{count}} dagen",
+    "week_one": "{{count}} week",
+    "week_other": "{{count}} weken",
+    "month_one": "{{count}} maand",
+    "month_other": "{{count}} maanden",
+    "year_one": "{{count}} jaar",
+    "year_other": "{{count}} jaar"
+  },
+  "home": {
+    "title": "Project Starter",
+    "subtitle": "Je volgende app begint hier.",
+    "badgeFree": "Gratis",
+    "badgePro": "Pro",
+    "openSettings": "Open instellingen"
+  },
+  "onboarding": {
+    "skip": "Sla over",
+    "next": "Doorgaan",
+    "progress": "Stap {{current}} van {{total}}",
+    "welcome": {
+      "title": "Gemaakt voor jouw dag",
+      "body": "Alles wat je nodig hebt op één rustige plek. Geen account, geen rommel."
+    },
+    "private": {
+      "title": "Standaard privé",
+      "body": "Je gegevens blijven op dit apparaat. Exporteer ze wanneer je wilt."
+    },
+    "goal": {
+      "title": "Wat brengt je hier?",
+      "body": "Kies er één. We stemmen de app erop af.",
+      "organize": "Beter georganiseerd zijn",
+      "saveTime": "Tijd besparen",
+      "explore": "Gewoon rondkijken"
+    },
+    "notifications": {
+      "title": "Blijf op koers",
+      "body": "Krijg een vriendelijke herinnering wanneer het ertoe doet. Je kunt dit altijd wijzigen.",
+      "allow": "Sta meldingen toe",
+      "later": "Misschien later"
+    }
+  },
+  "paywall": {
+    "headline": {
+      "default": "Ontgrendel alles",
+      "organize": "Voorgoed georganiseerd",
+      "saveTime": "Bespaar elke dag tijd",
+      "explore": "Ontdek alles, zonder grenzen"
+    },
+    "feature1": "Alle functies, zonder limieten",
+    "feature2": "Werkt offline, privé door ontwerp",
+    "feature3": "Nieuwe functies bij elke update",
+    "periodUnit": {
+      "week": "week",
+      "month": "maand",
+      "year": "jaar"
+    },
+    "plan": {
+      "week": "Wekelijks",
+      "month": "Maandelijks",
+      "year": "Jaarlijks",
+      "lifetime": "Levenslang"
+    },
+    "billed": "{{price}} per {{period}}",
+    "billedLifetime": "{{price}} als eenmalige aankoop",
+    "trialThen": "{{duration}} gratis, daarna {{price}} per {{period}}",
+    "breakdownMonth": "Komt neer op {{price}} per maand",
+    "bestValue": "Voordeligst",
+    "autoRenew": "Het abonnement wordt automatisch verlengd voor {{price}} per {{period}} tot je het opzegt. Zeg op elk moment op in je Apple ID-instellingen, minstens 24 uur voor het einde van de huidige periode.",
+    "lifetimeNote": "Eén betaling, geen abonnement.",
+    "timeline": {
+      "todayTitle": "Vandaag",
+      "todayBody": "Volledige toegang tot alle functies",
+      "reminderTitle": "Dag {{day}}",
+      "reminderBody": "We herinneren je eraan dat je proefperiode bijna afloopt",
+      "reminderOffBody": "Zet hieronder de herinnering aan om een melding te krijgen",
+      "billingTitle": "Dag {{day}}",
+      "billingBody": "Er wordt {{price}} in rekening gebracht, tenzij je eerder opzegt"
+    },
+    "ctaTrial": "Start gratis proefperiode",
+    "ctaSubscribe": "Abonneer",
+    "ctaBuy": "Koop",
+    "restore": "Herstel aankopen",
+    "terms": "Gebruiksvoorwaarden",
+    "privacy": "Privacybeleid",
+    "remindMe": "Herinner me voor het einde van de proefperiode",
+    "reminderScheduled": "We herinneren je op {{date}}.",
+    "purchaseFailed": "De aankoop is niet gelukt. Probeer het opnieuw.",
+    "restoreNone": "Er zijn geen eerdere aankopen gevonden voor je Apple ID.",
+    "restoreSuccess": "Je aankopen zijn hersteld.",
+    "notConfigured": "Aankopen zijn niet beschikbaar in deze build.",
+    "offlineTitle": "Maak verbinding met internet om je proefperiode te starten",
+    "offlineBody": "De prijzen komen uit de App Store, dus we hebben één keer verbinding nodig.",
+    "unavailableTitle": "De abonnementen zijn nu niet beschikbaar",
+    "unavailableBody": "Probeer het zo opnieuw. Heb je al een abonnement, herstel dan je aankopen.",
+    "testMode": "Testmodus, geen echte aankoop"
+  },
+  "settings": {
+    "title": "Instellingen",
+    "subscription": {
+      "section": "Abonnement",
+      "free": "Gratis versie",
+      "pro": "Pro",
+      "trialEnds": "Gratis proefperiode, eindigt op {{date}}",
+      "renews": "Wordt verlengd op {{date}}",
+      "expires": "Eindigt op {{date}}",
+      "lifetime": "Levenslange toegang",
+      "upgrade": "Upgrade naar Pro",
+      "restore": "Herstel aankopen",
+      "manage": "Beheer abonnement",
+      "cancel": "Zeg abonnement op",
+      "redeem": "Wissel aanbiedingscode in",
+      "unavailable": "Aankopen zijn niet beschikbaar in deze build."
+    },
+    "preferences": {
+      "section": "Voorkeuren",
+      "language": "Taal",
+      "system": "Systeem",
+      "theme": "Weergave",
+      "themeLight": "Licht",
+      "themeDark": "Donker"
+    },
+    "reminders": {
+      "section": "Herinneringen",
+      "trialReminder": "Herinner me voor het einde van de proefperiode",
+      "denied": "Meldingen staan uit voor deze app. Zet ze aan in Instellingen."
+    },
+    "privacy": {
+      "section": "Privacy",
+      "analytics": "Deel gebruiksstatistieken",
+      "analyticsHint": "Bijvoorbeeld hoeveel schermen je opent. Nooit je inhoud.",
+      "crashReports": "Stuur crashrapporten",
+      "crashReportsHint": "Technische details als de app crasht. Nooit je inhoud."
+    },
+    "data": {
+      "section": "Jouw gegevens",
+      "export": "Exporteer gegevens",
+      "import": "Importeer gegevens"
+    },
+    "account": {
+      "section": "Account",
+      "signIn": "Log in",
+      "signedInAs": "Ingelogd als {{email}}",
+      "signOut": "Log uit",
+      "backupNow": "Maak nu een cloudback-up",
+      "restoreFromCloud": "Herstel vanuit de cloud",
+      "delete": "Verwijder account",
+      "pushNotifications": "Pushmeldingen"
+    },
+    "support": {
+      "section": "Hulp",
+      "rate": "Beoordeel de app",
+      "contact": "Neem contact op met support",
+      "legal": "Juridisch",
+      "version": "Versie {{version}} ({{build}})",
+      "mailSubject": "{{app}} support",
+      "mailUnavailable": "Er is geen mailapp ingesteld. Mail ons op {{email}}."
+    },
+    "debug": "Debug"
+  },
+  "backup": {
+    "exportDone": "Je export staat klaar.",
+    "importConfirmTitle": "Je gegevens vervangen?",
+    "importConfirmBody": "Alle gegevens op dit apparaat worden vervangen door de back-up van {{date}}. Dit kan niet ongedaan worden gemaakt.",
+    "importConfirm": "Vervang gegevens",
+    "importDone": "Je gegevens zijn geïmporteerd.",
+    "errorWrongApp": "Deze back-up hoort bij een andere app.",
+    "errorNewer": "Deze back-up is gemaakt met een nieuwere versie van de app. Werk de app bij en probeer het opnieuw.",
+    "errorInvalid": "Dit bestand is geen geldige back-up."
+  },
+  "legal": {
+    "title": "Juridisch",
+    "businessInfo": "Bedrijfsgegevens",
+    "name": "Naam",
+    "address": "Adres",
+    "email": "E-mail",
+    "vatId": "Btw-nummer",
+    "terms": "Gebruiksvoorwaarden",
+    "privacy": "Privacybeleid",
+    "documents": "Documenten"
+  },
+  "notifications": {
+    "channelName": "Herinneringen",
+    "trialTitle": "Je gratis proefperiode eindigt binnenkort",
+    "trialBody_one": "Je proefperiode eindigt over {{count}} dag. Wil je niet verder, zeg dan op in Instellingen.",
+    "trialBody_other": "Je proefperiode eindigt over {{count}} dagen. Wil je niet verder, zeg dan op in Instellingen.",
+    "testTitle": "Testmelding",
+    "testBody": "Meldingen werken in het {{language}}."
+  },
+  "consent": {
+    "title": "Help ons beter te worden",
+    "body": "Jij bepaalt wat deze app mag versturen. Je inhoud verlaat je apparaat nooit. Je kunt dit altijd wijzigen in Instellingen.",
+    "analytics": "Deel gebruiksstatistieken",
+    "crashReports": "Stuur crashrapporten",
+    "confirm": "Bewaar en ga door"
+  },
+  "errors": {
+    "boundaryTitle": "Er ging iets mis",
+    "boundaryBody": "De app liep tegen een probleem aan. Je gegevens zijn veilig.",
+    "tryAgain": "Probeer opnieuw",
+    "migrationTitle": "We konden je gegevens niet bijwerken",
+    "migrationBody": "Je gegevens zijn veilig en er is vóór de update een kopie bewaard. Exporteer ze of neem contact op met support, zodat we kunnen helpen.",
+    "exportData": "Exporteer gegevens",
+    "contactSupport": "Neem contact op met support"
+  },
+  "account": {
+    "signInTitle": "Log in",
+    "signInBody": "Inloggen is optioneel. Zo kun je een back-up van je gegevens in de cloud maken.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "jij@voorbeeld.nl",
+    "sendCode": "Stuur code",
+    "codeLabel": "Code van 6 cijfers",
+    "verify": "Log in",
+    "codeSent": "We hebben een code gestuurd naar {{email}}.",
+    "signInFailed": "Inloggen is mislukt. Probeer het opnieuw.",
+    "invalidEmail": "Vul een geldig e-mailadres in.",
+    "backupDone": "Back-up geüpload.",
+    "restoreNone": "Geen cloudback-up gevonden.",
+    "deleteTitle": "Je account verwijderen?",
+    "deleteBody": "Je account en je cloudback-ups worden verwijderd. De gegevens op dit apparaat blijven.",
+    "deleteSubscriptionNotice": "Je abonnement wordt via Apple afgerekend en loopt door nadat je je account verwijdert. Zeg het op in abonnementsbeheer.",
+    "deleteConfirm": "Verwijder account",
+    "deletedTitle": "Je account is verwijderd",
+    "deletedBody": "Je account en je cloudback-ups zijn verwijderd. Om ook Inloggen met Apple voor deze app stop te zetten, open je Instellingen, tik je op je naam, dan op Inloggen en beveiliging, Inloggen met Apple, kies je de app en tik je op Stop met gebruik van Apple-ID.",
+    "pushEnable": "Ontvang pushmeldingen",
+    "backupFailed": "Back-up mislukt. Probeer het opnieuw.",
+    "restoreFailed": "Herstellen mislukt. Probeer het opnieuw.",
+    "deleteFailed": "Je account kon niet worden verwijderd. Probeer het opnieuw of neem contact op met support.",
+    "or": "of",
+    "changeEmail": "Een ander e-mailadres gebruiken",
+    "signOutFailed": "Uitloggen is niet gelukt. Controleer je verbinding en probeer het opnieuw."
+  },
+  "a11y": {
+    "close": "Sluit",
+    "planSelected": "{{plan}}, geselecteerd",
+    "externalLink": "Opent in de browser"
+  },
+  "demo": {
+    "item1": "De week plannen",
+    "item2": "Boodschappen doen",
+    "item3": "De tandarts bellen",
+    "item4": "De planten water geven",
+    "item5": "20 minuten lezen"
+  }
+}

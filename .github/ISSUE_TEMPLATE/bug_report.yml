@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in the starter does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. pnpm install
+        2. pnpm ios
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output
+      description: Paste the full error. Remove API keys and personal data first.
+      render: shell
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: macOS, Xcode, Node, pnpm, and the commit of the starter you started from.
+    validations:
+      required: true
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Checks
+      options:
+        - label: I ran `pnpm check` and included its output if it fails.

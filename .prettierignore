@@ -1,0 +1,8 @@
+ios
+android
+build
+dist
+legal-site
+pnpm-lock.yaml
+src/db/migrations
+src/lib/i18n/generated

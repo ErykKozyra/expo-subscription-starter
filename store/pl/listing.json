@@ -1,0 +1,9 @@
+{
+  "name": "Project Starter",
+  "subtitle": "Zorganizuj dzień prywatnie",
+  "description": "Project Starter to spokojne, prywatne miejsce do organizowania dnia.\n\nWszystko, co tworzysz, zostaje na Twoim urządzeniu. Nie musisz zakładać konta ani się rejestrować.\n\n• Działa offline po konfiguracji\n• Dostępna w 8 językach\n• Jasny i ciemny motyw\n• Eksport i import danych w dowolnej chwili\n\nPlan roczny zaczyna się od 7 dni za darmo. Subskrypcja odnawia się automatycznie w cenie widocznej w aplikacji, dopóki jej nie anulujesz najpóźniej 24 godziny przed końcem bieżącego okresu w ustawieniach Apple ID.\n\nWarunki korzystania: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPolityka prywatności: https://example.com/project-starter/pl/privacy/",
+  "promotionalText": "Twoje treści zostają na Twoim urządzeniu. Wypróbuj plan roczny przez 7 dni za darmo lub wybierz miesięczny.",
+  "releaseNotes": {
+    "1.0.0": "Pierwsza wersja."
+  }
+}

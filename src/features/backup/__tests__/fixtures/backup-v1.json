@@ -1,0 +1,14 @@
+{
+  "format": "app-backup",
+  "schemaVersion": 1,
+  "appSlug": "project-starter",
+  "exportedAt": "2025-03-02T08:00:00.000Z",
+  "appVersion": "0.9.0",
+  "data": {
+    "tables": {
+      "items": [{ "id": "v1-item", "title": "From 2025", "created_at": "2025-03-01T10:00:00.000Z" }]
+    },
+    "preferences": { "language": "de" },
+    "appState": {}
+  }
+}

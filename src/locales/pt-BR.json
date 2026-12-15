@@ -1,0 +1,268 @@
+{
+  "common": {
+    "continue": "Continuar",
+    "cancel": "Cancelar",
+    "done": "Concluído",
+    "retry": "Tentar novamente",
+    "close": "Fechar",
+    "ok": "OK",
+    "back": "Voltar",
+    "loading": "Carregando…",
+    "notNow": "Agora não",
+    "openSettings": "Abrir Ajustes",
+    "errorGeneric": "Algo deu errado. Tente novamente.",
+    "selected": "Selecionado",
+    "on": "Ativado",
+    "off": "Desativado"
+  },
+  "duration": {
+    "day_one": "{{count}} dia",
+    "day_many": "{{count}} de dias",
+    "day_other": "{{count}} dias",
+    "week_one": "{{count}} semana",
+    "week_many": "{{count}} de semanas",
+    "week_other": "{{count}} semanas",
+    "month_one": "{{count}} mês",
+    "month_many": "{{count}} de meses",
+    "month_other": "{{count}} meses",
+    "year_one": "{{count}} ano",
+    "year_many": "{{count}} de anos",
+    "year_other": "{{count}} anos"
+  },
+  "home": {
+    "title": "Project Starter",
+    "subtitle": "Seu próximo app começa aqui.",
+    "badgeFree": "Grátis",
+    "badgePro": "Pro",
+    "openSettings": "Abrir ajustes"
+  },
+  "onboarding": {
+    "skip": "Pular",
+    "next": "Continuar",
+    "progress": "Etapa {{current}} de {{total}}",
+    "welcome": {
+      "title": "Feito para o seu dia a dia",
+      "body": "Tudo o que você precisa em um só lugar tranquilo. Sem conta, sem bagunça."
+    },
+    "private": {
+      "title": "Privado desde o início",
+      "body": "Seus dados ficam neste dispositivo. Exporte quando quiser."
+    },
+    "goal": {
+      "title": "O que traz você aqui?",
+      "body": "Escolha uma opção. Vamos adaptar o app a ela.",
+      "organize": "Me organizar melhor",
+      "saveTime": "Ganhar tempo",
+      "explore": "Só dando uma olhada"
+    },
+    "notifications": {
+      "title": "Mantenha o ritmo",
+      "body": "Receba um lembrete gentil quando fizer diferença. Você pode mudar isso quando quiser.",
+      "allow": "Permitir notificações",
+      "later": "Talvez depois"
+    }
+  },
+  "paywall": {
+    "headline": {
+      "default": "Desbloqueie tudo",
+      "organize": "Organize-se de vez",
+      "saveTime": "Ganhe tempo todos os dias",
+      "explore": "Explore tudo, sem limites"
+    },
+    "feature1": "Todos os recursos, sem limites",
+    "feature2": "Funciona offline e é privado por natureza",
+    "feature3": "Novos recursos a cada atualização",
+    "periodUnit": {
+      "week": "semana",
+      "month": "mês",
+      "year": "ano"
+    },
+    "plan": {
+      "week": "Semanal",
+      "month": "Mensal",
+      "year": "Anual",
+      "lifetime": "Vitalício"
+    },
+    "billed": "{{price}} por {{period}}",
+    "billedLifetime": "{{price}} em compra única",
+    "trialThen": "{{duration}} grátis, depois {{price}} por {{period}}",
+    "breakdownMonth": "Equivale a {{price}} por mês",
+    "bestValue": "Melhor valor",
+    "autoRenew": "A assinatura é renovada automaticamente por {{price}} por {{period}} até ser cancelada. Cancele quando quiser nos ajustes do seu ID Apple, pelo menos 24 horas antes do fim do período atual.",
+    "lifetimeNote": "Um único pagamento, sem assinatura.",
+    "timeline": {
+      "todayTitle": "Hoje",
+      "todayBody": "Acesso completo a todos os recursos",
+      "reminderTitle": "Dia {{day}}",
+      "reminderBody": "Avisamos que o seu teste está acabando",
+      "reminderOffBody": "Ative o lembrete abaixo para receber uma notificação",
+      "billingTitle": "Dia {{day}}",
+      "billingBody": "Você será cobrado em {{price}}, a menos que cancele antes"
+    },
+    "ctaTrial": "Começar teste grátis",
+    "ctaSubscribe": "Assinar",
+    "ctaBuy": "Comprar",
+    "restore": "Restaurar compras",
+    "terms": "Termos de Uso",
+    "privacy": "Política de Privacidade",
+    "remindMe": "Avisar antes do fim do teste",
+    "reminderScheduled": "Vamos avisar você em {{date}}.",
+    "purchaseFailed": "A compra não foi concluída. Tente novamente.",
+    "restoreNone": "Nenhuma compra anterior foi encontrada para o seu ID Apple.",
+    "restoreSuccess": "Suas compras foram restauradas.",
+    "notConfigured": "As compras não estão disponíveis nesta versão.",
+    "offlineTitle": "Conecte-se à internet para começar seu teste",
+    "offlineBody": "Os preços vêm da App Store, então precisamos de conexão uma vez.",
+    "unavailableTitle": "Os planos estão indisponíveis no momento",
+    "unavailableBody": "Tente novamente em instantes. Se você já assinou, restaure suas compras.",
+    "testMode": "Modo de teste, sem compra real"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "subscription": {
+      "section": "Assinatura",
+      "free": "Plano grátis",
+      "pro": "Pro",
+      "trialEnds": "Teste grátis, termina em {{date}}",
+      "renews": "Renova em {{date}}",
+      "expires": "Termina em {{date}}",
+      "lifetime": "Acesso vitalício",
+      "upgrade": "Mudar para o Pro",
+      "restore": "Restaurar compras",
+      "manage": "Gerenciar assinatura",
+      "cancel": "Cancelar assinatura",
+      "redeem": "Resgatar código de oferta",
+      "unavailable": "As compras não estão disponíveis nesta versão."
+    },
+    "preferences": {
+      "section": "Preferências",
+      "language": "Idioma",
+      "system": "Sistema",
+      "theme": "Aparência",
+      "themeLight": "Claro",
+      "themeDark": "Escuro"
+    },
+    "reminders": {
+      "section": "Lembretes",
+      "trialReminder": "Avisar antes do fim do teste",
+      "denied": "As notificações estão desativadas para este app. Ative-as em Ajustes."
+    },
+    "privacy": {
+      "section": "Privacidade",
+      "analytics": "Compartilhar estatísticas de uso",
+      "analyticsHint": "Por exemplo, quantas telas você abre. Nunca o seu conteúdo.",
+      "crashReports": "Enviar relatórios de falhas",
+      "crashReportsHint": "Detalhes técnicos quando o app falha. Nunca o seu conteúdo."
+    },
+    "data": {
+      "section": "Seus dados",
+      "export": "Exportar dados",
+      "import": "Importar dados"
+    },
+    "account": {
+      "section": "Conta",
+      "signIn": "Entrar",
+      "signedInAs": "Conectado como {{email}}",
+      "signOut": "Sair",
+      "backupNow": "Fazer backup na nuvem agora",
+      "restoreFromCloud": "Restaurar da nuvem",
+      "delete": "Excluir conta",
+      "pushNotifications": "Notificações push"
+    },
+    "support": {
+      "section": "Ajuda",
+      "rate": "Avaliar o app",
+      "contact": "Falar com o suporte",
+      "legal": "Informações legais",
+      "version": "Versão {{version}} ({{build}})",
+      "mailSubject": "Suporte do {{app}}",
+      "mailUnavailable": "Nenhum app de e-mail está configurado. Escreva para {{email}}."
+    },
+    "debug": "Depuração"
+  },
+  "backup": {
+    "exportDone": "Sua exportação está pronta.",
+    "importConfirmTitle": "Substituir seus dados?",
+    "importConfirmBody": "Todos os dados deste dispositivo serão substituídos pelo backup de {{date}}. Não é possível desfazer.",
+    "importConfirm": "Substituir dados",
+    "importDone": "Seus dados foram importados.",
+    "errorWrongApp": "Este backup pertence a outro app.",
+    "errorNewer": "Este backup foi feito com uma versão mais nova do app. Atualize o app e tente novamente.",
+    "errorInvalid": "Este arquivo não é um backup válido."
+  },
+  "legal": {
+    "title": "Informações legais",
+    "businessInfo": "Dados da empresa",
+    "name": "Nome",
+    "address": "Endereço",
+    "email": "E-mail",
+    "vatId": "Número de IVA",
+    "terms": "Termos de Uso",
+    "privacy": "Política de Privacidade",
+    "documents": "Documentos"
+  },
+  "notifications": {
+    "channelName": "Lembretes",
+    "trialTitle": "Seu teste grátis termina em breve",
+    "trialBody_one": "Seu teste termina em {{count}} dia. Se não quiser continuar, cancele em Ajustes.",
+    "trialBody_many": "Seu teste termina em {{count}} de dias. Se não quiser continuar, cancele em Ajustes.",
+    "trialBody_other": "Seu teste termina em {{count}} dias. Se não quiser continuar, cancele em Ajustes.",
+    "testTitle": "Notificação de teste",
+    "testBody": "As notificações funcionam em {{language}}."
+  },
+  "consent": {
+    "title": "Ajude-nos a melhorar",
+    "body": "Você decide o que este app pode enviar. Seu conteúdo nunca sai do seu dispositivo. Você pode mudar isso quando quiser em Ajustes.",
+    "analytics": "Compartilhar estatísticas de uso",
+    "crashReports": "Enviar relatórios de falhas",
+    "confirm": "Salvar e continuar"
+  },
+  "errors": {
+    "boundaryTitle": "Algo deu errado",
+    "boundaryBody": "O app teve um problema. Seus dados estão seguros.",
+    "tryAgain": "Tentar novamente",
+    "migrationTitle": "Não foi possível atualizar seus dados",
+    "migrationBody": "Seus dados estão seguros e uma cópia foi salva antes da atualização. Exporte-os ou fale com o suporte para que possamos ajudar.",
+    "exportData": "Exportar dados",
+    "contactSupport": "Falar com o suporte"
+  },
+  "account": {
+    "signInTitle": "Entrar",
+    "signInBody": "Entrar é opcional. Assim você pode fazer backup dos seus dados na nuvem.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "voce@exemplo.com",
+    "sendCode": "Enviar código",
+    "codeLabel": "Código de 6 dígitos",
+    "verify": "Entrar",
+    "codeSent": "Enviamos um código para {{email}}.",
+    "signInFailed": "Não foi possível entrar. Tente novamente.",
+    "invalidEmail": "Digite um e-mail válido.",
+    "backupDone": "Backup enviado.",
+    "restoreNone": "Nenhum backup na nuvem encontrado.",
+    "deleteTitle": "Excluir sua conta?",
+    "deleteBody": "Sua conta e seus backups na nuvem serão excluídos. Os dados deste dispositivo continuam aqui.",
+    "deleteSubscriptionNotice": "Sua assinatura é cobrada pela Apple e continua depois que você excluir a conta. Cancele-a no gerenciamento de assinaturas.",
+    "deleteConfirm": "Excluir conta",
+    "deletedTitle": "Sua conta foi excluída",
+    "deletedBody": "Sua conta e seus backups na nuvem foram excluídos. Para também parar o Entrar com a Apple neste app, abra Ajustes, toque no seu nome, depois em Login e segurança, Entrar com a Apple, escolha o app e toque em Parar de usar o ID Apple.",
+    "pushEnable": "Receber notificações push",
+    "backupFailed": "Falha no backup. Tente novamente.",
+    "restoreFailed": "Falha na restauração. Tente novamente.",
+    "deleteFailed": "Não foi possível excluir sua conta. Tente novamente ou fale com o suporte.",
+    "or": "ou",
+    "changeEmail": "Usar outro e-mail",
+    "signOutFailed": "Não foi possível sair. Verifique sua conexão e tente novamente."
+  },
+  "a11y": {
+    "close": "Fechar",
+    "planSelected": "{{plan}}, selecionado",
+    "externalLink": "Abre no navegador"
+  },
+  "demo": {
+    "item1": "Planejar a semana",
+    "item2": "Comprar mantimentos",
+    "item3": "Ligar para o dentista",
+    "item4": "Regar as plantas",
+    "item5": "Ler por 20 minutos"
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "common": {
+    "continue": "Continuer",
+    "cancel": "Annuler",
+    "done": "Terminé",
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "ok": "OK",
+    "back": "Retour",
+    "loading": "Chargement…",
+    "notNow": "Pas maintenant",
+    "openSettings": "Ouvrir les Réglages",
+    "errorGeneric": "Une erreur s’est produite. Veuillez réessayer.",
+    "selected": "Sélectionné",
+    "on": "Activé",
+    "off": "Désactivé"
+  },
+  "duration": {
+    "day_one": "{{count}} jour",
+    "day_many": "{{count}} de jours",
+    "day_other": "{{count}} jours",
+    "week_one": "{{count}} semaine",
+    "week_many": "{{count}} de semaines",
+    "week_other": "{{count}} semaines",
+    "month_one": "{{count}} mois",
+    "month_many": "{{count}} de mois",
+    "month_other": "{{count}} mois",
+    "year_one": "{{count}} an",
+    "year_many": "{{count}} d’années",
+    "year_other": "{{count}} ans"
+  },
+  "home": {
+    "title": "Project Starter",
+    "subtitle": "Votre prochaine app commence ici.",
+    "badgeFree": "Gratuit",
+    "badgePro": "Pro",
+    "openSettings": "Ouvrir les réglages"
+  },
+  "onboarding": {
+    "skip": "Passer",
+    "next": "Continuer",
+    "progress": "Étape {{current}} sur {{total}}",
+    "welcome": {
+      "title": "Pensée pour votre quotidien",
+      "body": "Tout ce qu’il vous faut, au calme et au même endroit. Sans compte, sans encombrement."
+    },
+    "private": {
+      "title": "Privée par défaut",
+      "body": "Vos données restent sur cet appareil. Exportez-les quand vous voulez."
+    },
+    "goal": {
+      "title": "Qu’est-ce qui vous amène ?",
+      "body": "Choisissez une réponse. Nous adapterons l’app en conséquence.",
+      "organize": "Mieux m’organiser",
+      "saveTime": "Gagner du temps",
+      "explore": "Juste découvrir"
+    },
+    "notifications": {
+      "title": "Gardez le cap",
+      "body": "Recevez un rappel discret au bon moment. Vous pouvez changer cela à tout moment.",
+      "allow": "Autoriser les notifications",
+      "later": "Plus tard"
+    }
+  },
+  "paywall": {
+    "headline": {
+      "default": "Débloquez tout",
+      "organize": "Organisé pour de bon",
+      "saveTime": "Gagnez du temps chaque jour",
+      "explore": "Explorez tout, sans limites"
+    },
+    "feature1": "Toutes les fonctionnalités, sans limites",
+    "feature2": "Fonctionne hors ligne, privée par conception",
+    "feature3": "De nouvelles fonctionnalités à chaque mise à jour",
+    "periodUnit": {
+      "week": "semaine",
+      "month": "mois",
+      "year": "an"
+    },
+    "plan": {
+      "week": "Hebdomadaire",
+      "month": "Mensuel",
+      "year": "Annuel",
+      "lifetime": "À vie"
+    },
+    "billed": "{{price}} par {{period}}",
+    "billedLifetime": "{{price}} en achat unique",
+    "trialThen": "{{duration}} gratuits, puis {{price}} par {{period}}",
+    "breakdownMonth": "Soit {{price}} par mois",
+    "bestValue": "Meilleure offre",
+    "autoRenew": "L’abonnement se renouvelle automatiquement à {{price}} par {{period}} jusqu’à sa résiliation. Résiliez à tout moment dans les réglages de votre identifiant Apple, au moins 24 heures avant la fin de la période en cours.",
+    "lifetimeNote": "Un seul paiement, sans abonnement.",
+    "timeline": {
+      "todayTitle": "Aujourd’hui",
+      "todayBody": "Accès complet à toutes les fonctionnalités",
+      "reminderTitle": "Jour {{day}}",
+      "reminderBody": "Nous vous rappelons que votre essai se termine bientôt",
+      "reminderOffBody": "Activez le rappel ci-dessous pour recevoir une notification",
+      "billingTitle": "Jour {{day}}",
+      "billingBody": "{{price}} vous sont facturés, sauf si vous résiliez avant"
+    },
+    "ctaTrial": "Commencer l’essai gratuit",
+    "ctaSubscribe": "S’abonner",
+    "ctaBuy": "Acheter",
+    "restore": "Restaurer les achats",
+    "terms": "Conditions d’utilisation",
+    "privacy": "Politique de confidentialité",
+    "remindMe": "Me le rappeler avant la fin de l’essai",
+    "reminderScheduled": "Nous vous le rappellerons le {{date}}.",
+    "purchaseFailed": "L’achat n’a pas abouti. Veuillez réessayer.",
+    "restoreNone": "Aucun achat précédent n’a été trouvé pour votre identifiant Apple.",
+    "restoreSuccess": "Vos achats ont été restaurés.",
+    "notConfigured": "Les achats ne sont pas disponibles dans cette version.",
+    "offlineTitle": "Connectez-vous à Internet pour commencer votre essai",
+    "offlineBody": "Les prix viennent de l’App Store, une connexion est donc nécessaire une fois.",
+    "unavailableTitle": "Les offres sont indisponibles pour le moment",
+    "unavailableBody": "Veuillez réessayer dans un instant. Si vous êtes déjà abonné, restaurez vos achats.",
+    "testMode": "Mode test, aucun achat réel"
+  },
+  "settings": {
+    "title": "Réglages",
+    "subscription": {
+      "section": "Abonnement",
+      "free": "Version gratuite",
+      "pro": "Pro",
+      "trialEnds": "Essai gratuit, se termine le {{date}}",
+      "renews": "Se renouvelle le {{date}}",
+      "expires": "Se termine le {{date}}",
+      "lifetime": "Accès à vie",
+      "upgrade": "Passer à Pro",
+      "restore": "Restaurer les achats",
+      "manage": "Gérer l’abonnement",
+      "cancel": "Résilier l’abonnement",
+      "redeem": "Utiliser un code promo",
+      "unavailable": "Les achats ne sont pas disponibles dans cette version."
+    },
+    "preferences": {
+      "section": "Préférences",
+      "language": "Langue",
+      "system": "Système",
+      "theme": "Apparence",
+      "themeLight": "Clair",
+      "themeDark": "Sombre"
+    },
+    "reminders": {
+      "section": "Rappels",
+      "trialReminder": "Me le rappeler avant la fin de l’essai",
+      "denied": "Les notifications sont désactivées pour cette app. Activez-les dans les Réglages."
+    },
+    "privacy": {
+      "section": "Confidentialité",
+      "analytics": "Partager des statistiques d’utilisation",
+      "analyticsHint": "Par exemple, le nombre d’écrans ouverts. Jamais votre contenu.",
+      "crashReports": "Envoyer les rapports de plantage",
+      "crashReportsHint": "Des détails techniques en cas de plantage. Jamais votre contenu."
+    },
+    "data": {
+      "section": "Vos données",
+      "export": "Exporter les données",
+      "import": "Importer des données"
+    },
+    "account": {
+      "section": "Compte",
+      "signIn": "Se connecter",
+      "signedInAs": "Connecté en tant que {{email}}",
+      "signOut": "Se déconnecter",
+      "backupNow": "Sauvegarder dans le cloud",
+      "restoreFromCloud": "Restaurer depuis le cloud",
+      "delete": "Supprimer le compte",
+      "pushNotifications": "Notifications push"
+    },
+    "support": {
+      "section": "Aide",
+      "rate": "Noter l’app",
+      "contact": "Contacter l’assistance",
+      "legal": "Mentions légales",
+      "version": "Version {{version}} ({{build}})",
+      "mailSubject": "Assistance {{app}}",
+      "mailUnavailable": "Aucune app de messagerie n’est configurée. Écrivez-nous à {{email}}."
+    },
+    "debug": "Débogage"
+  },
+  "backup": {
+    "exportDone": "Votre export est prêt.",
+    "importConfirmTitle": "Remplacer vos données ?",
+    "importConfirmBody": "Toutes les données de cet appareil seront remplacées par la sauvegarde du {{date}}. Cette action est irréversible.",
+    "importConfirm": "Remplacer les données",
+    "importDone": "Vos données ont été importées.",
+    "errorWrongApp": "Cette sauvegarde appartient à une autre app.",
+    "errorNewer": "Cette sauvegarde provient d’une version plus récente de l’app. Mettez l’app à jour et réessayez.",
+    "errorInvalid": "Ce fichier n’est pas une sauvegarde valide."
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "businessInfo": "Informations sur l’entreprise",
+    "name": "Nom",
+    "address": "Adresse",
+    "email": "E-mail",
+    "vatId": "Numéro de TVA",
+    "terms": "Conditions d’utilisation",
+    "privacy": "Politique de confidentialité",
+    "documents": "Documents"
+  },
+  "notifications": {
+    "channelName": "Rappels",
+    "trialTitle": "Votre essai gratuit se termine bientôt",
+    "trialBody_one": "Votre essai se termine dans {{count}} jour. Si vous ne souhaitez pas continuer, résiliez dans les Réglages.",
+    "trialBody_many": "Votre essai se termine dans {{count}} de jours. Si vous ne souhaitez pas continuer, résiliez dans les Réglages.",
+    "trialBody_other": "Votre essai se termine dans {{count}} jours. Si vous ne souhaitez pas continuer, résiliez dans les Réglages.",
+    "testTitle": "Notification de test",
+    "testBody": "Les notifications fonctionnent en {{language}}."
+  },
+  "consent": {
+    "title": "Aidez-nous à progresser",
+    "body": "Vous décidez de ce que cette app peut envoyer. Votre contenu ne quitte jamais votre appareil. Vous pouvez modifier ce choix à tout moment dans les Réglages.",
+    "analytics": "Partager des statistiques d’utilisation",
+    "crashReports": "Envoyer les rapports de plantage",
+    "confirm": "Enregistrer et continuer"
+  },
+  "errors": {
+    "boundaryTitle": "Une erreur s’est produite",
+    "boundaryBody": "L’app a rencontré un problème. Vos données sont en sécurité.",
+    "tryAgain": "Réessayer",
+    "migrationTitle": "Impossible de mettre à jour vos données",
+    "migrationBody": "Vos données sont en sécurité et une copie a été enregistrée avant la mise à jour. Exportez-les ou contactez l’assistance pour que nous puissions vous aider.",
+    "exportData": "Exporter les données",
+    "contactSupport": "Contacter l’assistance"
+  },
+  "account": {
+    "signInTitle": "Se connecter",
+    "signInBody": "La connexion est facultative. Elle permet de sauvegarder vos données dans le cloud.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "vous@exemple.fr",
+    "sendCode": "Envoyer le code",
+    "codeLabel": "Code à 6 chiffres",
+    "verify": "Se connecter",
+    "codeSent": "Nous avons envoyé un code à {{email}}.",
+    "signInFailed": "La connexion a échoué. Veuillez réessayer.",
+    "invalidEmail": "Saisissez une adresse e-mail valide.",
+    "backupDone": "Sauvegarde envoyée.",
+    "restoreNone": "Aucune sauvegarde dans le cloud.",
+    "deleteTitle": "Supprimer votre compte ?",
+    "deleteBody": "Votre compte et vos sauvegardes dans le cloud seront supprimés. Les données de cet appareil sont conservées.",
+    "deleteSubscriptionNotice": "Votre abonnement est facturé par Apple et continue après la suppression de votre compte. Résiliez-le dans la gestion des abonnements.",
+    "deleteConfirm": "Supprimer le compte",
+    "deletedTitle": "Votre compte a été supprimé",
+    "deletedBody": "Votre compte et vos sauvegardes dans le cloud sont supprimés. Pour aussi arrêter Se connecter avec Apple pour cette application, ouvrez Réglages, touchez votre nom, puis Connexion et sécurité, Se connecter avec Apple, choisissez l’application et touchez Arrêter d’utiliser l’identifiant Apple.",
+    "pushEnable": "Recevoir les notifications push",
+    "backupFailed": "La sauvegarde a échoué. Veuillez réessayer.",
+    "restoreFailed": "La restauration a échoué. Veuillez réessayer.",
+    "deleteFailed": "Impossible de supprimer votre compte. Réessayez ou contactez l’assistance.",
+    "or": "ou",
+    "changeEmail": "Utiliser une autre adresse e-mail",
+    "signOutFailed": "Impossible de se déconnecter. Vérifiez votre connexion et réessayez."
+  },
+  "a11y": {
+    "close": "Fermer",
+    "planSelected": "{{plan}}, sélectionné",
+    "externalLink": "S’ouvre dans le navigateur"
+  },
+  "demo": {
+    "item1": "Planifier la semaine",
+    "item2": "Faire les courses",
+    "item3": "Appeler le dentiste",
+    "item4": "Arroser les plantes",
+    "item5": "Lire 20 minutes"
+  }
+}

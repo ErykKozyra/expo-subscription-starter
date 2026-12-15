@@ -1,0 +1,11 @@
+allowBuilds:
+  '@sentry/cli': true
+permissions:
+  '@parcel/watcher':
+    build: false
+  esbuild:
+    build: false
+  expo-sqlite:
+    skills: false
+  e2e:
+    skills: false
