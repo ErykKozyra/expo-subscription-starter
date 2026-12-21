@@ -27,10 +27,14 @@ Packages installed by `pnpm install` are not part of this repository. They keep 
 
 ## Website fonts
 
-- Files: `site/public/fonts/albert-sans-latin-wght-normal.woff2` and `site/public/fonts/geist-mono-latin-wght-normal.woff2`. They are used by the project website only, not by the app.
-- Albert Sans: Copyright 2021 The Albert Sans Project Authors (<https://github.com/usted/Albert-Sans>).
-- Geist Mono: Copyright 2024 The Geist Project Authors (<https://github.com/vercel/geist-font>).
-- License: SIL Open Font License 1.1. The full text is next to the fonts: `site/public/fonts/OFL-Albert-Sans.txt` and `site/public/fonts/OFL-Geist-Mono.txt`.
+- Files: the `.woff2` files in `site/public/fonts/`. They are used by the project website only, not by the app.
+- Sofia Sans and Sofia Sans Extra Condensed: Copyright 2019 The Sofia Sans Project Authors (<https://github.com/lettersoup/Sofia-Sans>).
+- Overpass Mono: Copyright 2021 The Overpass Project Authors (<https://github.com/RedHatOfficial/Overpass>).
+- License: SIL Open Font License 1.1. The full text is next to the fonts: `site/public/fonts/OFL-Sofia-Sans.txt` and `site/public/fonts/OFL-Overpass-Mono.txt`.
+
+## Wooltally
+
+The Wooltally name, its icon and its screenshots on the website (`site/public/machine/wool*`) belong to Eryk Kozyra and are not covered by the MIT License of this repository.
 
 ## MIT License text
 

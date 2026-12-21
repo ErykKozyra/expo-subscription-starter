@@ -1,91 +1,64 @@
 <title>expo-subscription-starter</title>
 <style>
-  /* Direction: bright, colourful, device first. Each section is its own colour world, drawn in CSS only (layered gradients,
-     a little grain, inline SVG). The phone and the terminals are working fragments (data-ui) and keep interface conventions.
-     Phone colours come from src/theme/tokens.ts at build time (see the marker below). The page itself is light only; the
-     phone keeps its own Light and Dark switch, because that is a feature of the app. */
+  /* Direction: the starter is a machine. Paper goes in, seven lamps check it, an app comes out. Every section is another
+   shot of the same machine in its own colour. The pictures are renders, the live parts (paper, lamps, display, button,
+   phone) are HTML placed on them in the picture's own pixels.
+   Three layouts: from 1440 px the full one, 1024 to 1439 px the same one scaled down, below 1024 px a portrait one with
+   its own pictures, so nothing is a cropped desktop picture. */
   @font-face {
-    font-family: 'Albert Sans';
-    src: url('fonts/albert-sans-latin-wght-normal.woff2') format('woff2');
-    font-weight: 100 900;
+    font-family: 'Sofia Sans';
+    src: url('fonts/sofia-sans-latin-ext-wght-normal.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20CF;
+  }
+  @font-face {
+    font-family: 'Sofia Sans';
+    src: url('fonts/sofia-sans-latin-wght-normal.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212;
+  }
+  @font-face {
+    font-family: 'Sofia Sans Extra Condensed';
+    src: url('fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2') format('woff2');
+    font-weight: 600 1000;
     font-display: swap;
   }
   @font-face {
-    font-family: 'Geist Mono';
-    src: url('fonts/geist-mono-latin-wght-normal.woff2') format('woff2');
-    font-weight: 100 900;
+    font-family: 'Overpass Mono';
+    src: url('fonts/overpass-mono-latin-wght-normal.woff2') format('woff2');
+    font-weight: 400 700;
     font-display: swap;
   }
   :root {
-    --bg: #ffffff;
-    --surface: #f2f6fa;
-    --ink: #0b1c2c;
-    --ink-2: #2c3d51;
-    --muted: #51627a;
-    --line: #e2e8f0;
-    --pass: #1e7f4f;
-    --pass-deep: #0b5d38;
-    --pass-bright: #3ddc97;
-    --pass-soft: #dff6e9;
-    --night: #071320;
-    --term: #0a1422;
-    --term-bar: #131f31;
-    --term-ink: #e6edf5;
-    --term-dim: #93a4b8;
-    --term-ok: #3ddc97;
-    --term-bad: #ff9a8b;
-    --ring: var(--ink);
-    --g-brand: linear-gradient(92deg, #046a34 0%, #0a6577 52%, #4338ca 100%);
-    --g-btn: linear-gradient(100deg, #0b7a43 0%, #0b7285 55%, #3b4fd1 100%);
-
-    --f-text: 'Albert Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --f-code: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    --small: 0.875rem;
-    --body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-    --lead: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
-    --head: clamp(2.125rem, 1.2rem + 3.9vw, 4.25rem);
-    --display: clamp(2.625rem, 0.9rem + 5.4vw, 5.5rem);
-    --gap: 24px;
-    --section: clamp(80px, 10vw, 152px);
-    --r-s: 12px;
-    --r-m: 20px;
-    --r-l: 28px;
-    --r-xl: clamp(28px, 3.4vw, 48px);
-    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-    --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
-    --sh-1: 0 1px 2px rgb(11 28 44 / 0.06), 0 6px 16px -4px rgb(11 28 44 / 0.1);
-    --sh-2: 0 1px 2px rgb(11 28 44 / 0.06), 0 12px 28px -8px rgb(11 28 44 / 0.16), 0 36px 72px -24px rgb(11 28 44 / 0.22);
-    /* film grain: one small SVG tile, inline, so nothing is fetched */
-    --grain: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 -.3%22/%3E%3C/filter%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');
-    --grain-light: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.3%22/%3E%3C/filter%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');
-    color-scheme: light;
+    --ink: #08123a;
+    --ink-2: #3a4672;
+    --blue: #1549f0;
+    --f: 'Sofia Sans', system-ui, sans-serif;
+    --fx: 'Sofia Sans Extra Condensed', 'Sofia Sans', Impact, sans-serif;
+    --fm: 'Overpass Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --pad: max(72px, calc(50vw - 648px));
+    /* lengths turned into plain numbers: how much a 1440 px layout, the 900 px high stage and a 390 px picture are scaled */
+    --wide: tan(atan2(100vw, 1440px));
+    --stage: min(tan(atan2(100vw, 1440px)), tan(atan2(max(min(100vh, 68vw), min(620px, 68vw)), 900px)), 1.5);
+    --tall: tan(atan2(min(100vw, 600px), 390px));
   }
-
-  *,
-  *::before,
-  *::after {
+  * {
     box-sizing: border-box;
   }
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    text-size-adjust: 100%;
   }
   body {
     margin: 0;
-    background: var(--bg);
+    font: 500 20px/1.45 var(--f);
     color: var(--ink);
-    font: 400 var(--body) / 1.55 var(--f-text);
+    background: #d3edff;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
-  }
-  img,
-  svg {
-    display: block;
-  }
-  img {
-    max-width: 100%;
-    height: auto;
   }
   h1,
   h2,
@@ -93,11 +66,7 @@
   p,
   ul,
   ol,
-  dl,
-  dd,
-  figure,
-  pre,
-  fieldset {
+  pre {
     margin: 0;
     padding: 0;
   }
@@ -105,57 +74,36 @@
   ol {
     list-style: none;
   }
-  fieldset {
-    border: 0;
-    min-width: 0;
-  }
-  h1,
-  h2 {
-    font-weight: 700;
-    letter-spacing: -0.042em;
-    line-height: 1;
-    text-wrap: balance;
-  }
-  h2 {
-    font-size: var(--head);
-  }
-  h3 {
-    font-weight: 650;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-  }
   a {
     color: inherit;
-    text-underline-offset: 0.2em;
-    text-decoration-thickness: 0.08em;
   }
-  code,
-  pre,
-  kbd {
-    font-family: var(--f-code);
-    font-size: 0.88em;
-    font-weight: 450;
-    letter-spacing: 0;
-  }
-  button,
-  input {
+  button {
     font: inherit;
     color: inherit;
   }
+  img {
+    display: block;
+  }
+  h1,
+  h2 {
+    font-family: var(--fx);
+    font-weight: 950;
+    letter-spacing: -0.022em;
+    line-height: 0.84;
+  }
+  h2 {
+    font-size: 138px;
+    text-wrap: balance;
+  }
+  h3 {
+    font-weight: 850;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-  .wrap {
-    max-width: 1280px;
-    margin-inline: auto;
-    padding-inline: clamp(16px, 4vw, 40px);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gap);
+    outline: 4px solid var(--ink);
+    outline-offset: 4px;
+    border-radius: 12px;
   }
   .sr {
     position: absolute;
@@ -165,935 +113,1309 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .lead {
-    font-size: var(--lead);
-    line-height: 1.4;
-    letter-spacing: -0.012em;
-  }
-  .muted {
-    color: var(--muted);
-  }
-  .small {
-    font-size: var(--small);
-  }
-  html:not(.js) .needs-js {
-    display: none;
-  }
-  .defs {
-    position: absolute;
-    width: 0;
-    height: 0;
-  }
-
-  /* headlines are two lines; the second one carries the colour of its section */
-  .l {
-    display: block;
-  }
-  .grad {
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
-    background: var(--g, var(--g-brand));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-    color: transparent;
-  }
-  @media (forced-colors: active) {
-    .grad {
-      background: none;
-      color: CanvasText;
-    }
-  }
-  /* the grain layer every colour world shares */
-  .grain::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background-image: var(--grain);
-    opacity: 0.11;
-    pointer-events: none;
-  }
-  div.grain::after {
-    z-index: auto;
-  }
-  .grain.on-dark::after {
-    background-image: var(--grain-light);
-    opacity: 0.1;
-  }
-
-  /* entrances: only hidden once the script is running, so the page reads without it */
-  html.js [data-r] {
-    opacity: 0;
-    transform: translateY(22px);
-    transition:
-      opacity 0.7s var(--ease) var(--d, 0ms),
-      transform 0.7s var(--ease) var(--d, 0ms);
-  }
-  html.js [data-r].in {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* controls */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    min-height: 52px;
+    min-height: 58px;
     padding: 0 26px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 18px;
     background: var(--ink);
     color: #fff;
-    font-weight: 600;
+    font-weight: 800;
+    font-size: 20px;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.22),
-      0 1px 2px rgb(11 28 44 / 0.3),
-      0 12px 24px -10px rgb(11 28 44 / 0.55);
     transition:
-      transform 0.18s var(--ease),
-      box-shadow 0.18s var(--ease);
+      transform 0.14s,
+      background 0.14s;
   }
   .btn:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.22),
-      0 2px 4px rgb(11 28 44 / 0.3),
-      0 18px 30px -10px rgb(11 28 44 / 0.6);
+    background: var(--blue);
   }
   .btn:active {
-    transform: translateY(1px);
+    transform: translateY(3px);
   }
-  .btn svg {
-    flex: none;
-    width: 20px;
-    height: 20px;
-  }
-  .btn-brand {
-    background: var(--g-btn);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.35),
-      0 1px 2px rgb(11 60 70 / 0.4),
-      0 14px 28px -10px rgb(11 114 133 / 0.7);
-  }
-  .btn-brand:hover {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.35),
-      0 2px 4px rgb(11 60 70 / 0.4),
-      0 20px 34px -10px rgb(11 114 133 / 0.75);
-  }
-  .btn-light {
+  .ghost {
     background: #fff;
     color: var(--ink);
-    box-shadow:
-      0 1px 2px rgb(4 40 24 / 0.3),
-      0 14px 28px -10px rgb(4 40 24 / 0.6);
   }
-  .copy {
-    min-height: 44px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--ink);
-    color: #fff;
-    font-size: var(--small);
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-      opacity 0.15s ease,
-      transform 0.1s ease;
+  .ghost:hover {
+    background: #e6f1ff;
   }
-  .copy:hover {
-    opacity: 0.86;
+  html:not(.js) .needs-js {
+    display: none !important;
   }
-  .copy:active {
-    transform: translateY(1px);
+
+  /* ---------- first screen ---------- */
+  .hero {
+    position: relative;
+    height: min(100vh, 68vw);
+    min-height: min(620px, 68vw);
+    overflow: hidden;
+    background: linear-gradient(#d3edff, #b4dcff 62%, #9acfff);
   }
-  .link {
-    display: inline-flex;
+  .stage {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 1440px;
+    height: 900px;
+    margin-left: -720px;
+    transform-origin: 50% 100%;
+    transform: scale(var(--stage));
+  }
+  .bar {
+    position: absolute;
+    z-index: 3;
+    left: 72px;
+    top: 26px;
+    width: 830px;
+    display: flex;
     align-items: center;
-    min-height: 44px;
-    font-weight: 500;
+    gap: 26px;
+    font-weight: 750;
+    font-size: 18px;
   }
-  /* shell commands: every line is a command, the prompt is drawn */
-  .cmd pre {
-    font-size: 0.8125rem;
-    line-height: 1.85;
+  .bar a {
+    text-decoration: none;
+  }
+  .bar nav {
+    display: flex;
+    gap: 26px;
+  }
+  .bar nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2.5px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-right: auto;
+    font-weight: 850;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .logo svg {
+    flex: none;
+    width: 36px;
+    height: 36px;
+  }
+  .bar .btn {
+    display: none;
+  }
+  h1 {
+    position: absolute;
+    z-index: 2;
+    left: 70px;
+    top: 90px;
+    font-size: 119px;
+    white-space: nowrap;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(95deg, #ef4a00, #e3126f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding: 0.1em 0.06em 0.1em 0;
+  }
+  .valley {
+    position: absolute;
+    z-index: 2;
+    left: 446px;
+    top: 216px;
+    width: 452px;
+    font-size: 19px;
+    line-height: 1.42;
+  }
+  .valley p {
+    display: inline;
+    font-size: 19px;
+    line-height: 1.42;
+  }
+  .valley .pos {
+    font-weight: 850;
+  }
+  .valley .row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  /* ---------- the machine ---------- */
+  .mach {
+    position: relative;
+    width: 1440px;
+    height: 900px;
+    /* paper: where the feeder is, how big the paper, how deep it sits */
+    --feed-x: 60px;
+    --feed-y: 130px;
+    --feed-s: 1;
+    --sink: 0px;
+    /* lamps: first centre, pitch, centre line, size of one light, and where the strip of lit lamps was cut from the render */
+    --lx: 152px;
+    --lp: 103px;
+    --ly: 609px;
+    --ls: 100px;
+    --core: 36px;
+    --rim: 48px;
+    --sx: 85px;
+    --sy: 556px;
+    --sw: 750px;
+    --sh: 100px;
+    --green: url('machine/lamps-green.avif');
+    --red: url('machine/lamps-red.avif');
+    --glow: 40px 34px;
+  }
+  .stage .mach {
+    position: absolute;
+    inset: 0;
+  }
+  .art img {
+    width: 100%;
+    height: 100%;
+  }
+  .mach > .art,
+  .pic > .art {
+    position: absolute;
+    inset: 0;
+  }
+  .feed {
+    position: absolute;
+    left: var(--feed-x);
+    top: var(--feed-y);
+    width: 360px;
+    height: 351px;
+    overflow: hidden;
+    transform: scale(var(--feed-s));
+    transform-origin: 50% 100%;
+  }
+  .feed img {
+    position: absolute;
+    width: 188px;
+    height: 266px;
+    left: calc(97px + var(--x) * 1px);
+    top: calc(var(--y) * 1px - 130px + var(--sink));
+    transform: rotate(calc(var(--r) * 1deg));
+    border-radius: 2px;
+    box-shadow:
+      0 1px 1px rgb(8 18 58 / 0.3),
+      -2px 4px 10px rgb(8 18 58 / 0.24);
+    transition: transform 0.5s cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  .feed .in {
+    transform: translateY(330px);
+  }
+  .lamps li {
+    position: absolute;
+    left: calc(var(--lx) + var(--i) * var(--lp));
+    top: var(--ly);
+  }
+  .lamps i {
+    position: absolute;
+    inset: calc(var(--ls) / -2);
+    opacity: 0;
+    transition: opacity 0.12s;
+    background: var(--green) calc(var(--sx) + var(--ls) / 2 - var(--lx) - var(--i) * var(--lp))
+      calc(var(--sy) + var(--ls) / 2 - var(--ly)) / var(--sw) var(--sh) no-repeat;
+    -webkit-mask-image: radial-gradient(circle at 50% 51%, #000 var(--core), transparent var(--rim));
+    mask-image: radial-gradient(circle at 50% 51%, #000 var(--core), transparent var(--rim));
+  }
+  .lamps li::before {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 var(--glow) rgb(60 255 140 / 0.42);
+    mix-blend-mode: screen;
+    transition: opacity 0.2s;
+  }
+  .lamps .g::before,
+  .lamps .r::before,
+  .lamps .g i,
+  .lamps .r i {
+    opacity: 1;
+  }
+  .lamps .r i {
+    background-image: var(--red);
+  }
+  .lamps .r::before {
+    box-shadow: 0 0 var(--glow) rgb(255 60 30 / 0.6);
+  }
+  .lamps span {
+    position: absolute;
+    isolation: isolate;
+    left: -51.5px;
+    top: 42px;
+    width: 103px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1;
+    color: #fff;
+  }
+  .lamps span::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -3px 6px -5px;
+    border-radius: 7px;
+    background: rgb(3 14 120 / 0.42);
+  }
+  .lcd {
+    position: absolute;
+    left: 128px;
+    top: 700px;
+    width: 430px;
+    height: 108px;
+    padding: 9px 12px;
+    clip-path: inset(8px 0 0);
+    scroll-margin: 170px 0 30px; /* the lamps above come along when the page scrolls to the display */
+    overflow: clip; /* not hidden: Safari scrolls a hidden box back to its first line and the error is never seen */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    font: 600 15.4px/1.47 var(--fm);
+    color: #7dffb4;
+    text-shadow: 0 0 9px rgb(90 255 160 / 0.7);
+  }
+  .lcd span {
+    display: block;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  .cmd .line {
-    display: block;
-    padding-left: 2ch;
-    text-indent: -2ch;
+  .lcd .bad {
+    color: #ff8d73;
+    text-shadow: 0 0 9px rgb(255 90 50 / 0.8);
   }
-  .cmd .nb {
-    display: inline-block;
-    text-indent: 0;
+  .push {
+    position: absolute;
+    left: 632px;
+    top: 681px;
+    width: 136px;
+    height: 148px;
+    padding: 6px 0 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    font: 900 40px/1 var(--fx);
+    letter-spacing: -0.01em;
+    color: #4d1500;
+    -webkit-tap-highlight-color: transparent;
   }
-  .cmd .line::before {
-    content: '$ ';
-    opacity: 0.55;
-    user-select: none;
-  }
-  /* the green seal of a passed check, used on the paper cards and wherever a check passes */
-  .seal {
-    display: block;
-    width: 34px;
-    height: 34px;
-    color: var(--pass);
-  }
-
-  /* navigation: a floating pill that gets its glass body once the page scrolls */
-  .nav {
-    position: fixed;
-    inset: 12px 0 auto;
-    z-index: 50;
-    display: flex;
-    justify-content: center;
-    padding-inline: clamp(12px, 2.4vw, 32px);
-    pointer-events: none;
-  }
-  .nav-in {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: min(100%, 1240px);
-    min-height: 60px;
-    padding: 6px 6px 6px 18px;
-    border-radius: 999px;
-    pointer-events: auto;
-    transition: transform 0.45s var(--ease);
-  }
-  .nav-in::before {
+  .push::before {
     content: '';
     position: absolute;
-    inset: 0;
     z-index: -1;
-    border-radius: inherit;
-    border: 1px solid rgb(255 255 255 / 0.75);
-    background: rgb(255 255 255 / 0.8);
-    -webkit-backdrop-filter: blur(18px) saturate(1.7);
-    backdrop-filter: blur(18px) saturate(1.7);
-    box-shadow:
-      inset 0 1px 0 #fff,
-      0 1px 2px rgb(11 28 44 / 0.08),
-      0 14px 36px -12px rgb(11 28 44 / 0.28);
+    left: -22px;
+    top: -19px;
+    width: 180px;
+    height: 185px;
+    background: url('machine/press.avif') 0 0 / 100% 100%;
     opacity: 0;
-    transition: opacity 0.35s ease;
   }
-  .nav.stuck .nav-in {
-    transform: scale(0.94);
+  .push span {
+    display: block;
+    transition: transform 0.08s;
   }
-  .nav.stuck .nav-in::before,
-  html:not(.js) .nav-in::before {
+  .push.dn::before {
     opacity: 1;
   }
-  .mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-    white-space: nowrap;
+  .push.dn span {
+    transform: translateY(-9px) scale(0.95);
   }
-  .mark svg {
-    width: 28px;
-    height: 28px;
-    filter: drop-shadow(0 3px 5px rgb(30 127 79 / 0.4));
-  }
-  .nav nav {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-  .nav nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: 999px;
-    font-size: 0.9375rem;
-    font-weight: 550;
-    text-decoration: none;
-    transition: background-color 0.15s ease;
-  }
-  .nav nav a:hover {
-    background: rgb(11 28 44 / 0.07);
-  }
-  .nav .gh {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 0 20px;
-    border-radius: 999px;
-    background: var(--g-btn);
-    color: #fff;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    text-decoration: none;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.4),
-      0 8px 18px -8px rgb(11 114 133 / 0.8);
-    transition: transform 0.18s var(--ease);
-  }
-  .nav .gh:hover {
-    transform: translateY(-1px);
-  }
-  .nav .gh svg {
-    width: 18px;
-    height: 18px;
-  }
-  @media (max-width: 860px) {
-    .nav nav {
-      display: none;
-    }
-    .nav.stuck .nav-in {
-      transform: none;
-    }
-  }
-  @media (max-width: 400px) {
-    .mark {
-      font-size: 0.9375rem;
-    }
-    .nav-in {
-      padding-left: 12px;
-    }
-    .nav .gh {
-      padding: 0 16px;
-    }
-  }
-
-  /* hero: a fresh sky (mint, sky blue, a touch of lilac) that fades into the white page */
-  .hero {
-    position: relative;
-    padding-top: clamp(100px, 8.6vw, 124px);
-    padding-bottom: clamp(56px, 7vw, 96px);
-    isolation: isolate;
-  }
-  .sky {
+  .light {
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(46% 34% at 10% 4%, #bdf3dc 0%, transparent 72%),
-      radial-gradient(44% 32% at 92% 2%, #ddd3ff 0%, transparent 72%),
-      radial-gradient(60% 36% at 50% 20%, #c4e4ff 0%, transparent 76%),
-      radial-gradient(40% 24% at 4% 46%, #d5f6ff 0%, transparent 70%),
-      radial-gradient(42% 26% at 98% 44%, #d9f8e6 0%, transparent 70%),
-      linear-gradient(180deg, #d9eeff 0%, #e9f6ff 38%, #f6fbff 72%, #ffffff 100%);
+    left: 1092px;
+    top: 84px;
+    width: 120px;
+    height: 35px;
+    background: url('machine/status-green.avif') 0 0 / 100% 100%;
+    opacity: 0;
+    transition: opacity 0.2s;
   }
-  .sky::after {
-    -webkit-mask-image: linear-gradient(#000 60%, transparent);
-    mask-image: linear-gradient(#000 60%, transparent);
+  .light.g {
+    opacity: 1;
   }
-  /* small seals in the sky, between the paper cards */
-  .spark {
+  .dock {
     position: absolute;
-    top: var(--y);
-    left: var(--x);
-    width: var(--z);
-    height: var(--z);
-    color: var(--c);
-    opacity: 0.85;
-    animation: bob 6s ease-in-out var(--dl, 0s) infinite alternate;
+    left: 999.5px;
+    top: 144.8px;
   }
-  @media (max-width: 1239px) {
-    .spark {
-      display: none;
-    }
-  }
-  .hero-text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .hero h1 {
-    font-size: var(--display);
-    line-height: 1;
-  }
-  .hero .lead {
-    margin-top: clamp(18px, 1.8vw, 26px);
-    max-width: 41em;
-    color: var(--ink-2);
-    text-wrap: pretty;
-  }
-  .hero .lead b {
-    color: var(--ink);
-    font-weight: 650;
-  }
-  .hero .lead code {
-    padding: 0.1em 0.4em;
-    border-radius: 7px;
-    background: rgb(255 255 255 / 0.75);
-    color: var(--ink);
-    box-shadow: inset 0 0 0 1px rgb(11 28 44 / 0.08);
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 14px 16px;
-    margin-top: clamp(22px, 2.2vw, 30px);
-  }
-  /* the clone commands as one glass block: the first command on its own row, the next three in a row */
-  .clone {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    max-width: 100%;
-    padding: 8px 8px 8px 20px;
-    border: 1px solid rgb(255 255 255 / 0.85);
-    border-radius: 26px;
-    background: rgb(255 255 255 / 0.72);
-    -webkit-backdrop-filter: blur(14px) saturate(1.5);
-    backdrop-filter: blur(14px) saturate(1.5);
+  .dock .phone {
+    --pw: 293.9;
     box-shadow:
-      inset 0 1px 0 #fff,
-      var(--sh-1);
-    text-align: left;
+      inset 0 0 0 1px rgb(255 255 255 / 0.6),
+      inset 0 0 0 2px rgb(70 76 88 / 0.5),
+      0 0 0 1px rgb(0 0 30 / 0.5);
   }
-  .clone pre {
-    min-width: 0;
-    font-size: 0.8125rem;
-    line-height: 1.75;
-  }
-  .clone code {
-    display: grid;
-    grid-template-columns: auto auto 1fr;
-    column-gap: 2.4ch;
-    font-size: inherit;
-  }
-  .clone .line:first-child {
-    grid-column: 1 / -1;
-  }
-  @media (max-width: 719px) {
-    .hero h1 .l {
-      display: inline;
-    }
-    .clone {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-      width: 100%;
-      padding: 14px 14px 10px 16px;
-      border-radius: 22px;
-    }
-    .clone code {
-      display: block;
-    }
-    .clone pre {
-      font-size: 0.75rem;
-    }
-    .clone .copy {
-      align-self: flex-end;
-    }
-  }
-  @media (min-width: 720px) {
-    .m-br {
-      display: none;
-    }
-  }
-  /* three facts under the lead: the platform, the agent setup, the licence */
-  .facts {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 10px;
-    margin: clamp(16px, 1.8vw, 22px) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .facts li {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 14px 7px 9px;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.74);
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.9),
-      0 1px 2px rgb(11 28 44 / 0.08),
-      0 8px 18px -10px rgb(40 90 140 / 0.35);
-    color: var(--ink);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  .facts svg {
-    width: 20px;
-    height: 20px;
-    color: var(--pass);
-  }
-  .hero .req {
-    margin-top: 14px;
-    max-width: 68em;
-    color: var(--muted);
-    font-size: var(--small);
-    text-wrap: balance;
-  }
-
-  /* paper cards: the paperwork that is checked. Each label is a fact from the repo. */
-  .papers {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    height: 168px;
-    margin-bottom: 22px;
-    pointer-events: none;
-  }
-  .paper {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 164px;
-    margin-left: -82px;
-    transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--rot, 0deg)) scale(var(--s, 0.8));
-    transform-origin: 50% 0;
-  }
-  .paper::before {
-    /* the shadow sits on its own box: a filter on the card would rasterize the text and blur it */
+  .dock::after {
     content: '';
     position: absolute;
-    inset: 24px 8px 2px;
-    z-index: -1;
-    border-radius: 14px;
-    box-shadow:
-      0 2px 3px rgb(11 28 44 / 0.1),
-      0 18px 24px rgb(40 90 140 / 0.22);
-    animation: bob var(--t, 7s) ease-in-out var(--dl, 0s) infinite alternate;
-  }
-  .sheet {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-height: 176px;
-    padding: 14px 14px 16px;
-    border-radius: 14px;
-    background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
-    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
-    color: var(--ink);
-    text-align: left;
-    animation: bob var(--t, 7s) ease-in-out var(--dl, 0s) infinite alternate;
-  }
-  .sheet::before {
-    /* the folded corner */
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 24px;
-    height: 24px;
-    border-bottom-left-radius: 7px;
-    background: linear-gradient(225deg, transparent 50%, #d3dde8 50%, #eef3f8 100%);
-  }
-  @keyframes bob {
-    from {
-      transform: translateY(-6px);
-    }
-    to {
-      transform: translateY(6px);
-    }
-  }
-  .sheet b {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-  }
-  .sheet small {
-    color: var(--muted);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.25;
-  }
-  .sheet .seal {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    filter: drop-shadow(0 3px 4px rgb(30 127 79 / 0.35));
-  }
-  .ill {
-    display: grid;
-    gap: 6px;
-    margin-top: 9px;
-    padding-right: 30px;
-  }
-  .ill i {
-    display: block;
-    width: var(--w, 100%);
-    height: 6px;
-    border-radius: 3px;
-    background: #e3e9f0;
-  }
-  .ill-doc {
-    padding-right: 0;
-  }
-  .ill-doc i:nth-child(n + 4) {
-    max-width: 62%;
-  }
-  .ill-list i {
-    position: relative;
-    margin-left: 17px;
-    width: calc(var(--w, 100%) - 17px);
-  }
-  .ill-list i::before {
-    content: '';
-    position: absolute;
-    top: -3px;
-    left: -17px;
-    width: 12px;
-    height: 12px;
-    border-radius: 4px;
-    background: var(--pass)
-      url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 12%22%3E%3Cpath d=%22M3 6.2l2 2 4-4.4%22 fill=%22none%22 stroke=%22white%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E');
-  }
-  .ill-store {
-    grid-template-columns: 34px 1fr;
-    align-items: center;
-    column-gap: 9px;
-    padding-right: 0;
-  }
-  .ill-store .ico {
-    grid-row: span 2;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: linear-gradient(140deg, #5b82ff, #2f5bea);
-  }
-  .ill-store .th {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: 5px;
-    margin-top: 3px;
-  }
-  .ill-store .th u {
-    width: 24px;
-    height: 40px;
-    border-radius: 5px;
-    background: linear-gradient(180deg, #e8eefc, #dfe7f3);
-  }
-  .ill-code {
-    gap: 5px;
-    padding-right: 0;
-  }
-  .ill-code i {
-    height: 5px;
-    background: #d9e0ea;
-  }
-  .ill-code i:nth-child(2n) {
-    margin-left: 12px;
-    background: #c9bdf7;
-  }
-  .ill-code i:nth-child(3n) {
-    margin-left: 12px;
-    background: #a9dcc3;
-  }
-  .ill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding-right: 0;
-  }
-  .ill-tags u {
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--pass-soft);
-    color: var(--pass-deep);
-    font: 600 0.6875rem/1.5 var(--f-code);
-    text-decoration: none;
-  }
-  /* narrow screens: three cards as a fan above the headline */
-  .papers .p1 {
-    --x: -104px;
-    --y: 14px;
-    --rot: -11deg;
-  }
-  .papers .p3 {
-    --x: 104px;
-    --y: 14px;
-    --rot: 11deg;
-  }
-  .papers .p4 {
-    --s: 0.86;
-    --dl: -3s;
-    z-index: 1;
-  }
-  .papers .p2,
-  .stage .paper {
-    display: none;
-  }
-  @media (min-width: 1240px) {
-    .papers {
-      position: absolute;
-      inset: 0;
-      height: auto;
-      margin: 0;
-    }
-    .papers .paper {
-      --s: 1;
-      --x: 0;
-      --y: 0;
-      top: var(--top);
-      margin: 0;
-      display: block;
-    }
-    .papers .p1 {
-      --top: 156px;
-      --rot: -9deg;
-      left: calc(50% - 652px);
-    }
-    .papers .p2 {
-      --top: 428px;
-      --rot: 7deg;
-      --t: 8s;
-      --dl: -2s;
-      left: calc(50% - 694px);
-    }
-    .papers .p3 {
-      --top: 140px;
-      --rot: 8deg;
-      --t: 9s;
-      --dl: -4s;
-      left: calc(50% + 486px);
-    }
-    .papers .p4 {
-      --top: 414px;
-      --rot: -7deg;
-      --t: 7.5s;
-      --dl: -1s;
-      left: calc(50% + 530px);
-    }
-  }
-
-  /* the stage: a rounded sky panel, and the phone breaks out of it at the top and at the bottom */
-  .stage {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: 18px;
-    margin-top: clamp(36px, 4vw, 56px);
-    padding-bottom: 20px;
-  }
-  .panel {
-    position: absolute;
-    inset: 150px -8px 0;
-    z-index: -1;
-    border-radius: var(--r-xl);
-    background:
-      radial-gradient(60% 80% at 10% 8%, #9fdcff 0%, transparent 60%),
-      radial-gradient(50% 72% at 94% 6%, #b9a8ff 0%, transparent 62%),
-      radial-gradient(70% 70% at 84% 100%, #58dfae 0%, transparent 60%),
-      radial-gradient(60% 60% at 12% 100%, #7be6cb 0%, transparent 60%),
-      linear-gradient(160deg, #4ba6ff 0%, #5cc4f2 46%, #46cf9d 100%);
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.5),
-      inset 0 2px 0 rgb(255 255 255 / 0.55),
-      0 40px 80px -40px rgb(30 110 190 / 0.55);
-    overflow: hidden;
-  }
-  .panel::before {
-    /* rings around the phone */
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-radial-gradient(circle at 50% 50%, transparent 0 108px, rgb(255 255 255 / 0.5) 109px 110.5px);
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 20%, transparent 78%);
-    mask-image: radial-gradient(circle at 50% 50%, #000 20%, transparent 78%);
-  }
-  .ctl {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 8px;
-    border: 1px solid rgb(255 255 255 / 0.85);
-    border-radius: 24px;
-    background: rgb(255 255 255 / 0.8);
-    -webkit-backdrop-filter: blur(16px) saturate(1.6);
-    backdrop-filter: blur(16px) saturate(1.6);
-    box-shadow:
-      inset 0 1px 0 #fff,
-      0 16px 40px -16px rgb(11 40 80 / 0.4);
-  }
-  .ctl-name {
-    padding: 6px 10px 0;
-    color: var(--muted);
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-  .rail {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
-  }
-  .rail button,
-  .rail label span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border: 0;
-    border-radius: 16px;
-    background: none;
-    color: var(--ink);
-    font-size: 0.9375rem;
-    font-weight: 550;
-    white-space: nowrap;
-    cursor: pointer;
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease,
-      transform 0.15s var(--ease);
-  }
-  .rail label {
-    display: flex;
-  }
-  .rail label span {
-    flex: 1;
-  }
-  .rail button:hover,
-  .rail label:hover span {
-    background: rgb(11 28 44 / 0.08);
-  }
-  .rail button:active,
-  .rail label:active span {
-    transform: scale(0.97);
-  }
-  .rail button[aria-pressed='true'],
-  .rail input:checked + span {
-    background: var(--ink);
-    color: #fff;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.2),
-      0 6px 14px -6px rgb(11 28 44 / 0.6);
-  }
-  .rail input {
-    position: absolute;
+    z-index: 6;
+    inset: 11px;
+    border-radius: 37px;
+    background: #04060d;
     opacity: 0;
     pointer-events: none;
+    transition: opacity 0.35s;
   }
-  .rail input:focus-visible + span {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
+  .dock.off::after {
+    opacity: 0.94;
+    pointer-events: auto;
   }
-  .ctl-langs {
-    width: min(100%, 420px);
+  .keys {
+    position: absolute;
+    left: 1005px;
+    top: 812.5px;
+    width: 309px;
+    display: flex;
+    justify-content: space-between;
   }
-  .ctl-langs #rail-langs {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  /* small on the picture, but with a finger-sized target around them */
+  .keys button::after {
+    content: '';
+    position: absolute;
+    inset: -9px -1px;
   }
-  .mode {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    padding: 4px;
-    border-radius: 20px;
-    background: rgb(11 28 44 / 0.07);
+  .bar nav a,
+  .foot a {
+    padding: 10px 0;
+    margin: -10px 0;
   }
-  .mode label span {
-    gap: 8px;
+  .keys button {
+    position: relative;
+    width: 35px;
+    height: 29px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: rgb(3 14 120 / 0.4);
+    color: #fff;
+    font-weight: 850;
+    font-size: 14px;
+    cursor: pointer;
   }
-  .mode svg {
-    width: 16px;
-    height: 16px;
-  }
-  .mode input:checked + span {
+  .keys button[aria-pressed='true'] {
     background: #fff;
-    color: var(--ink);
+    color: var(--blue);
+  }
+
+  /* ---------- break it ---------- */
+  .sec {
+    position: relative;
+    overflow: hidden;
+  }
+  .break {
+    height: 1024px;
+    background: #ff7d2e;
+  }
+  .break .t {
+    position: absolute;
+    z-index: 3;
+    left: var(--pad);
+    top: 84px;
+  }
+  .break .t p {
+    width: 440px;
+    margin-top: 18px;
+  }
+  .break .mach {
+    position: absolute;
+    left: calc(50% - 292px);
+    bottom: 0;
+    transform: scale(1.16);
+    transform-origin: 0 100%;
+  }
+  .faults {
+    position: absolute;
+    z-index: 4;
+    left: var(--pad);
+    bottom: 92px;
+    width: 344px;
+    display: grid;
+    gap: 12px;
+  }
+  .faults button {
+    padding: 15px 18px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
     box-shadow:
-      0 1px 2px rgb(11 28 44 / 0.16),
-      0 4px 10px -4px rgb(11 28 44 / 0.3);
+      0 2px 2px rgb(90 30 0 / 0.25),
+      0 16px 22px -14px rgb(90 30 0 / 0.7);
+    transition: transform 0.2s var(--ease);
   }
-  .stage-note {
-    max-width: 36em;
-    margin: 22px auto 0;
-    color: var(--muted);
-    font-size: var(--small);
-    line-height: 1.5;
-    text-align: center;
-    text-wrap: balance;
+  .faults button:nth-child(odd) {
+    transform: rotate(-1.3deg);
   }
-  @media (min-width: 900px) {
+  .faults button:nth-child(even) {
+    transform: rotate(1deg);
+  }
+  .faults button:hover {
+    transform: translateX(10px);
+  }
+  .faults button[aria-pressed='true'] {
+    background: var(--ink);
+    color: #fff;
+  }
+  .faults b {
+    display: block;
+    font-weight: 850;
+    font-size: 20px;
+    line-height: 1.15;
+  }
+  .faults small {
+    display: block;
+    margin-top: 5px;
+    font: 600 12.6px/1.35 var(--fm);
+    opacity: 0.78;
+  }
+  .faults .fix {
+    display: none;
+  }
+
+  /* ---------- languages ---------- */
+  .belt {
+    height: calc(max(1440px, 100vw) * 0.5278 + 230px);
+    background: #ffd23c;
+  }
+  .belt .t {
+    position: absolute;
+    z-index: 3;
+    left: var(--pad);
+    top: 96px;
+    width: 1290px;
+  }
+  .belt .t p {
+    width: 520px;
+    margin-top: 20px;
+  }
+  .belt .pic {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: max(1440px, 100vw);
+    aspect-ratio: 1440 / 760;
+    translate: -50% 0;
+  }
+  .belt li {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    translate: -50% -100%;
+    padding: 7px 13px;
+    border-radius: 11px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  /* ---------- inside ---------- */
+  .rack {
+    padding: 120px 0 90px;
+    background: #bdf3d5;
+  }
+  .rack .t {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+    padding: 0 var(--pad);
+  }
+  .rack .t p {
+    width: 430px;
+    padding-bottom: 8px;
+  }
+  .rack .pic {
+    position: relative;
+    left: 50%;
+    width: 1440px;
+    height: 750px;
+    margin-top: 20px;
+    translate: -50% 0;
+  }
+  .rack li {
+    position: absolute;
+    left: calc(125.3px + var(--c) * 414.77px);
+    top: calc(97.4px + var(--l) * 219.6px);
+    width: 359px;
+    height: 148px;
+    padding: 15px 18px 0 20px;
+  }
+  .rack h3 {
+    font-size: 25px;
+  }
+  .rack li p {
+    margin-top: 5px;
+    font-size: 16.4px;
+    line-height: 1.28;
+    color: var(--ink-2);
+  }
+  .rack code {
+    position: absolute;
+    left: 20px;
+    bottom: 13px;
+    font: 600 13.4px var(--fm);
+    color: var(--blue);
+  }
+
+  /* ---------- agents ---------- */
+  .agent {
+    min-height: 880px;
+    background: #d8caff;
+  }
+  .agent .t {
+    position: relative;
+    z-index: 3;
+    padding: 120px var(--pad);
+  }
+  .agent h2 {
+    width: 560px;
+    font-size: 120px;
+  }
+  .agent .t p {
+    width: 450px;
+    margin-top: 24px;
+  }
+  .agent ul {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 8px;
+    width: max-content;
+    margin-top: 26px;
+  }
+  .agent li {
+    padding: 11px 16px;
+    border-radius: 13px;
+    background: rgb(255 255 255 / 0.6);
+    font: 600 15.5px/1.2 var(--fm);
+  }
+  .agent .pic {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 990px;
+    height: 680px;
+    transform: scale(0.87);
+    transform-origin: 100% 100%;
+  }
+  .agent .lcd {
+    left: 54px;
+    top: 438px;
+    width: 434px;
+  }
+
+  /* ---------- the first app made with it ---------- */
+  .wool {
+    height: 980px;
+    background: #ffd8c0;
+  }
+  .wool .t {
+    position: absolute;
+    z-index: 3;
+    left: var(--pad);
+    top: 150px;
+    width: 560px;
+  }
+  .wool .icon {
+    width: 104px;
+    height: 104px;
+    margin-bottom: 35px;
+    border-radius: 24px;
+    box-shadow: 0 16px 26px -12px rgb(120 50 10 / 0.7);
+  }
+  .wool .t p {
+    width: 460px;
+    margin: 24px 0 28px;
+  }
+  .wool .pic {
+    position: absolute;
+    left: calc(50% - 300px);
+    bottom: 0;
+    width: 1040px;
+    height: 960px;
+  }
+  .wool .shot {
+    position: absolute;
+    left: 57.655%;
+    top: 15.295%;
+    width: 30.524%;
+    height: 68.987%;
+    padding: 11.5px;
+    border-radius: 52px;
+    background: linear-gradient(135deg, #fbfcfd, #c9cdd4 12%, #8c929c 28%, #eceef1 46%, #99a0aa 64%, #d5d9df 82%, #f5f6f8);
+  }
+  .wool .shot::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 48px;
+    background: #05070a;
+  }
+  .wool .shot img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 40px;
+  }
+
+  /* ---------- your own label ---------- */
+  .start {
+    padding: 130px var(--pad);
+    background: #ffb1d0;
+  }
+  .start .g {
+    display: grid;
+    grid-template-columns: 1fr 600px;
+    gap: 60px;
+    align-items: start;
+  }
+  .start .g > * {
+    min-width: 0;
+  }
+  .start label {
+    display: block;
+    margin-top: 20px;
+    font-weight: 800;
+    font-size: 17px;
+  }
+  .start input {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: 60px;
+    margin-top: 6px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    font: 750 20px var(--f);
+    color: var(--ink);
+  }
+  .start input[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 3px #c4161c;
+  }
+  .hint {
+    max-width: 440px;
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .maker {
+    position: relative;
+    margin-top: 20px;
+    padding: 30px;
+    border-radius: 34px;
+    background: linear-gradient(#2b62ff, #1549f0);
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.35),
+      inset 0 -10px 20px rgb(0 10 90 / 0.35),
+      0 40px 60px -30px rgb(120 0 60 / 0.8);
+  }
+  .slot {
+    position: relative;
+    height: 164px;
+    border-radius: 20px;
+    background: #0a1c66;
+    overflow: hidden;
+    box-shadow: inset 0 10px 18px rgb(0 0 30 / 0.6);
+  }
+  .tape {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    height: 80px;
+    padding: 0 34px 0 26px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(#ff7a33, #ff5a10 45%, #ee4a00);
+    box-shadow: 0 8px 12px -4px rgb(0 0 40 / 0.7);
+    color: #fff;
+    font-weight: 900;
+    font-size: 54px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-shadow:
+      0 -1px 0 rgb(255 255 255 / 0.7),
+      0 2px 1px rgb(120 20 0 / 0.55),
+      0 0 6px rgb(255 255 255 / 0.45);
+    white-space: nowrap;
+  }
+  .tape.b {
+    top: 102px;
+    height: 46px;
+    background: linear-gradient(#26c877, #0da558 45%, #09964e);
+    font-size: 19px;
+    letter-spacing: 0.06em;
+    text-transform: none;
+  }
+  .maker pre {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: rgb(255 255 255 / 0.94);
+    font: 600 14px/1.7 var(--fm);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .maker code {
+    font: inherit;
+  }
+  .maker .btn {
+    margin-top: 16px;
+    background: #ff6410;
+    color: #2b0c00;
+  }
+  .maker .btn:hover {
+    background: #ff7d35;
+  }
+
+  /* ---------- honest part and footer ---------- */
+  .honest code {
+    font: 600 0.84em var(--fm);
+  }
+  .honest {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 64px;
+    padding: 120px var(--pad) 60px;
+    background: #fff;
+  }
+  .honest h2 {
+    font-size: 78px;
+  }
+  .honest ul {
+    margin-top: 18px;
+  }
+  .honest li {
+    position: relative;
+    padding: 15px 0 0 36px;
+  }
+  .honest b {
+    font-weight: 850;
+  }
+  .honest li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 19px;
+    width: 19px;
+    height: 19px;
+    border: 3px solid var(--ink);
+    border-radius: 6px;
+  }
+  .honest .no li::before {
+    top: 27px;
+    height: 4px;
+    border: 0;
+    border-radius: 2px;
+    background: var(--ink);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    padding: 40px var(--pad) 60px;
+    background: #fff;
+    font-weight: 750;
+    font-size: 17px;
+  }
+  .foot a {
+    text-underline-offset: 4px;
+  }
+  .foot .by {
+    margin-left: auto;
+  }
+  .foot .legal {
+    flex-basis: 100%;
+    max-width: 860px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  /* ---------- 1024 to 1439 px: the same layout, scaled as a whole ---------- */
+  @media (min-width: 1024px) and (max-width: 1439px) {
+    .sec,
+    .honest,
+    .foot {
+      zoom: var(--wide);
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1239px) {
+    /* small text would get too small, so it grows against the scale */
+    .valley,
+    .valley p {
+      font-size: 21px;
+      line-height: 1.36;
+    }
+    .sec .t p,
+    .honest li {
+      font-size: 23px;
+    }
+    .foot .legal,
+    .rack li p {
+      font-size: 18px;
+    }
+    .rack .t p,
+    .break .t p {
+      width: 500px;
+    }
+  }
+
+  /* ---------- below 1024 px: portrait, with pictures made for it ---------- */
+  @media (max-width: 1023px) {
+    :root {
+      --pad: max(18px, calc(50vw - 282px));
+    }
+    body {
+      font-size: 18px;
+    }
+    h2,
+    .agent h2 {
+      width: auto;
+      font-size: min(21vw, 126px);
+    }
+    .sec .t,
+    .agent .t {
+      position: relative;
+      left: auto;
+      top: auto;
+      display: block;
+      width: auto;
+      padding: 0 var(--pad);
+    }
+    .sec .t p {
+      width: auto;
+      max-width: 520px;
+      margin: 18px 0 0;
+      padding: 0;
+      text-wrap: pretty;
+    }
+    .break,
+    .belt,
+    .rack,
+    .agent,
+    .wool {
+      height: auto;
+      min-height: 0;
+      padding: 76px 0 48px;
+    }
+    /* every picture is drawn on a 390 px wide sheet and scaled to the screen, up to 600 px */
+    .mach,
+    .sec .mach,
+    .sec .pic {
+      position: relative;
+      inset: auto;
+      width: 390px;
+      margin: 0 auto;
+      transform: none;
+      translate: none;
+      zoom: var(--tall);
+    }
+
+    .hero {
+      height: auto;
+      min-height: 0;
+    }
     .stage {
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      align-items: center;
-      column-gap: clamp(20px, 3vw, 44px);
-      padding-bottom: 0;
-    }
-    .panel {
-      inset: 84px 0;
-    }
-    .rail {
+      position: static;
+      display: flex;
       flex-direction: column;
-      flex-wrap: nowrap;
-      align-items: stretch;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding-bottom: 40px;
+      transform: none;
     }
-    .rail button {
-      justify-content: flex-start;
+    .bar {
+      position: static;
+      width: auto;
+      padding: 12px max(16px, calc(50vw - 284px)) 0 var(--pad);
+      gap: 10px;
     }
-    .phone-wrap {
-      grid-column: 2;
-      grid-row: 1;
+    .bar nav {
+      display: none;
     }
-    .ctl-screens {
-      grid-column: 1;
-      grid-row: 1;
-      justify-self: end;
-      min-width: 168px;
+    .bar .btn {
+      display: inline-flex;
+      min-height: 44px;
+      padding: 0 clamp(12px, 4vw, 16px);
+      border-radius: 14px;
+      font-size: 16px;
     }
-    .ctl-langs {
-      grid-column: 3;
-      grid-row: 1;
-      justify-self: start;
-      width: 252px;
+    .logo {
+      font-size: clamp(14px, 4.25vw, 16.5px);
+      gap: 9px;
     }
-    .ctl-langs #rail-langs {
+    .logo svg {
+      width: 32px;
+      height: 32px;
+    }
+    h1 {
+      position: static;
+      margin: 20px 0 0;
+      padding: 0 var(--pad);
+      font-size: calc(min(100vw, 600px) * 0.2);
+    }
+    h1 em {
+      display: table;
+      padding-top: 0;
+      margin-bottom: -0.06em;
+    }
+    .valley {
+      display: contents;
+    }
+    .valley p {
+      display: block;
+      padding: 0 var(--pad);
+      font-size: 17.5px;
+      line-height: 1.34;
+    }
+    .valley .pos {
+      order: 1;
+      margin-top: 8px;
+      text-wrap: balance;
+    }
+    .stage .mach {
+      order: 2;
+      position: relative;
+      inset: auto;
+      margin-top: 6px;
+    }
+    .valley .more {
+      order: 3;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+    .valley .row {
+      order: 4;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding: 0 var(--pad);
+    }
+    .valley .row .btn {
+      flex: 1 1 160px;
+    }
+
+    .stage .mach {
+      height: 1112px;
+      --feed-x: 15px;
+      --feed-y: -190px;
+      --feed-s: 0.58;
+      --lx: 48.6px;
+      --lp: 48.79px;
+      --ly: 249.7px;
+      --ls: 56px;
+      --core: 19px;
+      --rim: 27px;
+      --sx: 0px;
+      --sy: 215px;
+      --sw: 390px;
+      --sh: 70px;
+      --green: url('machine/hero-m-green.avif');
+      --glow: 20px 15px;
+    }
+    .lamps span {
+      left: -24px;
+      top: 25px;
+      width: 48px;
+      font: 800 12.8px/1 var(--fx);
+    }
+    .lamps span::before {
+      inset: -3px 1.5px -3px;
+      border-radius: 5px;
+    }
+    .lcd {
+      left: 37px;
+      top: 303px;
+      width: 206px;
+      height: 87px;
+      padding: 3px 7px;
+      clip-path: inset(4px 0 0);
+      font-size: 11.3px;
+      line-height: 16px;
+    }
+    .w {
+      display: none !important;
+    }
+    .push {
+      left: 268px;
+      top: 311px;
+      width: 87px;
+      height: 90px;
+      padding: 4px 0 0;
+      font-size: 25px;
+    }
+    .push::before {
+      left: -13px;
+      top: -21px;
+      width: 112px;
+      height: 120px;
+      background-image: url('machine/hero-m-press.avif');
+    }
+    .push.dn span {
+      transform: translateY(-6px) scale(0.95);
+    }
+    .light {
+      display: none;
+    }
+    .dock {
+      left: 63.2px;
+      top: 453px;
+    }
+    .dock .phone {
+      --pw: 244.1;
+    }
+    /* Safari sets small text wider: keep the three links on one line, and let the list fade out instead of being cut by the button */
+    .dock .p-links {
+      column-gap: 12px;
+    }
+    .dock .p-scroll {
+      -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), transparent);
+      mask-image: linear-gradient(#000 calc(100% - 34px), transparent);
+    }
+    .dock::after {
+      inset: 9px;
+      border-radius: 31px;
+    }
+    .keys {
+      left: 50px;
+      top: 1018px;
+      width: 290px;
+    }
+    .keys button {
+      width: 34px;
+      height: 30px;
+    }
+
+    .break .mach {
+      height: 396px;
+      margin-top: 6px;
+      --feed-x: 15px;
+      --feed-y: -248px;
+      --feed-s: 0.58;
+      --sink: 92px;
+      --lx: 48.6px;
+      --lp: 48.79px;
+      --ly: 191.5px;
+      --ls: 56px;
+      --core: 19px;
+      --rim: 27px;
+      --sx: 0px;
+      --sy: 157px;
+      --sw: 390px;
+      --sh: 70px;
+      --green: url('machine/monitor-m-green.avif');
+      --red: url('machine/monitor-m-red.avif');
+      --glow: 20px 15px;
+    }
+    .break .lcd {
+      left: 41px;
+      top: 240px;
+      width: 308px;
+      height: 91px;
+      padding: 4px 9px;
+      clip-path: inset(4.6px 0 0);
+      scroll-margin: 90px 0 24px;
+      font-size: 12.2px;
+      line-height: 20.6px;
+    }
+    .break .push {
+      display: none;
+    }
+    .faults {
+      position: static;
+      width: auto;
+      margin-top: 2px;
+      padding: 0 var(--pad);
       grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
-    .ctl-langs label span {
-      justify-content: flex-start;
+    .faults button {
+      padding: 12px 16px 11px;
     }
-    .mode label span {
+    .faults button:nth-child(n) {
+      transform: none;
+    }
+    .faults b {
+      font-size: 18.5px;
+    }
+    .faults .fix {
+      grid-column: span 2;
+      display: block;
+      text-align: center;
+      background: #087f46;
+      color: #fff;
+    }
+
+    .belt .pic {
+      height: 560px;
+      aspect-ratio: auto;
+      margin-top: 26px;
+    }
+    .belt li {
+      left: calc(var(--mx) * 1px);
+      top: calc(var(--my) * 1px);
+      translate: -50% -50%;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      color: #1d0700;
+      font: 850 17px/1 var(--fx);
+      letter-spacing: 0.01em;
+    }
+
+    .rack .pic {
+      left: auto;
+      height: 1234px;
+      margin-top: 28px;
+    }
+    .rack li {
+      left: 41px;
+      top: calc(88px + (var(--l) * 3 + var(--c)) * 123.3px);
+      width: 308px;
+      height: 89px;
+      padding: 8px 12px 0 14px;
+    }
+    .rack h3 {
+      font-size: 20px;
+    }
+    .rack .pic li p {
+      margin-top: 3px;
+      font-size: 14.4px;
+      line-height: 1.22;
+    }
+    .rack code {
+      left: 14px;
+      bottom: 8px;
+      font-size: 12px;
+    }
+
+    .agent ul {
+      display: flex;
+      flex-wrap: wrap;
+      width: auto;
+      margin-top: 20px;
+    }
+    .agent li {
+      padding: 9px 13px;
+      font-size: 14.5px;
+    }
+    /* the arm reaches in from the right edge of the screen */
+    .agent .pic {
+      height: 432px;
+      margin: 18px 0 0 auto;
+    }
+    .agent .lcd {
+      left: 41px;
+      top: 106px;
+      width: 308px;
+      height: 112px;
+      padding: 8px 10px;
+      font-size: 13.4px;
+      line-height: 22px;
       justify-content: center;
     }
-    .stage .paper {
-      --s: 1;
-      display: block;
-      margin: 0;
+
+    .wool .t p {
+      margin: 18px 0 22px;
     }
-    .stage .p5 {
-      --rot: -8deg;
-      --t: 8.5s;
-      top: 22px;
-      left: clamp(-36px, 50% - 620px, 24px);
+    .wool .icon {
+      width: 84px;
+      height: 84px;
+      margin-bottom: 20px;
+      border-radius: 20px;
     }
-    .stage .p6 {
-      --rot: 7deg;
-      --t: 7s;
-      --dl: -3s;
-      top: auto;
-      bottom: 6px;
-      left: auto;
-      right: clamp(-30px, 50% - 610px, 24px);
+    .wool .pic {
+      height: 664px;
+      margin-top: 22px;
+    }
+    .wool .shot {
+      display: none;
+    }
+
+    .start {
+      padding: 76px var(--pad);
+    }
+    .start .t {
+      padding: 0;
+    }
+    .start .g,
+    .honest {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+    }
+    .start input {
+      max-width: none;
+    }
+    .maker {
+      margin-top: 0;
+      padding: 18px;
+      border-radius: 28px;
+    }
+    .maker .btn {
+      width: 100%;
+    }
+    .honest {
+      gap: 56px;
+      padding: 76px var(--pad) 40px;
+    }
+    .honest h2 {
+      font-size: min(14.4vw, 78px);
+    }
+    .foot .by {
+      margin-left: 0;
+    }
+  }
+  @media (min-width: 1024px) {
+    .n {
+      display: none !important;
+    }
+  }
+  @media (hover: none) {
+    /* the preview must not catch the swipe that scrolls the page: it scrolls by itself only after a tap on it */
+    .phone:not(.on) .p-scroll {
+      overflow: hidden;
+    }
+  }
+  @media (max-width: 639px) {
+    /* short buttons, so the machine and all of them are on the screen together; the display has the details */
+    .faults button {
+      padding: 9px 12px;
+    }
+    .faults b {
+      font-size: 16.5px;
+    }
+    .faults small {
+      display: none;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .valley .pos,
+    .sec .t p {
+      font-size: 21px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
     }
   }
 
@@ -1171,16 +1493,6 @@
     height: 12%;
     border-radius: 0 2px 2px 0;
     background: linear-gradient(270deg, #6f757f, #c5c9d0 60%, #9aa0aa);
-  }
-  @media (min-width: 720px) {
-    .phone {
-      --pw: 336;
-    }
-  }
-  @media (min-width: 900px) and (max-width: 1100px) {
-    .phone {
-      --pw: 300;
-    }
   }
   .screen {
     position: relative;
@@ -1748,2326 +2060,379 @@
     font-size: 13px;
     text-align: center;
   }
+  /* headings inside the app keep the app's own type */
+  :where(.screen) h3 {
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+  }
   /* build:phone-tokens */
-
-  /* worlds: full sections that sit in the page as large rounded panels */
-  .world {
-    position: relative;
-    margin-inline: clamp(8px, 1.2vw, 16px);
-    padding-block: var(--section);
-    border-radius: var(--r-xl);
-    isolation: isolate;
-    overflow: clip;
-  }
-  .world.night {
-    color: #fff;
-    --ring: #fff;
-  }
-  .world-head {
-    row-gap: 20px;
-    align-items: end;
-  }
-  .world-head > * {
-    grid-column: 1 / -1;
-  }
-  .world-head .lead {
-    max-width: 32em;
-  }
-  @media (min-width: 980px) {
-    .world-head h2 {
-      grid-column: 1 / 8;
-    }
-    .world-head .lead {
-      grid-column: 8 / -1;
-      padding-bottom: 0.4em;
-    }
-  }
-  /* shared: a macOS style window */
-  .win {
-    display: flex;
-    flex-direction: column;
-    border-radius: 18px;
-    background: var(--term);
-    color: var(--term-ink);
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.1),
-      inset 0 1px 0 rgb(255 255 255 / 0.16),
-      0 30px 60px -20px rgb(0 0 0 / 0.7),
-      0 0 0 1px rgb(0 0 0 / 0.4);
-    overflow: hidden;
-  }
-  .win-bar {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 48px;
-    padding: 0 8px 0 16px;
-    background: linear-gradient(180deg, #1b2a40, var(--term-bar));
-    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
-    font-size: var(--small);
-  }
-  .win-dots {
-    display: flex;
-    gap: 8px;
-  }
-  .win-dots i {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #ff5f57;
-    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.2);
-  }
-  .win-dots i:nth-child(2) {
-    background: #febc2e;
-  }
-  .win-dots i:nth-child(3) {
-    background: #28c840;
-  }
-  .win-bar b {
-    font-family: var(--f-code);
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .win-side {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding-right: 8px;
-    color: var(--term-dim);
-  }
-  .win pre {
-    margin: 0;
-    padding: 16px 20px 18px;
-    overflow-x: auto;
-    font-size: 0.8125rem;
-    line-height: 1.65;
-    white-space: pre;
-    scrollbar-width: thin;
-    scrollbar-color: #3a4c66 transparent;
-  }
-  .win pre:focus-visible {
-    outline-offset: -3px;
-  }
-  .win .c {
-    color: var(--term-dim);
-  }
-  .win .ok {
-    color: var(--term-ok);
-  }
-  .win .bad {
-    color: var(--term-bad);
-  }
-  .win-foot {
-    padding: 14px 20px 16px;
-    background: var(--term-bar);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
-    color: var(--term-dim);
-    font-size: var(--small);
-    line-height: 1.5;
-  }
-  .win-foot code {
-    color: var(--term-ink);
-  }
-
-  /* checks: a deep night, so the terminal glows */
-  .checks {
-    --g: linear-gradient(92deg, #6ff2b8 0%, #62d6ff 55%, #b3b9ff 100%);
-    background:
-      radial-gradient(48% 52% at 4% 0%, rgb(22 140 100 / 0.6) 0%, transparent 72%),
-      radial-gradient(44% 50% at 100% 14%, rgb(70 76 214 / 0.5) 0%, transparent 72%),
-      radial-gradient(60% 44% at 46% 108%, rgb(16 150 120 / 0.42) 0%, transparent 72%),
-      linear-gradient(180deg, #06111e 0%, #081a2a 55%, #06131f 100%);
-  }
-  .checks::before {
-    /* a field of small lights, fading out toward the bottom */
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(rgb(255 255 255 / 0.2) 1px, transparent 1.6px) 0 0 / 30px 30px;
-    -webkit-mask-image: radial-gradient(80% 60% at 50% 0%, #000, transparent);
-    mask-image: radial-gradient(80% 60% at 50% 0%, #000, transparent);
-  }
-  .checks .lead {
-    color: #c9d6e4;
-  }
-  .checks .lead code {
-    color: #fff;
-  }
-  .run {
-    margin-top: clamp(36px, 5vw, 64px);
-    row-gap: 28px;
-    align-items: start;
-  }
-  .term,
-  .cards {
-    grid-column: 1 / -1;
-  }
-  .term {
-    transition: box-shadow 0.8s ease;
-  }
-  .term.done {
-    box-shadow:
-      inset 0 0 0 1px rgb(61 220 151 / 0.4),
-      inset 0 1px 0 rgb(255 255 255 / 0.16),
-      0 30px 60px -20px rgb(0 0 0 / 0.7),
-      0 0 110px -24px rgb(61 220 151 / 0.6);
-  }
-  .term-state {
-    font-size: 0.8125rem;
-    text-align: right;
-  }
-  .term.done .term-state {
-    color: var(--term-ok);
-  }
-  .replay {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 44px;
-    padding: 0 12px;
-    border: 0;
-    border-radius: 12px;
-    background: rgb(255 255 255 / 0.08);
-    color: var(--term-ink);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-  }
-  .replay[hidden] {
-    display: none;
-  }
-  .replay:hover {
-    background: rgb(255 255 255 / 0.16);
-  }
-  .replay svg {
-    width: 15px;
-    height: 15px;
-  }
-  .term .ln {
-    display: block;
-    min-height: 1.65em;
-  }
-  @media (max-width: 619px) {
-    .term pre {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-  }
-  .term.live .ln {
-    opacity: 0;
-  }
-  .term.live .ln.on {
-    opacity: 1;
-    transition: opacity 0.2s ease;
-  }
-  .term .ln.typing::after {
-    content: '';
-    display: inline-block;
-    width: 0.55em;
-    height: 1.05em;
-    margin-left: 2px;
-    background: var(--term-ok);
-    vertical-align: text-bottom;
-  }
-  .term .result {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin-bottom: 8px;
-    color: #fff;
-    font-weight: 550;
-    transition: opacity 0.4s ease;
-  }
-  .term .result .seal {
-    flex: none;
-    width: 22px;
-    height: 22px;
-    color: var(--term-ok);
-  }
-  .term .result .seal path {
-    stroke: #06241a;
-  }
-  .term.live:not(.done) .result {
-    opacity: 0.35;
-  }
-
-  .cards {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 18px 18px 20px;
-    border-radius: var(--r-m);
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.035));
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
-    transition:
-      box-shadow 0.4s ease,
-      transform 0.4s var(--ease);
-  }
-  .card::before {
-    /* the green wash of a passed check */
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(160deg, rgb(61 220 151 / 0.2), rgb(61 220 151 / 0.04) 60%);
-    box-shadow: inset 0 0 0 1px rgb(61 220 151 / 0.5);
-    transition: opacity 0.45s ease;
-    pointer-events: none;
-  }
-  .card h3 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 1.0625rem;
-  }
-  .card .seal {
-    width: 26px;
-    height: 26px;
-    color: var(--term-ok);
-    transition:
-      transform 0.5s var(--spring),
-      opacity 0.2s ease;
-  }
-  .card .seal path {
-    stroke: #06241a;
-  }
-  .card code {
-    position: relative;
-    padding: 3px 9px;
-    border-radius: 8px;
-    background: rgb(255 255 255 / 0.09);
-    color: #e6edf5;
-    font-size: 0.78125rem;
-  }
-  .card p {
-    position: relative;
-    color: #b9c7d6;
-    font-size: 0.9375rem;
-    line-height: 1.45;
-  }
-  .card p code {
-    padding: 1px 6px;
-  }
-  .card.gate::before {
-    background: linear-gradient(160deg, rgb(124 155 255 / 0.24), rgb(61 220 151 / 0.08) 70%);
-  }
-  /* before its step has run, a card is dim and has no seal */
-  .cards.live .card:not(.passed)::before {
-    opacity: 0;
-  }
-  .cards.live .card:not(.passed) .seal {
-    opacity: 0.25;
-    transform: scale(0.4) rotate(-40deg);
-  }
-  .cards.live .card.running {
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.5),
-      0 0 40px -10px rgb(98 214 255 / 0.6);
-    transform: translateY(-2px);
-  }
-  @media (min-width: 620px) {
-    .cards {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-  }
-  @media (min-width: 1040px) {
-    .term {
-      grid-column: 1 / 7;
-      position: sticky;
-      top: 96px;
-    }
-    .cards {
-      grid-column: 7 / -1;
-    }
-  }
-
-  /* languages: a warm world. The pills choose, the simulator screenshots prove. */
-  .langs {
-    --g: linear-gradient(92deg, #c2410c 0%, #be185d 100%);
-    position: relative;
-    padding-block: var(--section);
-    isolation: isolate;
-    background:
-      radial-gradient(46% 30% at 90% 6%, #ffd9b0 0%, transparent 72%),
-      radial-gradient(44% 28% at 6% 10%, #ffec9e 0%, transparent 72%),
-      radial-gradient(40% 24% at 50% 0%, #ffe9f0 0%, transparent 72%),
-      radial-gradient(54% 30% at 50% 100%, #ffd6e4 0%, transparent 72%),
-      linear-gradient(180deg, #ffffff 0%, #fffaf0 14%, #fff7ea 84%, #ffffff 100%);
-    overflow: hidden;
-  }
-  .langs-head {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    text-align: center;
-  }
-  .langs-head .lead {
-    max-width: 40em;
-    color: var(--ink-2);
-    text-wrap: pretty;
-  }
-  .lang-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: clamp(24px, 3vw, 36px);
-  }
-  .lang-list label {
-    position: relative;
-    display: block;
-    cursor: pointer;
-  }
-  .lang-list input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .lang-list .row {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1px;
-    min-height: 54px;
-    padding: 7px 18px;
-    border-radius: 18px;
-    background: #fff;
-    box-shadow:
-      inset 0 0 0 1px rgb(120 60 20 / 0.1),
-      0 1px 2px rgb(120 60 20 / 0.08),
-      0 8px 16px -8px rgb(160 70 20 / 0.25);
-    font-weight: 600;
-    line-height: 1.2;
-    transition:
-      transform 0.18s var(--ease),
-      background-color 0.18s ease,
-      color 0.18s ease;
-  }
-  .lang-list .row small {
-    color: #6b4a3a;
-    font-family: var(--f-code);
-    font-size: 0.71875rem;
-    font-weight: 450;
-    white-space: nowrap;
-  }
-  .lang-list label:hover .row {
-    transform: translateY(-2px);
-  }
-  .lang-list input:checked + .row {
-    background: linear-gradient(100deg, #c2410c, #be185d);
-    color: #fff;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.3),
-      0 10px 20px -8px rgb(190 24 93 / 0.6);
-  }
-  .lang-list input:checked + .row small {
-    color: #fff;
-  }
-  .lang-list input:focus-visible + .row {
-    outline: 2px solid var(--ring);
-    outline-offset: 3px;
-  }
-  /* the fan: five small devices, the outer ones turned away, on a warm panel they break out of */
-  .fan-stage {
-    position: relative;
-    margin-top: clamp(40px, 5vw, 72px);
-    isolation: isolate;
-  }
-  .fan-panel {
-    position: absolute;
-    inset: 12% 0 24%;
-    z-index: -1;
-    border-radius: var(--r-xl);
-    background:
-      radial-gradient(50% 80% at 8% 0%, #ffe07a 0%, transparent 62%),
-      radial-gradient(50% 80% at 96% 100%, #ff7fb0 0%, transparent 62%),
-      radial-gradient(40% 60% at 60% 0%, #ffc48a 0%, transparent 62%),
-      linear-gradient(150deg, #ffb35c 0%, #ff8c69 52%, #ff6f8f 100%);
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.45),
-      inset 0 2px 0 rgb(255 255 255 / 0.5),
-      0 40px 80px -40px rgb(230 90 60 / 0.6);
-    overflow: hidden;
-  }
-  .fan-panel::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-radial-gradient(circle at 50% 120%, transparent 0 78px, rgb(255 255 255 / 0.3) 79px 80.5px);
-    -webkit-mask-image: radial-gradient(circle at 50% 110%, #000 30%, transparent 80%);
-    mask-image: radial-gradient(circle at 50% 110%, #000 30%, transparent 80%);
-  }
-  .shots {
-    --pw: 190;
-    display: flex;
-    gap: 16px;
-    padding: 8px 16px 4px;
-    margin-inline: -16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .shots::-webkit-scrollbar {
-    display: none;
-  }
-  .shots li {
-    flex: none;
-    width: calc(var(--pw) * 1.08px);
-    scroll-snap-align: center;
-  }
-  .dev {
-    position: relative;
-    padding: calc(var(--pw) * 0.04px);
-    border-radius: calc(var(--pw) * 0.1644px);
-    background: linear-gradient(
-      135deg,
-      #fbfcfd 0%,
-      #c9cdd4 12%,
-      #8c929c 28%,
-      #eceef1 46%,
-      #99a0aa 64%,
-      #d5d9df 82%,
-      #f5f6f8 100%
-    );
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.6),
-      inset 0 0 0 1.5px rgb(70 76 88 / 0.5),
-      0 14px 24px -10px rgb(90 30 10 / 0.35),
-      0 36px 56px -24px rgb(90 30 10 / 0.5);
-  }
-  .dev::before {
-    content: '';
-    position: absolute;
-    inset: calc(var(--pw) * 0.014px);
-    border-radius: calc(var(--pw) * 0.148px);
-    background: #05070a;
-  }
-  .dev .glass {
-    position: relative;
-    border-radius: calc(var(--pw) * 0.1244px);
-    background: #fff;
-    overflow: hidden;
-  }
-  .dev .glass::after {
-    /* the island: the simulator screenshot has none */
-    content: '';
-    position: absolute;
-    top: 1.4%;
-    left: 50%;
-    width: 28%;
-    height: 3.8%;
-    border-radius: 999px;
-    background: #000;
-    transform: translateX(-50%);
-  }
-  .dev img {
-    /* a hair wider than the frame: the simulator leaves a sliver at the edge of some screenshots */
-    width: 102%;
-    max-width: none;
-    margin-left: -1%;
-  }
-  .shots p {
-    margin-top: 14px;
-    padding-inline: 4px;
-    font-size: var(--small);
-    font-weight: 550;
-    line-height: 1.35;
-    text-align: center;
-    text-wrap: balance;
-  }
-  .proof-note {
-    max-width: 46em;
-    margin: clamp(20px, 3vw, 36px) auto 0;
-    color: var(--ink-2);
-    font-size: 0.9375rem;
-    text-align: center;
-    text-wrap: pretty;
-  }
-  .proof-note code {
-    padding: 0.1em 0.4em;
-    border-radius: 6px;
-    background: rgb(255 255 255 / 0.8);
-    box-shadow: inset 0 0 0 1px rgb(120 60 20 / 0.12);
-  }
-  @media (min-width: 820px) {
-    .shots {
-      --pw: clamp(128px, 15.4vw, 218px);
-      justify-content: center;
-      gap: 0;
-      padding: 28px 0 4px;
-      margin: 0;
-      overflow: visible;
-    }
-    /* --pw is a length here, so the frame maths uses it directly */
-    .shots li {
-      width: calc(var(--pw) * 1.08);
-      margin-inline: calc(var(--pw) * -0.02);
-      z-index: calc(3 - var(--a));
-    }
-    .shots .dev {
-      padding: calc(var(--pw) * 0.04);
-      border-radius: calc(var(--pw) * 0.1644);
-      transform: perspective(1500px) translateY(calc(var(--a) * 16px)) rotateY(calc(var(--i) * -13deg))
-        scale(calc(1.08 - var(--a) * 0.06));
-      transform-origin: 50% 60%;
-    }
-    .shots .dev::before {
-      inset: calc(var(--pw) * 0.014);
-      border-radius: calc(var(--pw) * 0.148);
-    }
-    .shots .dev .glass {
-      border-radius: calc(var(--pw) * 0.1244);
-    }
-    .shots p {
-      margin-top: 38px;
-    }
-  }
-
-  /* inside: the parts of the repo as a bento grid. Each card: what it is, what you get, what checks it. */
-  .inside {
-    position: relative;
-    padding-block: var(--section);
-    isolation: isolate;
-    background:
-      radial-gradient(40% 22% at 0% 4%, #e2f7ec 0%, transparent 72%),
-      radial-gradient(40% 22% at 100% 10%, #ebe6ff 0%, transparent 72%),
-      radial-gradient(44% 20% at 100% 96%, #e0f1ff 0%, transparent 72%),
-      linear-gradient(180deg, #ffffff 0%, #f5f8fc 12%, #f5f8fc 88%, #ffffff 100%);
-  }
-  .inside h2 {
-    font-size: clamp(2rem, 1.05rem + 3.3vw, 3.625rem);
-    line-height: 1.02;
-  }
-  @media (max-width: 1099px) {
-    .inside h2 .l {
-      display: inline;
-    }
-  }
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: clamp(32px, 4.4vw, 60px);
-  }
-  .bento {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 14px 14px 24px;
-    border-radius: var(--r-l);
-    background: #fff;
-    box-shadow:
-      inset 0 0 0 1px rgb(11 28 44 / 0.06),
-      0 1px 2px rgb(11 28 44 / 0.04),
-      0 16px 32px -16px rgb(11 28 44 / 0.16);
-    transition:
-      transform 0.3s var(--ease),
-      box-shadow 0.3s var(--ease);
-  }
-  .bento:hover {
-    transform: translateY(-3px);
-    box-shadow:
-      inset 0 0 0 1px rgb(11 28 44 / 0.06),
-      0 2px 4px rgb(11 28 44 / 0.05),
-      0 28px 44px -18px rgb(11 28 44 / 0.24);
-  }
-  .bento .tx {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding-inline: 10px;
-  }
-  .bento h3 {
-    font-size: 1.375rem;
-  }
-  .bento .path,
-  .bento p code {
-    padding: 2px 8px;
-    border-radius: 8px;
-    background: #eef2f7;
-    color: var(--ink);
-    font-size: 0.78125rem;
-    overflow-wrap: anywhere;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-  .bento p {
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--ink-2);
-  }
-  .bento p b {
-    display: block;
-    margin-bottom: 2px;
-    color: var(--ink);
-    font-size: 0.8125rem;
-    font-weight: 700;
-  }
-  .bento .by b {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--pass-deep);
-  }
-  .bento .by b svg {
-    width: 14px;
-    height: 14px;
-  }
-  .bento .by code {
-    background: var(--pass-soft);
-    color: #0a4a2d;
-  }
-  /* vignettes: small drawings of the part, with the app's own words where there are words */
-  .vg {
-    position: relative;
-    display: grid;
-    place-items: center;
-    min-height: 176px;
-    padding: 20px;
-    border-radius: 18px;
-    background: var(--tint, #eef2f7);
-    color: var(--ink);
-    font-size: 0.75rem;
-    font-weight: 550;
-    line-height: 1.3;
-    overflow: hidden;
-  }
-  .ui {
-    display: grid;
-    gap: 7px;
-    width: min(100%, 248px);
-    padding: 12px;
-    border-radius: 16px;
-    background: #fff;
-    box-shadow:
-      0 1px 2px rgb(11 28 44 / 0.08),
-      0 14px 26px -12px rgb(11 28 44 / 0.3);
-  }
-  .ui .r {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 32px;
-    padding: 6px 10px;
-    border-radius: 10px;
-    box-shadow: inset 0 0 0 1.5px #e2e4e9;
-  }
-  .ui .r.sel {
-    box-shadow: inset 0 0 0 2px #2f5bea;
-  }
-  .ui .r small {
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: #f1f3f6;
-    font-size: 0.6875rem;
-  }
-  .ui .cta {
-    padding: 8px;
-    border-radius: 9px;
-    background: #2f5bea;
-    color: #fff;
-    text-align: center;
-  }
-  .ui .bar {
-    height: 6px;
-    border-radius: 3px;
-    background: #e3e9f0;
-  }
-  .tog {
-    position: relative;
-    flex: none;
-    width: 30px;
-    height: 18px;
-    border-radius: 9px;
-    background: #cdd2da;
-  }
-  .tog::after {
-    content: '';
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-  }
-  .vg .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .vg .chips u {
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: #f1f3f6;
-    font: 500 0.6875rem/1.5 var(--f-code);
-    text-decoration: none;
-  }
-  .vg .ico {
-    flex: none;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: linear-gradient(140deg, #5b82ff, #2f5bea);
-  }
-  .vg .head {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-  .vg .head span {
-    display: grid;
-    gap: 1px;
-  }
-  .vg .head small {
-    color: var(--muted);
-    font-size: 0.6875rem;
-    font-weight: 500;
-  }
-  .vg .seal {
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
-    width: 38px;
-    height: 38px;
-    filter: drop-shadow(0 4px 6px rgb(30 127 79 / 0.35));
-  }
-  /* legal: four pages, fanned */
-  .vg-legal {
-    --tint: linear-gradient(150deg, #d9f6e6, #cdeef7);
-  }
-  .vg-legal .pages {
-    position: relative;
-    width: 190px;
-    height: 150px;
-    transform: rotate(-5deg);
-  }
-  .vg-legal .pg {
-    position: absolute;
-    inset: 0 auto auto 0;
-    display: grid;
-    align-content: start;
-    gap: 6px;
-    width: 152px;
-    height: 84px;
-    padding: 8px 10px;
-    border-radius: 10px;
-    background: #fff;
-    box-shadow:
-      0 1px 2px rgb(11 28 44 / 0.1),
-      0 10px 18px -10px rgb(11 28 44 / 0.35);
-    font: 500 0.625rem/1.2 var(--f-code);
-    transform: translate(calc(var(--n) * 12px), calc(var(--n) * 23px));
-  }
-  .vg-legal .pg i {
-    height: 5px;
-    border-radius: 3px;
-    background: #e3e9f0;
-  }
-  /* data: the table, and the three copies kept behind it */
-  .vg-data {
-    --tint: linear-gradient(150deg, #ebe6ff, #dfe9ff);
-  }
-  .vg-data .stack {
-    position: relative;
-    width: min(100%, 236px);
-  }
-  .vg-data .stack > i {
-    position: absolute;
-    inset: 0;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 1px 2px rgb(11 28 44 / 0.1);
-    opacity: 0.75;
-    transform: translate(calc(var(--n) * 9px), calc(var(--n) * -9px));
-  }
-  .vg-data .tbl {
-    position: relative;
-    display: grid;
-    grid-template-columns: 0.5fr 1.4fr 1fr;
-    gap: 9px 10px;
-    padding: 14px;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow:
-      0 1px 2px rgb(11 28 44 / 0.1),
-      0 14px 26px -12px rgb(40 30 120 / 0.4);
-  }
-  .vg-data .tbl i {
-    height: 7px;
-    border-radius: 4px;
-    background: #e6e9f2;
-  }
-  .vg-data .tbl i:nth-child(-n + 3) {
-    background: #b9acf5;
-  }
-  .vg-term {
-    --tint: linear-gradient(160deg, #0d1b2e, #0a1422);
-    justify-items: stretch;
-    color: var(--term-ink);
-    font: 450 0.75rem/1.7 var(--f-code);
-  }
-  .vg-term b {
-    color: var(--term-ok);
-    font-weight: 500;
-  }
-  .vg-term span {
-    display: block;
-  }
-  .vg-term .c {
-    color: var(--term-dim);
-  }
-  .vg-flags .ui {
-    font-family: var(--f-code);
-    font-weight: 450;
-  }
-  @media (min-width: 700px) {
-    .bento {
-      grid-column: span 6;
-    }
-    .bento.wide .ui,
-    .bento.wide .stack {
-      transform: scale(1.14);
-    }
-    .bento.wide {
-      grid-column: 1 / -1;
-      flex-direction: row-reverse;
-      align-items: stretch;
-      padding: 14px 14px 14px 24px;
-    }
-    .bento.wide .vg {
-      flex: 0 0 44%;
-    }
-    .bento.wide .tx {
-      flex: 1;
-      justify-content: center;
-      padding: 14px 0;
-    }
-  }
-  @media (min-width: 1100px) {
-    .bento {
-      grid-column: span 4;
-    }
-    .bento.wide {
-      grid-column: span 7;
-    }
-    .bento.mid {
-      grid-column: span 5;
-    }
-  }
-
-  /* agents: a violet night */
-  .agents {
-    --g: linear-gradient(92deg, #d9b8ff 0%, #ffa3d7 58%, #ffc9a6 100%);
-    margin-top: 0;
-    background:
-      radial-gradient(48% 50% at 100% 0%, rgb(140 72 255 / 0.6) 0%, transparent 72%),
-      radial-gradient(44% 48% at 0% 26%, rgb(76 64 226 / 0.5) 0%, transparent 72%),
-      radial-gradient(54% 40% at 62% 110%, rgb(226 60 170 / 0.36) 0%, transparent 72%),
-      linear-gradient(180deg, #120a2e 0%, #1a0f3e 55%, #130a2d 100%);
-  }
-  .agents::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1.6px) 0 0 / 30px 30px;
-    -webkit-mask-image: radial-gradient(70% 60% at 80% 0%, #000, transparent);
-    mask-image: radial-gradient(70% 60% at 80% 0%, #000, transparent);
-  }
-  .agents .lead {
-    color: #d5cdea;
-  }
-  .agents .win {
-    --term: #130c2b;
-    --term-bar: #1e1440;
-    --term-dim: #a69cc4;
-  }
-  .agents .win-bar {
-    background: linear-gradient(180deg, #2a1d55, var(--term-bar));
-  }
-  .agent-grid {
-    margin-top: clamp(36px, 5vw, 64px);
-    row-gap: 24px;
-    align-items: start;
-  }
-  .files,
-  .agent-run,
-  .can {
-    grid-column: 1 / -1;
-  }
-  .tree {
-    padding: 12px 10px 16px;
-  }
-  .tree li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px 20px;
-    padding: 7px 10px;
-    border-radius: 10px;
-  }
-  .tree .sub {
-    display: block;
-    padding: 0;
-  }
-  .tree ul li {
-    padding-left: 34px;
-  }
-  .tree li > code {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #fff;
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
-  .tree li > code::before {
-    content: '';
-    flex: none;
-    width: 12px;
-    height: 14px;
-    border-radius: 3px;
-    background: linear-gradient(160deg, #c6a6ff, #8f6bff);
-  }
-  .tree .dir > code::before {
-    width: 16px;
-    height: 12px;
-    border-radius: 3px 4px 3px 3px;
-    background: linear-gradient(160deg, #ffd38a, #ff9f6b);
-  }
-  .tree ul li > code {
-    color: #e4dcff;
-  }
-  .tree ul li > code::before {
-    width: 6px;
-    height: 6px;
-    margin-inline: 3px;
-    border-radius: 50%;
-    background: #ff9fd6;
-  }
-  .tree li > span {
-    color: var(--term-dim);
-    font-size: 0.875rem;
-    line-height: 1.4;
-  }
-  .tree .dir {
-    margin-top: 8px;
-  }
-  .tree .dir > span {
-    color: #e8e0ff;
-    font-weight: 600;
-  }
-  .agent-run .win pre {
-    font-size: 0.8125rem;
-  }
-  .can {
-    display: grid;
-    gap: 12px;
-  }
-  .can li {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 22px 22px 24px;
-    border-radius: var(--r-m);
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
-  }
-  .can h3 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 1.1875rem;
-  }
-  .can .seal {
-    width: 26px;
-    height: 26px;
-    color: #c9a8ff;
-  }
-  .can .seal path {
-    stroke: #1a0f3e;
-  }
-  .can p {
-    color: #d5cdea;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-  }
-  .can code {
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: rgb(255 255 255 / 0.1);
-    color: #fff;
-  }
-  @media (max-width: 520px) {
-    .files .win-side {
-      display: none;
-    }
-  }
-  @media (min-width: 720px) {
-    .tree li {
-      grid-template-columns: minmax(0, 15.5em) minmax(0, 1fr);
-      align-items: baseline;
-    }
-    .can {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 1040px) {
-    .files {
-      grid-column: 1 / 8;
-    }
-    .tree {
-      padding-right: 36px;
-    }
-    .agent-run {
-      grid-column: 8 / -1;
-      align-self: center;
-      margin-left: -40px;
-    }
-    .agent-run .win {
-      box-shadow:
-        inset 0 0 0 1px rgb(255 255 255 / 0.14),
-        inset 0 1px 0 rgb(255 255 255 / 0.2),
-        0 40px 70px -20px rgb(0 0 0 / 0.75),
-        0 0 90px -30px rgb(255 120 160 / 0.6);
-    }
-  }
-
-  /* the honest part: two calm cards */
-  .honest {
-    padding-block: var(--section);
-    row-gap: 16px;
-  }
-  .honest > div {
-    grid-column: 1 / -1;
-    padding: clamp(24px, 3.4vw, 48px);
-    border-radius: var(--r-l);
-  }
-  .honest h2 {
-    font-size: clamp(1.75rem, 1.25rem + 2.1vw, 2.875rem);
-    letter-spacing: -0.035em;
-  }
-  .honest ul {
-    display: grid;
-    gap: 16px;
-    margin-top: clamp(22px, 2.6vw, 34px);
-  }
-  .honest li {
-    position: relative;
-    padding-left: 34px;
-  }
-  .honest li::before {
-    content: '';
-    position: absolute;
-    top: 0.2em;
-    left: 0;
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
-  }
-  .honest li b {
-    font-weight: 650;
-  }
-  .honest .yours {
-    background: #fff;
-    box-shadow:
-      inset 0 0 0 1px rgb(11 28 44 / 0.07),
-      0 1px 2px rgb(11 28 44 / 0.04),
-      0 20px 40px -20px rgb(11 28 44 / 0.18);
-  }
-  /* an empty box: these are yours to tick */
-  .honest .yours li::before {
-    box-shadow: inset 0 0 0 2px #7b8a9d;
-  }
-  .honest .yours p {
-    margin-top: 26px;
-    padding-top: 20px;
-    box-shadow: inset 0 1px 0 var(--line);
-  }
-  .honest .yours a {
-    font-weight: 600;
-  }
-  .honest .not {
-    background: linear-gradient(160deg, #eef2f8, #e9eef6);
-  }
-  .honest .not li::before {
-    top: 0.62em;
-    width: 14px;
-    height: 3px;
-    border-radius: 2px;
-    background: #6b7b91;
-  }
-  .honest .not li {
-    font-size: var(--lead);
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-  }
-  .honest .not li span {
-    display: block;
-    margin-top: 4px;
-    color: var(--ink-2);
-    font-size: var(--body);
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.5;
-  }
-  @media (min-width: 900px) {
-    .honest .yours {
-      grid-column: 1 / 8;
-    }
-    .honest .not {
-      grid-column: 8 / -1;
-    }
-  }
-
-  /* the close: the first step, already open, on the brand green */
-  .start {
-    --g: linear-gradient(92deg, #dcffb6 0%, #9af5d4 100%);
-    color: #fff;
-    --ring: #fff;
-    background:
-      radial-gradient(40% 400px at 100% 0%, #58c05c 0%, transparent 66%),
-      radial-gradient(46% 60% at 96% 100%, #0b8c86 0%, transparent 66%),
-      radial-gradient(50% 60% at 0% 100%, #0a5a48 0%, transparent 70%),
-      linear-gradient(140deg, #0c6a3f 0%, #1a7b4c 48%, #0e6a55 100%);
-  }
-  .start::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: repeating-radial-gradient(circle at 100% 0%, transparent 0 98px, rgb(255 255 255 / 0.16) 99px 100.5px);
-    -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 10%, transparent 70%);
-    mask-image: radial-gradient(circle at 100% 0%, #000 10%, transparent 70%);
-  }
-  .start .grid {
-    row-gap: 40px;
-    align-items: center;
-  }
-  .start-text,
-  .maker {
-    grid-column: 1 / -1;
-  }
-  .start h2 {
-    font-size: clamp(2.75rem, 1rem + 6.4vw, 6rem);
-    line-height: 0.98;
-  }
-  .start-text p {
-    margin-top: clamp(20px, 2.4vw, 32px);
-    max-width: 28em;
-    color: #e6f6ec;
-  }
-  .start-text p code {
-    padding: 0.1em 0.4em;
-    border-radius: 7px;
-    background: rgb(255 255 255 / 0.16);
-    color: #fff;
-  }
-  .start .actions {
-    justify-content: flex-start;
-    gap: 8px 24px;
-  }
-  .maker {
-    position: relative;
-    padding: clamp(18px, 2.2vw, 28px);
-    border-radius: var(--r-l);
-    background: #fff;
-    color: var(--ink);
-    --ring: var(--ink);
-    box-shadow:
-      0 2px 4px rgb(4 40 24 / 0.2),
-      0 30px 60px -20px rgb(4 40 24 / 0.6),
-      0 60px 100px -40px rgb(4 40 24 / 0.5);
-  }
-  .tile {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-  .tile .ph {
-    /* a placeholder icon: the rename script replaces the icons with placeholders */
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    background: repeating-linear-gradient(45deg, #e6ebf2 0 6px, #f4f7fa 6px 12px);
-    box-shadow: inset 0 0 0 1px rgb(11 28 44 / 0.1);
-    color: var(--ink);
-    font-size: 1.375rem;
-    font-weight: 700;
-  }
-  .tile b {
-    display: block;
-    font-size: 1.25rem;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-  .tile code {
-    color: var(--muted);
-    font-size: 0.8125rem;
-    overflow-wrap: anywhere;
-  }
-  .maker .fields {
-    display: grid;
-    gap: 14px;
-  }
-  .maker label {
-    display: grid;
-    gap: 6px;
-    font-size: var(--small);
-    font-weight: 650;
-  }
-  .maker input {
-    width: 100%;
-    min-height: 50px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 14px;
-    background: #f2f5f9;
-    box-shadow: inset 0 0 0 1.5px #7b8a9d;
-    font-size: 1.0625rem;
-    font-weight: 500;
-  }
-  .maker input:focus-visible {
-    outline: 0;
-    box-shadow: inset 0 0 0 2.5px var(--pass);
-  }
-  .maker input[aria-invalid='true'] {
-    box-shadow: inset 0 0 0 2px #c4321f;
-  }
-  .maker .hint {
-    min-height: 1.4em;
-    margin-top: 10px;
-    font-size: var(--small);
-  }
-  .maker .cmd {
-    position: relative;
-    margin-top: 10px;
-    padding: 16px 18px 62px;
-    border-radius: 18px;
-    background: var(--term);
-    color: var(--term-ink);
-  }
-  .maker .cmd .copy {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    background: #fff;
-    color: var(--ink);
-  }
-  @media (min-width: 620px) {
-    .maker .fields {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-  }
-  @media (min-width: 1000px) {
-    .start-text {
-      grid-column: 1 / 6;
-    }
-    .maker {
-      grid-column: 6 / -1;
-    }
-  }
-
-  /* footer */
-  .foot {
-    padding-block: clamp(48px, 6vw, 88px) 36px;
-    overflow: hidden;
-  }
-  .foot .name {
-    --g: linear-gradient(92deg, #bfe8d0 0%, #bcdff0 50%, #cfcaf7 100%);
-    font-size: min(7.1vw, 6.3rem);
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-  .foot-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 32px;
-    margin-top: clamp(20px, 3vw, 36px);
-    padding-top: 12px;
-    box-shadow: inset 0 1px 0 var(--line);
-  }
-  .foot-row ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 28px;
-  }
-  .foot-row a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: 550;
-  }
-  .foot .legal {
-    margin-top: 16px;
-    max-width: 62em;
-    color: var(--muted);
-    font-size: var(--small);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-    html.js [data-r] {
-      opacity: 1;
-      transform: none;
-    }
-    .phone {
-      transform: none;
-    }
-  }
 </style>
 
-<svg class="defs" aria-hidden="true">
-  <symbol id="i-seal" viewBox="0 0 40 40">
-    <circle
-      cx="20"
-      cy="20"
-      r="15"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="7"
-      stroke-dasharray="0.1 5.79"
-      stroke-linecap="round"
-    />
-    <circle cx="20" cy="20" r="15.5" fill="currentColor" />
-    <path d="M12.5 20.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
-  </symbol>
-  <symbol id="i-check" viewBox="0 0 20 20">
-    <path
-      d="M4 10.5l4 4 8-9"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.6"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-  </symbol>
-  <symbol id="i-out" viewBox="0 0 18 18">
-    <path
-      d="M5 13L13 5M6.5 5H13v6.5"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-  </symbol>
-</svg>
-
-<header class="nav" id="nav">
-  <div class="nav-in">
-    <a class="mark" href="./">
-      <svg viewBox="0 0 26 26" aria-hidden="true">
-        <rect width="26" height="26" rx="7" fill="#1e7f4f" />
-        <path
-          d="M7 13.5l4.2 4.2L19.5 9"
-          fill="none"
-          stroke="#fff"
-          stroke-width="2.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-      <span>expo-subscription-starter</span>
-    </a>
-    <nav aria-label="Sections">
-      <a href="#checks">Checks</a>
-      <a href="#languages">Languages</a>
-      <a href="#inside">Inside</a>
-      <a href="#agents">Agents</a>
-    </nav>
-    <a class="gh" href="https://github.com/ErykKozyra/expo-subscription-starter">
-      GitHub
-      <svg aria-hidden="true"><use href="#i-out" /></svg>
-    </a>
-  </div>
-</header>
-
 <main>
-  <section class="hero">
-    <div class="sky grain" aria-hidden="true">
-      <svg class="spark" style="--x: 18.5%; --y: 108px; --z: 22px; --c: #2aa56c"><use href="#i-seal" /></svg>
-      <svg class="spark" style="--x: 79%; --y: 96px; --z: 16px; --c: #5b7cf0; --dl: -2s"><use href="#i-seal" /></svg>
-      <svg class="spark" style="--x: 17.5%; --y: 372px; --z: 14px; --c: #19a3b5; --dl: -4s"><use href="#i-seal" /></svg>
-      <svg class="spark" style="--x: 84%; --y: 352px; --z: 24px; --c: #2aa56c; --dl: -1s"><use href="#i-seal" /></svg>
-      <svg class="spark wide" style="--x: 26%; --y: 610px; --z: 18px; --c: #8a6cf0; --dl: -3s"><use href="#i-seal" /></svg>
-      <svg class="spark wide" style="--x: 72%; --y: 628px; --z: 14px; --c: #19a3b5; --dl: -5s"><use href="#i-seal" /></svg>
-      <svg class="spark wide" style="--x: 6%; --y: 660px; --z: 12px; --c: #5b7cf0"><use href="#i-seal" /></svg>
-      <svg class="spark wide" style="--x: 93%; --y: 640px; --z: 20px; --c: #8a6cf0; --dl: -2.5s"><use href="#i-seal" /></svg>
-    </div>
-    <div class="papers" aria-hidden="true">
-      <div class="paper p1">
-        <div class="sheet">
-          <b>Privacy policy</b><small>8 languages</small>
-          <span class="ill ill-doc"
-            ><i></i><i style="--w: 88%"></i><i style="--w: 95%"></i><i style="--w: 72%"></i><i style="--w: 54%"></i
-          ></span>
-          <svg class="seal"><use href="#i-seal" /></svg>
-        </div>
-      </div>
-      <div class="paper p2">
-        <div class="sheet">
-          <b>Translations</b><small>8 of 8 pass</small>
-          <span class="ill ill-tags"><u>en</u><u>de</u><u>fr</u><u>es</u><u>it</u><u>pt-BR</u><u>nl</u><u>pl</u></span>
-          <svg class="seal"><use href="#i-seal" /></svg>
-        </div>
-      </div>
-      <div class="paper p3">
-        <div class="sheet">
-          <b>Store listing</b><small>13 store locales</small>
-          <span class="ill ill-store"
-            ><span class="ico"></span><i style="--w: 84%"></i><i style="--w: 56%"></i><span class="th"><u></u><u></u><u></u></span
-          ></span>
-          <svg class="seal"><use href="#i-seal" /></svg>
-        </div>
-      </div>
-      <div class="paper p4">
-        <div class="sheet">
-          <b>Paywall checklist</b><small>Guideline 3.1.2</small>
-          <span class="ill ill-list"
-            ><i style="--w: 100%"></i><i style="--w: 82%"></i><i style="--w: 92%"></i><i style="--w: 68%"></i
-          ></span>
-          <svg class="seal"><use href="#i-seal" /></svg>
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap hero-text">
-      <h1 data-r>
-        <span class="l"
-          >The Expo starter<br class="m-br" />
-          that</span
-        >
-        <span class="l grad">does the paperwork.</span>
-      </h1>
-      <p class="lead" data-r style="--d: 70ms">
-        <b>The open source Expo starter for subscription apps.</b> The paywall, eight languages, the store listing, the privacy
-        manifest and the legal pages are files in the repo. One command, <code>pnpm check</code>, verifies them on every push.
-      </p>
-      <ul class="facts" data-r style="--d: 110ms">
-        <li>
-          <svg aria-hidden="true"><use href="#i-seal" /></svg>iOS first
-        </li>
-        <li>
-          <svg aria-hidden="true"><use href="#i-seal" /></svg>Ready for coding agents
-        </li>
-        <li>
-          <svg aria-hidden="true"><use href="#i-seal" /></svg>MIT license
-        </li>
-      </ul>
-      <div class="actions" data-r style="--d: 140ms">
-        <a class="btn btn-brand" href="https://github.com/ErykKozyra/expo-subscription-starter">
-          View on GitHub
-          <svg aria-hidden="true"><use href="#i-out" /></svg>
+  <section class="hero" id="top">
+    <div class="stage">
+      <header class="bar">
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#1549f0" />
+            <path
+              d="M10.5 18.6l5.3 5.3 10-11.6"
+              fill="none"
+              stroke="#fff"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          expo-subscription-starter
         </a>
-        <div class="clone cmd" data-ui>
-          <pre
-            id="quick"
-          ><code><span class="line">git clone https://github.com/ErykKozyra/expo-subscription-starter.git <span class="nb">my-app</span></span><span class="line">cd my-app</span><span class="line">pnpm install</span><span class="line">pnpm ios</span></code></pre>
-          <button class="copy needs-js" type="button" data-copy="quick">Copy</button>
+        <nav aria-label="Sections">
+          <a href="#break">Checks</a><a href="#languages">Languages</a><a href="#inside">Inside</a><a href="#agents">Agents</a>
+        </nav>
+        <a class="btn" href="https://github.com/ErykKozyra/expo-subscription-starter">GitHub</a>
+      </header>
+      <h1>Paperwork in. <em>App out.</em></h1>
+      <div class="valley">
+        <p class="pos">The open source Expo starter for subscription apps.</p>
+        <p class="more">
+          The paywall, eight languages, the store listing, the privacy manifest and the legal pages are files in the repo. One
+          command checks them all.
+        </p>
+        <div class="row">
+          <a class="btn" href="https://github.com/ErykKozyra/expo-subscription-starter">View on GitHub</a>
+          <button class="btn ghost needs-js" type="button" id="clone">Copy git clone</button>
         </div>
       </div>
-      <p class="req" data-r style="--d: 200ms">
-        Expo SDK 58, React Native 0.88. Needs a Mac with Xcode 27, Node 24.8 or newer and pnpm 12. No accounts and no API keys for
-        this part.
-      </p>
-    </div>
 
-    <div class="wrap">
-      <div class="stage" data-ui data-r style="--d: 120ms">
-        <div class="panel grain" aria-hidden="true"></div>
-        <div class="paper p5" aria-hidden="true">
-          <div class="sheet">
-            <b>Privacy manifest</b><small>11 sources, 0 missing</small>
-            <span class="ill ill-code"
-              ><i style="--w: 46%"></i><i style="--w: 70%"></i><i style="--w: 58%"></i><i style="--w: 40%"></i
-              ><i style="--w: 64%"></i><i style="--w: 52%"></i
-            ></span>
-            <svg class="seal"><use href="#i-seal" /></svg>
-          </div>
+      <div class="mach" id="machine">
+        <picture class="art">
+          <source media="(max-width: 1023px)" srcset="machine/hero-m.avif" width="390" height="1112" />
+          <img src="machine/hero.avif" width="1440" height="900" alt="" fetchpriority="high" />
+        </picture>
+        <div class="feed" aria-hidden="true">
+          <img src="machine/paper-pl.avif" alt="" style="--x: -34; --y: 232; --r: -12" />
+          <img src="machine/paper-nl.avif" alt="" style="--x: 32; --y: 234; --r: 10" />
+          <img src="machine/paper-pt-BR.avif" alt="" style="--x: -21; --y: 246; --r: -8" />
+          <img src="machine/paper-it.avif" alt="" style="--x: 24; --y: 252; --r: 6.5" />
+          <img src="machine/paper-es.avif" alt="" style="--x: -13; --y: 262; --r: -4.6" />
+          <img src="machine/paper-fr.avif" alt="" style="--x: 11; --y: 272; --r: 3.4" />
+          <img src="machine/paper-de.avif" alt="" style="--x: -4; --y: 284; --r: -1.8" />
+          <img src="machine/paper-en.avif" alt="" style="--x: 0; --y: 293; --r: 0" />
         </div>
-        <div class="paper p6" aria-hidden="true">
-          <div class="sheet">
-            <b>Unit tests</b><small>130 of 130 pass</small>
-            <span class="ill ill-list"
-              ><i style="--w: 90%"></i><i style="--w: 100%"></i><i style="--w: 74%"></i><i style="--w: 86%"></i
-            ></span>
-            <svg class="seal"><use href="#i-seal" /></svg>
-          </div>
+        <ol class="lamps" aria-label="The seven steps of pnpm check">
+          <li class="g" style="--i: 0"><i></i><span>Types</span></li>
+          <li class="g" style="--i: 1"><i></i><span>Lint</span></li>
+          <li class="g" style="--i: 2"><i></i><span>Tests</span></li>
+          <li class="g" style="--i: 3"><i></i><span>Languages</span></li>
+          <li class="g" style="--i: 4"><i></i><span>Store</span></li>
+          <li class="g" style="--i: 5"><i></i><span>Privacy</span></li>
+          <li class="g" style="--i: 6"><i></i><span>Expo</span></li>
+        </ol>
+        <div class="lcd" aria-hidden="true">
+          <span class="w">Tests: 130 passed, 130 total</span><span class="w">store metadata ok: 13 store locales</span
+          ><span class="w">11 sources checked, 0 missing.</span><span class="n">130 of 130 tests pass</span
+          ><span class="n">13 store locales ok</span><span class="n">0 privacy reasons missing</span
+          ><span>ready, press the button</span>
         </div>
-
-        <div class="ctl ctl-screens needs-js">
-          <span class="ctl-name" id="ctl-screens">Screen</span>
-          <div class="rail" id="rail-screens" role="group" aria-labelledby="ctl-screens">
-            <button type="button" data-go="welcome" aria-pressed="false">Onboarding</button>
-            <button type="button" data-go="goal" aria-pressed="false">Question</button>
-            <button type="button" data-go="paywall" aria-pressed="true">Paywall</button>
-            <button type="button" data-go="home" aria-pressed="false">Home</button>
-            <button type="button" data-go="settings" aria-pressed="false">Settings</button>
-          </div>
-        </div>
-
-        <div class="phone-wrap">
+        <button class="push needs-js" type="button" aria-label="Run pnpm check"><span>check</span></button>
+        <i class="light g"></i>
+        <div class="dock">
           <div class="phone" id="phone" data-theme="light">
             <i class="hw hw-1"></i><i class="hw hw-2"></i><i class="hw hw-3"></i><i class="hw hw-4"></i>
             <div class="screen" id="screen" lang="en">
-              <img
-                src="screenshots/en/03-paywall.webp"
-                width="402"
-                height="874"
-                alt="Paywall screen of the sample app: a yearly plan with a 7-day trial, a monthly plan, renewal terms, restore and legal links"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="ctl ctl-langs needs-js">
-          <span class="ctl-name" aria-hidden="true">Language</span>
-          <fieldset class="rail" id="rail-langs">
-            <legend class="sr">Language of the preview</legend>
-          </fieldset>
-          <fieldset class="rail mode">
-            <legend class="sr">Appearance of the preview</legend>
-            <label
-              ><input type="radio" name="mode" value="light" checked /><span
-                ><svg
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="8" cy="8" r="3" />
-                  <path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1.1 1.1M11.9 11.9L13 13M3 13l1.1-1.1M11.9 4.1L13 3" /></svg
-                >Light</span
-              ></label
-            >
-            <label
-              ><input type="radio" name="mode" value="dark" /><span
-                ><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M13.6 10.1A6 6 0 0 1 5.9 2.4a.5.5 0 0 0-.7-.6 6.6 6.6 0 1 0 9 9 .5.5 0 0 0-.6-.7z" /></svg
-                >Dark</span
-              ></label
-            >
-          </fieldset>
-        </div>
-      </div>
-      <p class="stage-note">
-        <span class="needs-js"
-          >Click through it. This preview is rebuilt in HTML from the app's real strings and color tokens. The app itself is React
-          Native.</span
-        >
-      </p>
-    </div>
-  </section>
-
-  <section class="world night checks grain on-dark" id="checks">
-    <div class="wrap">
-      <div class="world-head grid">
-        <h2 data-r><span class="l">Start where</span> <span class="l grad">other starters stop.</span></h2>
-        <p class="lead" data-r style="--d: 70ms">
-          Store rules usually live in a blog post you read once. Here they are files in the repo and scripts that fail.
-          <code>pnpm check</code> runs seven of them in a row, and GitHub Actions runs it on every push and pull request.
-        </p>
-      </div>
-
-      <div class="run grid">
-        <div class="win term" id="term" data-ui data-r>
-          <div class="win-bar">
-            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <b>pnpm check</b>
-            <span class="win-side">
-              <span class="term-state" id="term-state">7 steps, then the E2E gate</span>
-              <button class="replay needs-js" id="replay" type="button">
-                <svg
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2v3h-3" />
-                </svg>
-                Replay
-              </button>
-            </span>
-          </div>
-          <pre
-            tabindex="0"
-            aria-label="Output of pnpm check"
-          ><code><span class="ln c" data-s="-1">$ pnpm check</span><span class="ln" data-s="-1"></span><span class="ln c" data-s="0">$ pnpm typecheck</span><span class="ln c" data-s="1">$ pnpm lint</span><span class="ln c" data-s="2">$ pnpm test</span><span class="ln" data-s="2">Test Suites: 25 passed, 25 total</span><span class="ln" data-s="2">Tests: 130 passed, 130 total</span><span class="ln" data-s="3"></span><span class="ln c" data-s="3">$ pnpm i18n:check</span><span class="ln" data-s="3"><span class="ok">✓</span> en</span><span class="ln" data-s="3"><span class="ok">✓</span> de</span><span class="ln" data-s="3"><span class="ok">✓</span> fr</span><span class="ln" data-s="3"><span class="ok">✓</span> es</span><span class="ln" data-s="3"><span class="ok">✓</span> it</span><span class="ln" data-s="3"><span class="ok">✓</span> pt-BR</span><span class="ln" data-s="3"><span class="ok">✓</span> nl</span><span class="ln" data-s="3"><span class="ok">✓</span> pl</span><span class="ln" data-s="4"></span><span class="ln c" data-s="4">$ pnpm store:check</span><span class="ln" data-s="4">store metadata ok: 13 store locales in 8 languages</span><span class="ln" data-s="5"></span><span class="ln c" data-s="5">$ pnpm privacy:check</span><span class="ln" data-s="5">11 sources checked, 0 missing.</span><span class="ln" data-s="6"></span><span class="ln c" data-s="6">$ pnpm expo-doctor</span><span class="ln" data-s="7"></span><span class="ln c" data-s="7">$ pnpm e2e:gate</span></code></pre>
-          <div class="win-foot">
-            <p class="result">
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>
-              <span
-                >All seven steps pass. expo-doctor: 20 of 20 checks. E2E gate: 30 of 30 tests on ios-en, ios-de and ios-pl.</span
-              >
-            </p>
-            <p>Lines copied from a real run of the starter. Output that was not recorded is left out.</p>
-          </div>
-        </div>
-
-        <ol class="cards" id="steps">
-          <li class="card">
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>Types
-            </h3>
-            <code>pnpm typecheck</code>
-            <p>TypeScript over the whole project. Any error fails it, typed routes included.</p>
-          </li>
-          <li class="card">
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>Lint
-            </h3>
-            <code>pnpm lint</code>
-            <p>ESLint with the Expo config. Any ESLint error fails it.</p>
-          </li>
-          <li class="card">
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>Unit tests
-            </h3>
-            <code>pnpm test</code>
-            <p>
-              Jest, 25 suites and 130 tests. They cover the access gate, migrations, backups, the notification queue, the crash
-              report scrubber, the store rules and the rename script.
-            </p>
-          </li>
-          <li class="card">
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>Translations
-            </h3>
-            <code>pnpm i18n:check</code>
-            <p>
-              Fails when a locale has missing or extra keys, changed variables, a missing plural category or leftover English.
-            </p>
-          </li>
-          <li class="card">
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>Store metadata
-            </h3>
-            <code>pnpm store:check</code>
-            <p>
-              Fails when text is too long, legal links are missing, keywords break the rules or <code>store.config.json</code>
-              is stale.
-            </p>
-          </li>
-          <li class="card">
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>Privacy manifest
-            </h3>
-            <code>pnpm privacy:check</code>
-            <p>Fails when a package declares a required-reason API that the app manifest does not.</p>
-          </li>
-          <li class="card">
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>Expo
-            </h3>
-            <code>pnpm expo-doctor</code>
-            <p>Expo's own check. Fails when dependency versions or config do not match the SDK. 20 of 20 checks pass.</p>
-          </li>
-          <li class="card gate">
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>The E2E gate, on top
-            </h3>
-            <code>pnpm e2e:gate</code>
-            <p>
-              30 of 30 tests pass on the iOS simulator in English, German and Polish. It needs a simulator build, so it runs apart
-              from <code>pnpm check</code>. E2E runs on iOS only. Android is not tested.
-            </p>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="langs grain" id="languages">
-    <div class="wrap">
-      <div class="langs-head">
-        <h2 data-r>
-          <span class="l">Every screen,</span> <span class="l grad">in <span id="lang-name">English</span></span>
-        </h2>
-        <p class="lead" data-r style="--d: 70ms">
-          Eight languages ship with the starter: English, German, French, Spanish, Italian, Brazilian Portuguese, Dutch and
-          Polish. The same eight cover the store listing (13 store locales) and the legal pages. Have a native speaker review each
-          language you ship.
-        </p>
-      </div>
-
-      <fieldset class="lang-list needs-js" id="lang-list" data-ui data-r style="--d: 120ms">
-        <legend class="sr">Language of the screenshots</legend>
-      </fieldset>
-      <p class="sr" aria-live="polite" id="lang-status"></p>
-
-      <div class="fan-stage" data-r>
-        <div class="fan-panel grain" aria-hidden="true"></div>
-        <ul class="shots" id="shots" tabindex="0" aria-label="Screenshots of the sample app">
-          <li style="--i: -2; --a: 2">
-            <figure class="dev">
-              <div class="glass">
-                <img
-                  src="screenshots/en/01-onboarding.webp"
-                  width="402"
-                  height="874"
-                  loading="lazy"
-                  alt="Onboarding screen in English"
-                  data-shot="01-onboarding"
-                  data-name="Onboarding screen"
-                />
-              </div>
-            </figure>
-            <p>Onboarding</p>
-          </li>
-          <li style="--i: -1; --a: 1">
-            <figure class="dev">
-              <div class="glass">
-                <img
-                  src="screenshots/en/02-onboarding-question.webp"
-                  width="402"
-                  height="874"
-                  loading="lazy"
-                  alt="Onboarding question screen in English"
-                  data-shot="02-onboarding-question"
-                  data-name="Onboarding question screen"
-                />
-              </div>
-            </figure>
-            <p>The question that picks the paywall headline</p>
-          </li>
-          <li style="--i: 0; --a: 0">
-            <figure class="dev">
-              <div class="glass">
+              <noscript>
                 <img
                   src="screenshots/en/03-paywall.webp"
                   width="402"
                   height="874"
-                  loading="lazy"
-                  alt="Paywall screen in English"
-                  data-shot="03-paywall"
-                  data-name="Paywall screen"
+                  alt="Paywall screen of the sample app: a yearly plan with a 7-day trial, a monthly plan, renewal terms, restore and legal links"
                 />
-              </div>
-            </figure>
-            <p>Paywall</p>
-          </li>
-          <li style="--i: 1; --a: 1">
-            <figure class="dev">
-              <div class="glass">
-                <img
-                  src="screenshots/en/04-home.webp"
-                  width="402"
-                  height="874"
-                  loading="lazy"
-                  alt="Home screen in English"
-                  data-shot="04-home"
-                  data-name="Home screen"
-                />
-              </div>
-            </figure>
-            <p>Home, a placeholder for your app</p>
-          </li>
-          <li style="--i: 2; --a: 2">
-            <figure class="dev">
-              <div class="glass">
-                <img
-                  src="screenshots/en/05-settings.webp"
-                  width="402"
-                  height="874"
-                  loading="lazy"
-                  alt="Settings screen in English"
-                  data-shot="05-settings"
-                  data-name="Settings screen"
-                />
-              </div>
-            </figure>
-            <p>Settings</p>
-          </li>
-        </ul>
+              </noscript>
+            </div>
+          </div>
+        </div>
+        <div class="keys needs-js" id="keys" role="group" aria-label="Language of the app"></div>
+        <p class="sr" role="status"></p>
       </div>
-      <p class="proof-note">
-        The phone at the top is a replica. These are the real thing: screenshots from the iOS simulator, from the E2E build with
-        mock purchases. <code>pnpm i18n:check</code> guards the strings, and a smoke test launches the app in all eight languages.
+    </div>
+  </section>
+
+  <section class="sec break" id="break">
+    <div class="t">
+      <h2>Try to break it.</h2>
+      <p>Pick a mistake. Its lamp turns red, the machine stops and the screen says what to fix.</p>
+    </div>
+    <div class="mach" id="monitor">
+      <picture class="art">
+        <source media="(max-width: 1023px)" srcset="machine/monitor-m.avif" width="390" height="396" />
+        <img src="machine/hero.avif" width="1440" height="900" alt="" loading="lazy" />
+      </picture>
+      <div class="feed" aria-hidden="true">
+        <img src="machine/paper-pl.avif" alt="" loading="lazy" style="--x: -34; --y: 232; --r: -12" />
+        <img src="machine/paper-nl.avif" alt="" loading="lazy" style="--x: 32; --y: 234; --r: 10" />
+        <img src="machine/paper-pt-BR.avif" alt="" loading="lazy" style="--x: -21; --y: 246; --r: -8" />
+        <img src="machine/paper-it.avif" alt="" loading="lazy" style="--x: 24; --y: 252; --r: 6.5" />
+        <img src="machine/paper-es.avif" alt="" loading="lazy" style="--x: -13; --y: 262; --r: -4.6" />
+        <img src="machine/paper-fr.avif" alt="" loading="lazy" style="--x: 11; --y: 272; --r: 3.4" />
+        <img src="machine/paper-de.avif" alt="" loading="lazy" style="--x: -4; --y: 284; --r: -1.8" />
+        <img src="machine/paper-en.avif" alt="" loading="lazy" style="--x: 0; --y: 293; --r: 0" />
+      </div>
+      <ol class="lamps" aria-hidden="true">
+        <li class="g" style="--i: 0"><i></i><span>Types</span></li>
+        <li class="g" style="--i: 1"><i></i><span>Lint</span></li>
+        <li class="r" style="--i: 2"><i></i><span>Tests</span></li>
+        <li style="--i: 3"><i></i><span>Languages</span></li>
+        <li style="--i: 4"><i></i><span>Store</span></li>
+        <li style="--i: 5"><i></i><span>Privacy</span></li>
+        <li style="--i: 6"><i></i><span>Expo</span></li>
+      </ol>
+      <div class="lcd" aria-hidden="true">
+        <span>$ pnpm test</span><span class="bad">● locale files › de has no problems against en.json</span
+        ><span class="bad">Tests: 1 failed, 129 passed, 130 total</span>
+      </div>
+      <button class="push needs-js" type="button" aria-label="Run pnpm check without the mistake"><span>check</span></button>
+      <p class="sr" role="status"></p>
+    </div>
+    <div class="faults needs-js" role="group" aria-label="Mistakes">
+      <button type="button" aria-pressed="true">
+        <b>Forget the German text</b><small>paywall.giftNote is not in de.json</small>
+      </button>
+      <button type="button" aria-pressed="false">
+        <b>Write a long subtitle</b><small>"Organize your whole day, privately"</small>
+      </button>
+      <button type="button" aria-pressed="false">
+        <b>Leave out a privacy reason</b><small>E174.1 is not in the app manifest</small>
+      </button>
+      <button type="button" aria-pressed="false"><b>Misspell a route</b><small>router.push("/setings")</small></button>
+      <button type="button" class="fix"><b>Fix it and check again</b></button>
+    </div>
+  </section>
+
+  <section class="sec belt" id="languages">
+    <div class="t">
+      <h2>Out come eight languages.</h2>
+      <p>
+        The same eight cover the app, the store listing in 13 store locales and the legal pages. Have a native speaker review each
+        language you ship.
       </p>
     </div>
+    <div class="pic">
+      <picture class="art">
+        <source media="(max-width: 1023px)" srcset="machine/belt-m.avif" width="390" height="560" />
+        <img
+          src="machine/belt.avif"
+          width="1440"
+          height="760"
+          loading="lazy"
+          alt="Eight phones on a conveyor belt, each showing the paywall in another language"
+        />
+      </picture>
+      <!-- the build compares data-lang with the languages of src/config/app.ts -->
+      <ul>
+        <li data-lang="en" lang="en" style="--x: 12.82; --y: 23.89; --mx: 57; --my: 232">English</li>
+        <li data-lang="de" lang="de" style="--x: 28.9; --y: 22.87; --mx: 149; --my: 232">Deutsch</li>
+        <li data-lang="fr" lang="fr" style="--x: 42.39; --y: 22.01; --mx: 241; --my: 232">Français</li>
+        <li data-lang="es" lang="es" style="--x: 53.85; --y: 21.28; --mx: 333; --my: 232">Español</li>
+        <li data-lang="it" lang="it" style="--x: 63.72; --y: 20.65; --mx: 57; --my: 486">Italiano</li>
+        <li data-lang="pt-BR" lang="pt-BR" style="--x: 72.3; --y: 14.5; --mx: 149; --my: 486">Português</li>
+        <li data-lang="nl" lang="nl" style="--x: 79.83; --y: 19.63; --mx: 241; --my: 486">Nederlands</li>
+        <li data-lang="pl" lang="pl" style="--x: 86.5; --y: 13.6; --mx: 333; --my: 486">Polski</li>
+      </ul>
+    </div>
   </section>
 
-  <section class="inside grain" id="inside">
-    <div class="wrap">
-      <h2 data-r>
-        <span class="l">The boring parts of shipping an app,</span> <span class="l grad">already done and checked.</span>
-      </h2>
-      <div class="bento-grid">
-        <article class="bento wide" data-r style="--d: 0ms">
-          <div class="vg vg-pay" style="--tint: linear-gradient(150deg, #e3ebff, #d9f0ff)" aria-hidden="true">
-            <div class="ui">
-              <span class="r sel"
-                ><span>Yearly<br />$39.99 per year</span><small>Best value</small></span
-              ><span class="r"
-                ><span>Monthly<br />$6.99 per month</span></span
-              ><span class="cta">Start free trial</span>
-            </div>
-          </div>
-          <div class="tx">
-            <h3>Purchases and paywall</h3>
-            <code class="path">src/features/paywall/</code>
-            <p>
-              <b>What you get</b>RevenueCat 11 behind one interface, with a mock store for tests and a safe "not configured" state
-              when no key is set. The paywall shows store price strings only, never prices typed into the code. Hard, soft or no
-              paywall is one flag.
-            </p>
-            <p class="by">
-              <b
-                ><svg aria-hidden="true"><use href="#i-check" /></svg>Checked by</b
-              >A written checklist for App Store Guideline 3.1.2 in <code>docs/PAYWALL-CHECKLIST.md</code>, plus the E2E tests
-              <code>purchase.e2e.ts</code> and <code>onboarding-paywall.e2e.ts</code>.
-            </p>
-          </div>
-        </article>
-        <article class="bento mid" data-r style="--d: 60ms">
-          <div class="vg vg-legal" aria-hidden="true">
-            <div class="pages">
-              <span class="pg" style="--n: 0">support.md</span><span class="pg" style="--n: 1">account-deletion.md</span
-              ><span class="pg" style="--n: 2">business-info.md</span
-              ><span class="pg" style="--n: 3">privacy.md<i></i><i></i><i style="width: 60%"></i></span>
-            </div>
-            <svg class="seal"><use href="#i-seal" /></svg>
-          </div>
-          <div class="tx">
-            <h3>Legal pages</h3>
-            <code class="path">legal/&lt;language&gt;/</code>
-            <p>
-              <b>What you get</b>Privacy policy, business info, account deletion and support pages in eight languages, as
-              templates you fill in with your own details. <code>pnpm legal:build</code> turns them into a static site. Provided
-              as is, not legal advice.
-            </p>
-            <p class="by">
-              <b
-                ><svg aria-hidden="true"><use href="#i-check" /></svg>Checked by</b
-              ><code>scripts/__tests__/legal.test.ts</code> and <code>tests/legal.e2e.ts</code>, which opens the legal screen in
-              the app.
-            </p>
-          </div>
-        </article>
-        <article class="bento mid" data-r style="--d: 120ms">
-          <div class="vg vg-store" style="--tint: linear-gradient(150deg, #ffe9d2, #ffe0e6)" aria-hidden="true">
-            <div class="ui">
-              <span class="head"
-                ><span class="ico"></span><span>Project Starter<small>listing.json, keywords.json</small></span></span
-              ><span class="chips"
-                ><u>en-US</u><u>en-GB</u><u>en-AU</u><u>en-CA</u><u>de-DE</u><u>fr-FR</u><u>fr-CA</u><u>es-ES</u><u>es-MX</u
-                ><u>it</u><u>pt-BR</u><u>nl-NL</u><u>pl</u></span
-              >
-            </div>
-          </div>
-          <div class="tx">
-            <h3>Store metadata</h3>
-            <code class="path">store/&lt;language&gt;/</code>
-            <p>
-              <b>What you get</b>The store listing and keywords per language as JSON files, built into
-              <code>store.config.json</code> for 13 store locales.
-            </p>
-            <p class="by">
-              <b
-                ><svg aria-hidden="true"><use href="#i-check" /></svg>Checked by</b
-              ><code>pnpm store:check</code>: text length, legal links, keyword rules and a stale config all fail.
-            </p>
-          </div>
-        </article>
-        <article class="bento wide" data-r style="--d: 0ms">
-          <div class="vg vg-data" aria-hidden="true">
-            <div class="stack">
-              <i style="--n: 3"></i><i style="--n: 2"></i><i style="--n: 1"></i>
-              <div class="tbl">
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
-            </div>
-          </div>
-          <div class="tx">
-            <h3>Local data and backups</h3>
-            <code class="path">src/db/</code>
-            <p>
-              <b>What you get</b>SQLite with Drizzle. Migrations run at startup after a copy of the database file, and the last
-              three copies are kept. Export to a file and import it back. The app works with no account and no network.
-            </p>
-            <p class="by">
-              <b
-                ><svg aria-hidden="true"><use href="#i-check" /></svg>Checked by</b
-              ><code>migrate.test.ts</code>, the backup unit tests and <code>tests/export-import.e2e.ts</code>.
-            </p>
-          </div>
-        </article>
-        <article class="bento" data-r style="--d: 60ms">
-          <div class="vg vg-note" style="--tint: linear-gradient(150deg, #dcefff, #e6e4ff)" aria-hidden="true">
-            <div class="ui">
-              <span class="head"
-                ><span class="ico"></span><span>Project Starter<small>Your free trial ends soon</small></span></span
-              >
-            </div>
-          </div>
-          <div class="tx">
-            <h3>Notifications</h3>
-            <code class="path">src/lib/notifications/</code>
-            <p>
-              <b>What you get</b>Local notifications and a reminder two days before a trial ends. The paywall only promises the
-              reminder when it is switched on.
-            </p>
-            <p class="by">
-              <b
-                ><svg aria-hidden="true"><use href="#i-check" /></svg>Checked by</b
-              ><code>queue.test.ts</code>, <code>trial-reminder.test.ts</code> and <code>tests/trial-reminder.e2e.ts</code>.
-            </p>
-          </div>
-        </article>
-        <article class="bento" data-r style="--d: 120ms">
-          <div class="vg vg-onb" style="--tint: linear-gradient(150deg, #e4ebff, #efe6ff)" aria-hidden="true">
-            <div class="ui">
-              <span class="bar" style="background: linear-gradient(90deg, #111318 66%, #d5dcf5 66%)"></span
-              ><span class="r sel">Getting organized</span><span class="r">Saving time</span><span class="r">Just exploring</span>
-            </div>
-          </div>
-          <div class="tx">
-            <h3>Onboarding</h3>
-            <code class="path">src/features/onboarding/</code>
-            <p>
-              <b>What you get</b>Steps are data: reorder, remove or add them in one file. Value screens, a question and a
-              permission step. The answer to the question picks the paywall headline.
-            </p>
-            <p class="by">
-              <b
-                ><svg aria-hidden="true"><use href="#i-check" /></svg>Checked by</b
-              ><code>tests/onboarding-paywall.e2e.ts</code> walks it from first launch to the paywall.
-            </p>
-          </div>
-        </article>
-        <article class="bento" data-r style="--d: 0ms">
-          <div class="vg vg-set" style="--tint: linear-gradient(150deg, #edf0f5, #e3e9f2)" aria-hidden="true">
-            <div class="ui">
-              <span class="r">Restore purchases</span><span class="r">Remind me before my trial ends<i class="tog"></i></span
-              ><span class="r">Export data</span>
-            </div>
-          </div>
-          <div class="tx">
-            <h3>Settings</h3>
-            <code class="path">src/features/settings/</code>
-            <p>
-              <b>What you get</b>Subscription status, restore, manage, cancel and offer codes. Language, appearance, the trial
-              reminder, privacy switches, export and import, legal info.
-            </p>
-            <p class="by">
-              <b
-                ><svg aria-hidden="true"><use href="#i-check" /></svg>Checked by</b
-              ><code>tests/language.e2e.ts</code> switches the language in settings and checks that it survives a relaunch.
-            </p>
-          </div>
-        </article>
-        <article class="bento" data-r style="--d: 60ms">
-          <div class="vg vg-consent" style="--tint: linear-gradient(150deg, #ffe6ec, #ffeeda)" aria-hidden="true">
-            <div class="ui">
-              <span class="r">Share usage statistics<i class="tog"></i></span
-              ><span class="r">Send crash reports<i class="tog"></i></span>
-            </div>
-          </div>
-          <div class="tx">
-            <h3>Analytics and crash reports</h3>
-            <code class="path">src/lib/analytics/</code>
-            <p>
-              <b>What you get</b>TelemetryDeck and Sentry. Both stay off until you add keys and the user agrees on the consent
-              screen. Events carry enums and numbers only. Crash reports are scrubbed of user content.
-            </p>
-            <p class="by">
-              <b
-                ><svg aria-hidden="true"><use href="#i-check" /></svg>Checked by</b
-              ><code>consent.test.ts</code>, <code>telemetrydeck.test.ts</code> and <code>scrub.test.ts</code>. Privacy label
-              answers per SDK are in <code>docs/PRIVACY-LABELS.md</code>, to check by hand against each vendor's docs.
-            </p>
-          </div>
-        </article>
-        <article class="bento" data-r style="--d: 120ms">
-          <div class="vg vg-term" aria-hidden="true">
-            <div>
-              <span class="c">$ pnpm e2e:gate</span><span><b>✓</b> ios-en</span><span><b>✓</b> ios-de</span
-              ><span><b>✓</b> ios-pl</span><span>30 of 30 tests</span>
-            </div>
-          </div>
-          <div class="tx">
-            <h3>E2E tests and CI</h3>
-            <code class="path">tests/</code>
-            <p>
-              <b>What you get</b>An E2E suite that asserts on <code>testID</code>s, never on translated text, so the same tests
-              run in every language. A GitHub Actions workflow that runs <code>pnpm check</code>.
-            </p>
-            <p class="by">
-              <b
-                ><svg aria-hidden="true"><use href="#i-check" /></svg>Checked by</b
-              >The gate runs on the iOS simulator in English, German and Polish. A smoke test runs in all eight languages. iOS
-              only: Android builds are not tested.
-            </p>
-          </div>
-        </article>
-        <article class="bento" data-r style="--d: 0ms">
-          <div class="vg vg-flags" style="--tint: linear-gradient(150deg, #fff2c4, #ffe6d0)" aria-hidden="true">
-            <div class="ui">
-              <span class="r">features.auth<i class="tog"></i></span><span class="r">features.remotePush<i class="tog"></i></span>
-            </div>
-          </div>
-          <div class="tx">
-            <h3>Optional sign-in and push</h3>
-            <code class="path">src/modules/</code>
-            <p>
-              <b>What you get</b>Sign in with Apple and an emailed code, cloud backup and restore, in-app account deletion and
-              remote push, on Supabase. Off by default, one flag each. A flag change needs a new native build.
-            </p>
-            <p class="by">
-              <b
-                ><svg aria-hidden="true"><use href="#i-check" /></svg>Checked by</b
-              >Unit tests in <code>src/modules/auth/__tests__/</code> and <code>src/modules/push/__tests__/</code>, and
-              <code>supabase/tests/auth_module_rls_test.sql</code>.
-            </p>
-          </div>
-        </article>
+  <section class="sec rack" id="inside">
+    <div class="t">
+      <h2>Open it up.</h2>
+      <p>Every part is a folder with its own check. Keep it, change it, or pull it out.</p>
+    </div>
+    <div class="pic">
+      <picture class="art">
+        <source media="(max-width: 1023px)" srcset="machine/rack-m.avif" width="390" height="1234" />
+        <img src="machine/rack.avif" width="1440" height="750" loading="lazy" alt="" />
+      </picture>
+      <ul>
+        <li style="--c: 0; --l: 0">
+          <h3>Purchases and paywall</h3>
+          <p>RevenueCat 11, and a mock store<span class="w"> for the tests</span></p>
+          <code>src/features/paywall/</code>
+        </li>
+        <li style="--c: 1; --l: 0">
+          <h3>Legal pages</h3>
+          <p>Four pages in eight languages<span class="w">, one build command</span></p>
+          <code>legal/</code>
+        </li>
+        <li style="--c: 2; --l: 0">
+          <h3>Store metadata</h3>
+          <p>Listing and keywords for 13 store locales</p>
+          <code>store/</code>
+        </li>
+        <li style="--c: 0; --l: 1">
+          <h3>Local data and backups</h3>
+          <p>SQLite with Drizzle, export and import</p>
+          <code>src/db/</code>
+        </li>
+        <li style="--c: 1; --l: 1">
+          <h3>Onboarding</h3>
+          <p>The answer picks the paywall headline</p>
+          <code>src/features/onboarding/</code>
+        </li>
+        <li style="--c: 2; --l: 1">
+          <h3>Notifications</h3>
+          <p>A reminder two days before the trial ends</p>
+          <code>src/lib/notifications/</code>
+        </li>
+        <li style="--c: 0; --l: 2">
+          <h3>Analytics, crash reports</h3>
+          <p>Off until the user agrees</p>
+          <code>src/lib/analytics/</code>
+        </li>
+        <li style="--c: 1; --l: 2">
+          <h3>E2E tests and CI</h3>
+          <p>30 of 30 pass in English, German and Polish</p>
+          <code>tests/</code>
+        </li>
+        <li style="--c: 2; --l: 2">
+          <h3>Sign-in and push</h3>
+          <p>Optional, Supabase, off by default</p>
+          <code>src/modules/</code>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec agent" id="agents">
+    <div class="t">
+      <h2>Your agent presses the same button.</h2>
+      <p>
+        The repo tells a coding agent the rules, then gives it the commands you run. It finds out by itself whether it broke a
+        translation or the paywall.
+      </p>
+      <ul>
+        <li>AGENTS.md</li>
+        <li>CLAUDE.md</li>
+        <li>seven skills</li>
+        <li>two subagents</li>
+        <li>e2e MCP server</li>
+      </ul>
+    </div>
+    <div class="pic">
+      <picture class="art">
+        <source media="(max-width: 1023px)" srcset="machine/arm-m.avif" width="390" height="432" />
+        <img
+          src="machine/robot.avif"
+          width="990"
+          height="680"
+          loading="lazy"
+          alt="A robot arm presses the check button of the machine"
+        />
+      </picture>
+      <div class="lcd">
+        <span>$ pnpm i18n:check</span><span class="bad">✗ de: paywall.giftNote: missing</span
+        ><span class="bad">✗ fr: paywall.giftNote: missing</span><span>check-i18n: 7 problem(s).</span>
       </div>
     </div>
   </section>
 
-  <section class="world night agents grain on-dark" id="agents">
-    <div class="wrap">
-      <div class="world-head grid">
-        <h2 data-r><span class="l">Your coding agent</span> <span class="l grad">can check its own work</span></h2>
-        <p class="lead" data-r style="--d: 70ms">
-          The repo tells an agent the rules, then gives it the same commands you run. It finds out by itself whether it broke a
-          translation or the paywall.
-        </p>
+  <section class="sec wool" id="wooltally">
+    <div class="t">
+      <img class="icon" src="machine/wooltally-icon.avif" width="256" height="256" loading="lazy" alt="" />
+      <h2>First off the line: Wooltally.</h2>
+      <p>A row counter for knitting and crochet, built from this starter. On the App Store since 16 December 2026.</p>
+      <a class="btn" href="https://apps.apple.com/app/wooltally-crochet-knitting/id6846392080">See it on the App Store</a>
+    </div>
+    <div class="pic">
+      <picture class="art">
+        <source media="(max-width: 1023px)" srcset="machine/wool-m.avif" width="390" height="664" />
+        <img
+          src="machine/wool.avif"
+          width="1040"
+          height="960"
+          loading="lazy"
+          alt="Two balls of yarn with knitting needles next to the machine, which shows the Wooltally counter screen"
+        />
+      </picture>
+      <div class="shot"><img src="machine/wooltally.avif" width="640" height="1391" loading="lazy" alt="" /></div>
+    </div>
+  </section>
+
+  <section class="sec start" id="start">
+    <div class="g">
+      <div class="t">
+        <h2>Print your own label.</h2>
+        <label
+          >App name<input id="app-name" type="text" value="Hair Notes" maxlength="30" autocomplete="off" spellcheck="false"
+        /></label>
+        <label
+          >Bundle id<input
+            id="app-bundle"
+            type="text"
+            value="com.yourname.hairnotes"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-describedby="hint"
+        /></label>
+        <p class="hint" id="hint" aria-live="polite">Type your app name. The commands follow.</p>
       </div>
-
-      <div class="agent-grid grid">
-        <div class="win files" data-ui data-r>
-          <div class="win-bar">
-            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <b>expo-subscription-starter</b>
-            <span class="win-side">for agents</span>
-          </div>
-          <ul class="tree">
-            <li><code>AGENTS.md</code><span>UI layers, tokens, testID names, translations, data, paywall rules</span></li>
-            <li><code>CLAUDE.md</code><span>imports AGENTS.md, adds the Claude Code specifics</span></li>
-            <li class="dir"><code>.claude/skills/</code><span>Seven skills, for Claude Code and Codex</span></li>
-            <li class="sub">
-              <ul>
-                <li><code>add-language</code><span>locale file, store metadata, legal pages, config</span></li>
-                <li><code>add-table</code><span>SQLite table, migration, backup kept working</span></li>
-                <li><code>add-paywall-placement</code><span>a new place that opens a paywall</span></li>
-                <li><code>store-submission-check</code><span>pre-submission checks, reports what is open</span></li>
-                <li><code>new-app</code><span>a fresh copy becomes your app</span></li>
-                <li><code>upgrade-sdk</code><span>Expo SDK upgrade until the checks pass</span></li>
-                <li><code>e2e</code><span>write, run and debug the E2E tests</span></li>
-              </ul>
-            </li>
-            <li class="dir"><code>.claude/agents/</code><span>Two Claude Code subagents</span></li>
-            <li class="sub">
-              <ul>
-                <li><code>opus-engineer</code><span>hard or stuck work</span></li>
-                <li><code>opus-reviewer</code><span>read-only review of a diff</span></li>
-              </ul>
-            </li>
-            <li class="dir"><code>.mcp.json</code><span>One MCP server, the e2e server: pnpm exec e2e mcp</span></li>
-          </ul>
+      <div class="maker">
+        <div class="slot" aria-hidden="true">
+          <div class="tape" id="tape-name">Hair Notes</div>
+          <div class="tape b" id="tape-bundle">com.yourname.hairnotes</div>
         </div>
-
-        <div class="agent-run" data-r style="--d: 120ms">
-          <div class="win" data-ui>
-            <div class="win-bar">
-              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <b>pnpm i18n:check</b>
-              <span class="win-side">example</span>
-            </div>
-            <pre
-              tabindex="0"
-              aria-label="Example output of a failing translation check"
-            ><code><span class="c">$ pnpm i18n:check</span>
-<span class="ok">✓</span> en
-<span class="bad">✗</span> de: paywall.giftNote: missing
-<span class="bad">✗</span> fr: paywall.giftNote: missing
-<span class="bad">✗</span> es: paywall.giftNote: missing
-<span class="bad">✗</span> it: paywall.giftNote: missing
-<span class="bad">✗</span> pt-BR: paywall.giftNote: missing
-<span class="bad">✗</span> nl: paywall.giftNote: missing
-<span class="bad">✗</span> pl: paywall.giftNote: missing
-
-check-i18n: 7 problem(s).</code></pre>
-            <p class="win-foot">
-              An example, not a recording: what the check prints when a new string lands in <code>en.json</code> only. The key is
-              made up, the format is the script's own.
-            </p>
-          </div>
-        </div>
-
-        <ul class="can">
-          <li data-r>
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>It reads the conventions
-            </h3>
-            <p>
-              <code>AGENTS.md</code> is plain Markdown. Codex, Cursor and other tools that read it pick it up. The skills sit in
-              <code>.claude/skills/</code> and are linked from <code>.agents/skills/</code>.
-            </p>
-          </li>
-          <li data-r style="--d: 70ms">
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>It runs what CI runs
-            </h3>
-            <p>
-              <code>pnpm check</code>, then the E2E suite on the iOS simulator. The tests use <code>testID</code>s only, so they
-              need no model and run the same in every language.
-            </p>
-          </li>
-          <li data-r style="--d: 140ms">
-            <h3>
-              <svg class="seal" aria-hidden="true"><use href="#i-seal" /></svg>It looks at the running app
-            </h3>
-            <p>Through the e2e MCP server it opens a screen, taps through a flow and takes a screenshot.</p>
-          </li>
-        </ul>
+        <pre id="commands"><code>git clone https://github.com/ErykKozyra/expo-subscription-starter.git hair-notes
+cd hair-notes && pnpm install && pnpm ios
+pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
+        <button class="btn needs-js" type="button" id="copy">Copy the commands</button>
       </div>
     </div>
   </section>
 
-  <section class="wrap honest grid" id="honest">
-    <div class="yours" data-r>
+  <section class="honest" id="honest">
+    <div>
       <h2>What you still do yourself</h2>
       <ul>
         <li><b>Accounts.</b> Apple Developer, RevenueCat and Expo (EAS). TelemetryDeck, Sentry and Supabase are optional.</li>
         <li>
-          <b>RevenueCat.</b> Products, entitlement, offerings, placements and paywall templates. A sandbox purchase on a real
-          device was never run for the starter, so test it yourself.
+          <b>RevenueCat.</b> Products, offerings and paywall templates. A sandbox purchase on a real device was never run for the
+          starter, so test it yourself.
         </li>
         <li>
-          <b>App Store Connect.</b> Agreements, subscription products and prices, trader information for the EU, privacy labels,
-          screenshots and the review notes.
+          <b>App Store Connect.</b> Agreements, prices, trader information for the EU, privacy labels, screenshots, review notes.
         </li>
         <li><b>Your own details.</b> Your company data goes into <code>src/config/app.ts</code> and the legal templates.</li>
-        <li>
-          <b>Your own look.</b> App Store Guideline 4.3 rejects apps that look like copies. Change colors, icons, onboarding and
-          the home screen.
-        </li>
+        <li><b>Your own look.</b> App Store Guideline 4.3 rejects apps that look like copies.</li>
       </ul>
-      <p>
-        The steps, in order:
-        <a href="https://github.com/ErykKozyra/expo-subscription-starter/blob/HEAD/docs/SETUP.md">docs/SETUP.md</a>
-      </p>
     </div>
-    <div class="not" data-r style="--d: 70ms">
+    <div class="no">
       <h2>Who this is not for</h2>
       <ul>
-        <li>Android-first apps.<span>Android builds are not tested, and E2E runs on iOS only.</span></li>
-        <li>Web targets.</li>
-        <li>Apps without subscriptions, or teams that do not want RevenueCat.</li>
-        <li>Anyone who needs a backend, teams or a billing server.</li>
-        <li>People without a Mac.</li>
+        <li>Android-first apps. Android builds are not tested.</li>
+        <li>Web targets</li>
+        <li>Apps without subscriptions</li>
+        <li>Anyone who needs a backend or a billing server</li>
+        <li>People without a Mac</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="world start grain on-dark" id="start">
-    <div class="wrap grid">
-      <div class="start-text">
-        <h2 data-r><span class="l">Clone it.</span> <span class="l">Rename it.</span> <span class="l grad">Submit it.</span></h2>
-        <p class="lead" data-r style="--d: 70ms">
-          <code>pnpm app:rename</code> renames the app everywhere, replaces the icons with placeholders and prints the manual
-          checklist.
-        </p>
-        <div class="actions" data-r style="--d: 140ms">
-          <a class="btn btn-light" href="https://github.com/ErykKozyra/expo-subscription-starter">
-            View on GitHub
-            <svg aria-hidden="true"><use href="#i-out" /></svg>
-          </a>
-          <a class="link" href="https://github.com/ErykKozyra/expo-subscription-starter#readme">Read the README</a>
-        </div>
-      </div>
-
-      <div class="maker" data-ui data-r style="--d: 70ms">
-        <div class="tile needs-js" aria-hidden="true">
-          <span class="ph" id="tile-ph">H</span>
-          <span><b id="tile-name">Hair Notes</b><code id="tile-bundle">com.yourname.hairnotes</code></span>
-        </div>
-        <div class="fields needs-js">
-          <label>App name <input id="app-name" type="text" value="Hair Notes" autocomplete="off" spellcheck="false" /></label>
-          <label
-            >Bundle id
-            <input
-              id="app-bundle"
-              type="text"
-              value="com.yourname.hairnotes"
-              autocomplete="off"
-              spellcheck="false"
-              autocapitalize="none"
-          /></label>
-        </div>
-        <p class="hint muted needs-js" id="maker-hint" aria-live="polite">Type your app name. The commands follow.</p>
-        <div class="cmd">
-          <pre
-            id="maker-cmd"
-          ><code><span class="line">git clone https://github.com/ErykKozyra/expo-subscription-starter.git hair-notes</span><span class="line">cd hair-notes</span><span class="line">pnpm install</span><span class="line">pnpm ios</span><span class="line">pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</span></code></pre>
-          <button class="copy needs-js" type="button" data-copy="maker-cmd">Copy</button>
-        </div>
-      </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p class="name grad" aria-hidden="true">expo-subscription-starter</p>
-    <div class="foot-row">
-      <ul>
-        <li><a href="https://github.com/ErykKozyra/expo-subscription-starter">GitHub</a></li>
-        <li><a href="https://github.com/ErykKozyra/expo-subscription-starter/blob/HEAD/docs/SETUP.md">Setup guide</a></li>
-        <li><a href="https://github.com/ErykKozyra/expo-subscription-starter/blob/HEAD/docs/DECISIONS.md">Decisions</a></li>
-        <li><a href="https://github.com/ErykKozyra/expo-subscription-starter/blob/HEAD/LICENSE">MIT license</a></li>
-      </ul>
-      <p>Made by <a href="https://github.com/ErykKozyra">Eryk Kozyra</a></p>
-    </div>
-    <p class="legal">
-      Apple, App Store, iPhone, Expo, RevenueCat, Supabase, Sentry and TelemetryDeck are trademarks of their owners. This project
-      is not affiliated with them. The legal page templates are provided as is and are not legal advice. This page sets no cookies
-      and loads nothing from other servers.
-    </p>
-  </div>
+  <a href="https://github.com/ErykKozyra/expo-subscription-starter">GitHub</a>
+  <a href="https://github.com/ErykKozyra/expo-subscription-starter/blob/HEAD/docs/SETUP.md">Setup guide</a>
+  <a href="https://github.com/ErykKozyra/expo-subscription-starter/blob/HEAD/docs/DECISIONS.md">Decisions</a>
+  <a href="https://github.com/ErykKozyra/expo-subscription-starter/blob/HEAD/LICENSE">MIT license</a>
+  <span class="by">Made by <a href="https://github.com/ErykKozyra">Eryk Kozyra</a></span>
+  <p class="legal">
+    Expo SDK 58, React Native 0.88. Needs a Mac with Xcode 27, Node 24.8 or newer and pnpm 12. The phone at the top is rebuilt in
+    HTML from the app's real strings and colors, the app itself is React Native. The phones on the belt show real screenshots.
+  </p>
+  <p class="legal">
+    Apple, App Store, iPhone, Expo, RevenueCat, Supabase, Sentry and TelemetryDeck are trademarks of their owners. This project is
+    not affiliated with them. The legal page templates are provided as is and are not legal advice. This page sets no cookies and
+    loads nothing from other servers.
+  </p>
 </footer>
 
 <script type="application/json" id="app-data">
@@ -4126,7 +2491,7 @@ check-i18n: 7 problem(s).</code></pre>
       ),
       updown: svg('<path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/>'),
     };
-    const statusBar = `<div class="sb" aria-hidden="true"><span>14:07</span><svg viewBox="0 0 56 14" fill="currentColor"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6.5" width="3" height="7.5" rx="1"/><rect x="10" y="3.5" width="3" height="10.5" rx="1"/><rect x="15" y="0.5" width="3" height="13.5" rx="1"/><rect x="29" y="1" width="24" height="12" rx="4"/><rect x="54" y="5" width="2" height="4" rx="1"/></svg></div>`;
+    const statusBar = `<div class="sb" aria-hidden="true"><span>09:41</span><svg viewBox="0 0 56 14" fill="currentColor"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6.5" width="3" height="7.5" rx="1"/><rect x="10" y="3.5" width="3" height="10.5" rx="1"/><rect x="15" y="0.5" width="3" height="13.5" rx="1"/><rect x="29" y="1" width="24" height="12" rx="4"/><rect x="54" y="5" width="2" height="4" rx="1"/></svg></div>`;
 
     const VALUE = {
       welcome: { icon: icon.spark, title: () => T('onboarding.welcome.title'), body: () => T('onboarding.welcome.body') },
@@ -4143,8 +2508,8 @@ check-i18n: 7 problem(s).</code></pre>
       const index = ORDER.indexOf(state.view);
       const value = VALUE[state.view];
       const body = value
-        ? `<div class="onb-body value"><span class="onb-icon">${value.icon}</span><h3 class="p-h2">${value.title()}</h3><p class="p-muted">${value.body()}</p></div>`
-        : `<div class="onb-body"><h3 class="p-h2">${T('onboarding.goal.title')}</h3><p class="p-muted">${T('onboarding.goal.body')}</p><div class="opts" role="radiogroup" aria-label="${T('onboarding.goal.title')}">${Object.entries(
+        ? `<div class="onb-body value"><span class="onb-icon">${value.icon}</span><h3 class="p-h2" aria-level="2">${value.title()}</h3><p class="p-muted">${value.body()}</p></div>`
+        : `<div class="onb-body"><h3 class="p-h2" aria-level="2">${T('onboarding.goal.title')}</h3><p class="p-muted">${T('onboarding.goal.body')}</p><div class="opts" role="radiogroup" aria-label="${T('onboarding.goal.title')}">${Object.entries(
             GOALS,
           )
             .map(
@@ -4197,7 +2562,7 @@ check-i18n: 7 problem(s).</code></pre>
       return `<div class="v v-pay">
         <div class="p-scroll" tabindex="0" role="group" aria-label="${headline}">
           <span class="p-badge">${T('paywall.testMode')}</span>
-          <h3 class="p-h2">${headline}</h3>
+          <h3 class="p-h2" aria-level="2">${headline}</h3>
           <ul class="feats"><li>${icon.check}<span>${T('paywall.feature1')}</span></li><li>${icon.check}<span>${T('paywall.feature2')}</span></li><li>${icon.check}<span>${T('paywall.feature3')}</span></li></ul>
           <div class="plans" role="radiogroup">${plan('year')}${plan('month')}</div>
           ${timeline}
@@ -4213,7 +2578,7 @@ check-i18n: 7 problem(s).</code></pre>
     function home() {
       return `<div class="v v-home">
         <button class="gear" type="button" data-a="settings" aria-label="${T('home.openSettings')}">${icon.gear}</button>
-        <div class="home-body"><h3>${T('home.title')}</h3><p class="p-muted">${T('home.subtitle')}</p><span class="p-badge pro">${T('home.badgePro')}</span></div>
+        <div class="home-body"><h3 aria-level="2">${T('home.title')}</h3><p class="p-muted">${T('home.subtitle')}</p><span class="p-badge pro">${T('home.badgePro')}</span></div>
       </div>`;
     }
 
@@ -4222,7 +2587,7 @@ check-i18n: 7 problem(s).</code></pre>
       const toggle = (label, key) =>
         `<button class="set-row" type="button" role="switch" aria-checked="${state[key]}" data-a="toggle" data-v="${key}"><span class="lbl">${label}</span><span class="sw"></span></button>`;
       return `<div class="v v-set">
-        <div class="set-nav"><button class="back" type="button" data-a="home" aria-label="${T('common.back')}">${icon.back}</button><h3>${T('settings.title')}</h3></div>
+        <div class="set-nav"><button class="back" type="button" data-a="home" aria-label="${T('common.back')}">${icon.back}</button><h3 aria-level="2">${T('settings.title')}</h3></div>
         <div class="set-scroll" tabindex="0" role="group" aria-label="${T('settings.title')}">
           <p class="set-h">${T('settings.subscription.section')}</p>
           <div class="set-card">
@@ -4250,11 +2615,16 @@ check-i18n: 7 problem(s).</code></pre>
     }
 
     const VIEWS = { welcome: onboarding, private: onboarding, goal: onboarding, paywall, home, settings };
-    const RAIL = { welcome: 'welcome', private: 'welcome', goal: 'goal', paywall: 'paywall', home: 'home', settings: 'settings' };
     const phone = $('#phone');
     const screen = $('#screen');
+    const keys = $('#keys');
+    keys.innerHTML = codes
+      .map((code) => {
+        const short = esc(code.slice(0, 2).toUpperCase());
+        return `<button type="button" data-lang-key="${esc(code)}" aria-label="${short}, ${esc(shortName(code))}">${short}</button>`;
+      })
+      .join('');
     let shown = null;
-
     function render() {
       const focused = screen.contains(document.activeElement) ? document.activeElement : null;
       const key =
@@ -4271,10 +2641,8 @@ check-i18n: 7 problem(s).</code></pre>
       if (next) next.scrollTop = top;
       if (key) ($(key, screen) || $('button', screen))?.focus({ preventScroll: true });
       shown = state.view;
-      $$('#rail-screens button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.go === RAIL[state.view])));
-      $$('input[name="mode"]').forEach((i) => (i.checked = i.value === state.theme));
+      $$('button', keys).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.langKey === state.lang)));
     }
-
     const ACT = {
       next: () => (state.view = ORDER[ORDER.indexOf(state.view) + 1] || 'paywall'),
       back: () => (state.view = ORDER[ORDER.indexOf(state.view) - 1]),
@@ -4287,218 +2655,190 @@ check-i18n: 7 problem(s).</code></pre>
       home: () => (state.view = 'home'),
       toggle: (v) => (state[v] = !state[v]),
       theme: () => (state.theme = state.theme === 'dark' ? 'light' : 'dark'),
-      lang: () => setLang(codes[(codes.indexOf(state.lang) + 1) % codes.length]),
+      lang: () => (state.lang = codes[(codes.indexOf(state.lang) + 1) % codes.length]),
     };
     screen.addEventListener('click', (event) => {
+      phone.classList.add('on');
       const el = event.target.closest('[data-a]');
       if (!el || el.disabled) return;
       ACT[el.dataset.a](el.dataset.v);
       render();
     });
-    $('#rail-screens').addEventListener('click', (event) => {
-      const el = event.target.closest('[data-go]');
+    keys.addEventListener('click', (event) => {
+      const el = event.target.closest('[data-lang-key]');
       if (!el) return;
-      state.view = el.dataset.go;
+      state.lang = el.dataset.langKey;
       render();
     });
-    $$('input[name="mode"]').forEach((input) =>
-      input.addEventListener('change', () => {
-        state.theme = input.value;
-        render();
-      }),
-    );
-
-    /* ---------- languages: one choice drives the phone and the screenshots ---------- */
-    $('#rail-langs').insertAdjacentHTML(
-      'beforeend',
-      codes
-        .map(
-          (code) =>
-            `<label><input type="radio" name="lang-rail" value="${esc(code)}"><span lang="${esc(code)}">${esc(shortName(code))}</span></label>`,
-        )
-        .join(''),
-    );
-    $('#lang-list').insertAdjacentHTML(
-      'beforeend',
-      codes
-        .map(
-          (code) =>
-            `<label><input type="radio" name="lang-list" value="${esc(code)}"><span class="row"><span lang="${esc(code)}">${esc(data.languages[code].name)}</span><small>${esc(data.languages[code].stores.join(' '))}</small></span></label>`,
-        )
-        .join(''),
-    );
-    const shots = $$('#shots img');
-    function setLang(code) {
-      state.lang = code;
-      const name = data.languages[code].name;
-      $$('input[name="lang-rail"], input[name="lang-list"]').forEach((i) => (i.checked = i.value === code));
-      $('#lang-name').textContent = shortName(code);
-      $('#lang-name').lang = code;
-      $('#lang-status').textContent = `Screenshots and preview in ${name}`;
-      shots.forEach((img) => {
-        img.src = `screenshots/${code}/${img.dataset.shot}.webp`;
-        img.alt = `${img.dataset.name} in ${name}`;
-      });
-    }
-    $$('input[name="lang-rail"], input[name="lang-list"]').forEach((input) =>
-      input.addEventListener('change', () => {
-        setLang(input.value);
-        render();
-      }),
-    );
-    setLang('en');
-    $('#lang-status').textContent = '';
     render();
 
-    /* ---------- the terminal plays the pnpm check run once it is on screen ---------- */
-    const term = $('#term');
-    const cardList = $('#steps');
-    const cards = $$('.card', cardList);
-    const lines = $$('.ln', term);
-    const termState = $('#term-state');
-    const pause = (ms) => new Promise((done) => setTimeout(done, ms));
-    let runId = 0;
-    const label = (step) => (step < 0 ? 'starting' : step < 7 ? `step ${step + 1} of 7` : 'the E2E gate');
-    async function play() {
-      const id = ++runId;
-      term.classList.add('live');
-      term.classList.remove('done');
-      cardList.classList.add('live');
-      cards.forEach((card) => card.classList.remove('passed', 'running'));
-      lines.forEach((line) => {
-        line.classList.remove('on', 'typing');
-        if (line.dataset.text) line.textContent = line.dataset.text;
-      });
-      await pause(350);
-      for (let step = -1; step <= 7; step++) {
-        if (id !== runId) return;
-        termState.textContent = label(step);
-        cards[step]?.classList.add('running');
-        for (const line of lines.filter((entry) => Number(entry.dataset.s) === step)) {
-          if (line.classList.contains('c')) {
-            // a command: typed, the "$ " prompt first
-            const text = (line.dataset.text ??= line.textContent);
-            line.textContent = '$ ';
-            line.classList.add('on', 'typing');
-            for (let i = 3; i <= text.length; i++) {
-              await pause(22);
-              if (id !== runId) return;
-              line.textContent = text.slice(0, i);
-            }
-            await pause(step < 0 ? 260 : 320);
-            line.classList.remove('typing');
-          } else {
-            line.classList.add('on');
-            await pause(line.textContent ? 70 : 0);
+    /* ---------- the machine ---------- */
+    const pause = (ms) => new Promise((done) => setTimeout(done, still ? 0 : ms));
+    // what each step of pnpm check prints when it passes, from a real run
+    const STEPS = [
+      ['$ pnpm typecheck'],
+      ['$ pnpm lint'],
+      ['$ pnpm test', 'Tests: 130 passed, 130 total'],
+      ['$ pnpm i18n:check', `✓ ${codes.join(' ')}`],
+      ['$ pnpm store:check', 'store metadata ok: 13 store locales'],
+      ['$ pnpm privacy:check', '11 sources checked, 0 missing.'],
+      ['$ pnpm expo-doctor', '20 of 20 checks'],
+    ];
+    // every message was recorded from a real run on a copy of the starter with that mistake in it
+    const FAULTS = [
+      { at: 2, says: ['● locale files › de has no problems against en.json', 'Tests: 1 failed, 129 passed, 130 total'] },
+      { at: 4, says: ['✗ store/en/listing.json: subtitle has 34 characters, the limit is 30.'] },
+      {
+        at: 5,
+        says: [
+          '✗ expo-file-system declares NSPrivacyAccessedAPICategoryDiskSpace E174.1, missing in src/config/privacy-manifest.ts',
+        ],
+      },
+      { at: 0, says: ['src/app/(main)/index.tsx(24,38): error TS2345: Argument of type \'"/setings"\' is not assignable'] },
+    ];
+    function machine(el) {
+      const lamps = $$('.lamps li', el);
+      const papers = $$('.feed img', el).reverse();
+      const lcd = $('.lcd', el);
+      const push = $('.push', el);
+      const status = $('[role="status"]', el);
+      const light = $('.light', el);
+      const dock = $('.dock', el);
+      let run = 0;
+      const say = (text, bad) => {
+        lcd.append(Object.assign(document.createElement('span'), { textContent: text, className: bad ? 'bad' : '' }));
+        while (lcd.children.length > 6) lcd.firstChild.remove();
+      };
+      async function check(fault) {
+        const id = ++run;
+        const gone = () => id !== run;
+        lamps.forEach((lamp) => (lamp.className = ''));
+        papers.forEach((paper) => {
+          paper.style.transitionDelay = '';
+          paper.classList.remove('in');
+        });
+        light?.classList.remove('g');
+        lcd.replaceChildren();
+        status.textContent = '';
+        push.classList.add('dn');
+        dock?.classList.add('off');
+        say('$ pnpm check');
+        await pause(170);
+        push.classList.remove('dn');
+        for (const [i, [command, result]] of STEPS.entries()) {
+          await pause(150);
+          if (gone()) return;
+          papers[i].classList.add('in');
+          say(command);
+          await pause(260);
+          if (gone()) return;
+          if (fault?.at === i) {
+            lamps[i].className = 'r';
+            fault.says.forEach((line) => say(line, true));
+            status.textContent = `Stopped at ${lamps[i].textContent}. ${fault.says.join(' ')}`;
+            return;
           }
-          if (id !== runId) return;
+          lamps[i].className = 'g';
+          if (result) say(result);
         }
-        cards[step]?.classList.replace('running', 'passed');
-        await pause(140);
+        papers[7].classList.add('in');
+        say('all 7 checks pass');
+        status.textContent = 'All 7 checks pass.';
+        light?.classList.add('g');
+        await pause(250);
+        if (gone()) return;
+        dock?.classList.remove('off');
+        await pause(1400);
+        if (gone()) return;
+        papers.forEach((paper, i) => {
+          paper.style.transitionDelay = `${i * 40}ms`;
+          paper.classList.remove('in');
+        });
       }
-      if (id !== runId) return;
-      term.classList.add('done');
-      termState.textContent = 'passed';
+      return check;
     }
-    if (still || !('IntersectionObserver' in window)) {
-      term.classList.add('done');
-      termState.textContent = 'passed';
-      $('#replay').hidden = true;
-    } else {
-      term.classList.add('live');
-      cardList.classList.add('live');
-      // the run starts when the terminal is on screen, or when the cards are reached first (a jump from the nav)
-      const watch = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((entry) => entry.intersectionRatio >= (entry.target === term ? 0.45 : 0.08))) return;
-          watch.disconnect();
-          play();
-        },
-        { threshold: [0.08, 0.45] },
-      );
-      watch.observe(term);
-      watch.observe(cardList);
-      $('#replay').addEventListener('click', play);
-    }
+    const checkHero = machine($('#machine'));
+    $('#machine .push').addEventListener('click', () => checkHero());
+    if (!still) setTimeout(() => scrollY < 50 && checkHero(), 1400);
 
-    /* ---------- the close: your name in the commands ---------- */
+    const checkFault = machine($('#monitor'));
+    const faults = $$('.faults button:not(.fix)');
+    const pick = (index) => {
+      faults.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      checkFault(FAULTS[index]);
+      $('#monitor .lcd').scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    };
+    faults.forEach((button, i) => button.addEventListener('click', () => pick(i)));
+    $('.faults .fix').addEventListener('click', () => pick(-1));
+    $('#monitor .push').addEventListener('click', () => pick(-1));
+
+    /* ---------- your own label: your name in the commands ---------- */
     const nameInput = $('#app-name');
     const bundleInput = $('#app-bundle');
-    const hint = $('#maker-hint');
+    const hint = $('#hint');
+    const tapes = $$('.tape');
     let ownBundle = false;
     const valid = /^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*){2,}$/i; // the rule of scripts/lib/rename.ts
     function make() {
       const name = nameInput.value.replace(/["'`$\\]/g, '').trim() || 'Hair Notes';
       const slug =
         name
+          .replace(/ł/g, 'l')
+          .replace(/Ł/g, 'L')
           .normalize('NFKD')
-          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[̀-ͯ]/g, '')
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/^-|-$/g, '') || 'my-app';
       if (!ownBundle) bundleInput.value = `com.yourname.${slug.replace(/-/g, '').replace(/^\d+/, '') || 'app'}`;
-      const bundle = bundleInput.value.trim();
-      const ok = valid.test(bundle);
+      const typed = bundleInput.value.trim();
+      const ok = valid.test(typed);
+      const bundle = ok ? typed : 'com.company.app';
       hint.textContent = ok
         ? 'Type your app name. The commands follow.'
         : 'A bundle id looks like com.company.app: letters and digits, at least 3 parts.';
       bundleInput.setAttribute('aria-invalid', String(!ok));
-      const cmds = [
+      $('#commands code').textContent = [
         `git clone https://github.com/ErykKozyra/expo-subscription-starter.git ${slug}`,
-        `cd ${slug}`,
-        'pnpm install',
-        'pnpm ios',
-        `pnpm app:rename --name "${name}" --bundle ${ok ? bundle : 'com.company.app'}`,
-      ];
-      $('#tile-name').textContent = name;
-      $('#tile-ph').textContent = name.trim().charAt(0).toUpperCase();
-      $('#tile-bundle').textContent = ok ? bundle : 'com.company.app';
-      $('#maker-cmd code').replaceChildren(
-        ...cmds.map((text) => Object.assign(document.createElement('span'), { className: 'line', textContent: text })),
-      );
+        `cd ${slug} && pnpm install && pnpm ios`,
+        `pnpm app:rename --name "${name}" --bundle ${bundle}`,
+      ].join('\n');
+      $('#tape-name').textContent = name;
+      $('#tape-bundle').textContent = bundle;
+      fitTapes();
+    }
+    // the text on a tape shrinks until the tape fits the slot (60 px of its width is padding)
+    function fitTapes() {
+      for (const tape of tapes) {
+        const room = tape.parentElement.clientWidth - 8;
+        tape.style.fontSize = '';
+        const size = parseFloat(getComputedStyle(tape).fontSize);
+        if (tape.offsetWidth > room) tape.style.fontSize = `${Math.floor(((room - 60) / (tape.offsetWidth - 60)) * size)}px`;
+      }
     }
     nameInput.addEventListener('input', make);
     bundleInput.addEventListener('input', () => {
       ownBundle = bundleInput.value.trim() !== '';
       make();
     });
+    make();
+    document.fonts?.ready.then(fitTapes);
+    addEventListener('resize', fitTapes);
 
     /* ---------- copy buttons ---------- */
-    $$('[data-copy]').forEach((button) =>
+    const copy = (button, text) => {
+      const label = button.textContent;
       button.addEventListener('click', async () => {
-        const text = $$('.line', $(`#${button.dataset.copy}`))
-          .map((line) => line.textContent)
-          .join('\n');
         try {
-          await navigator.clipboard.writeText(text);
+          await navigator.clipboard.writeText(text());
           button.textContent = 'Copied';
         } catch {
           button.textContent = 'Select and copy';
         }
-        setTimeout(() => (button.textContent = 'Copy'), 1600);
-      }),
-    );
-
-    /* ---------- entrances ---------- */
-    const reveal = $$('[data-r]');
-    if (still || !('IntersectionObserver' in window)) reveal.forEach((el) => el.classList.add('in'));
-    else {
-      const seen = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('in');
-            seen.unobserve(entry.target);
-          }),
-        { rootMargin: '0px 0px -8% 0px' },
-      );
-      reveal.forEach((el) => seen.observe(el));
-    }
-
-    /* ---------- the nav gets its glass body once the page has scrolled ---------- */
-    const nav = $('#nav');
-    const stick = () => nav.classList.toggle('stuck', scrollY > 24);
-    addEventListener('scroll', stick, { passive: true });
-    stick();
+        setTimeout(() => (button.textContent = label), 1600);
+      });
+    };
+    copy($('#clone'), () => 'git clone https://github.com/ErykKozyra/expo-subscription-starter.git my-app');
+    copy($('#copy'), () => $('#commands').textContent);
   })();
 </script>

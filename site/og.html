@@ -1,19 +1,24 @@
 <!doctype html>
-<!-- The source of public/og.png. Not published. Open it at 1280 by 640 and take a screenshot to renew the image. -->
+<!-- The source of public/og.png and docs/media/banner.webp. Not published. Open it at 1280 by 640 and take a screenshot to renew them. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>og.png source</title>
     <style>
       @font-face {
-        font-family: 'Albert Sans';
-        src: url('public/fonts/albert-sans-latin-wght-normal.woff2') format('woff2');
-        font-weight: 100 900;
+        font-family: 'Sofia Sans';
+        src: url('public/fonts/sofia-sans-latin-wght-normal.woff2') format('woff2');
+        font-weight: 400 900;
       }
       @font-face {
-        font-family: 'Geist Mono';
-        src: url('public/fonts/geist-mono-latin-wght-normal.woff2') format('woff2');
-        font-weight: 100 900;
+        font-family: 'Sofia Sans Extra Condensed';
+        src: url('public/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2') format('woff2');
+        font-weight: 600 1000;
+      }
+      @font-face {
+        font-family: 'Overpass Mono';
+        src: url('public/fonts/overpass-mono-latin-wght-normal.woff2') format('woff2');
+        font-weight: 400 700;
       }
       * {
         box-sizing: border-box;
@@ -24,259 +29,168 @@
         width: 1280px;
         height: 640px;
         overflow: hidden;
-        background:
-          radial-gradient(46% 60% at 6% 0%, #bdf3dc 0%, transparent 72%),
-          radial-gradient(40% 60% at 60% 0%, #c4e4ff 0%, transparent 76%),
-          radial-gradient(40% 50% at 30% 100%, #ddd3ff 0%, transparent 72%), linear-gradient(180deg, #d9eeff 0%, #eef8ff 100%);
-        color: #0b1c2c;
-        font-family: 'Albert Sans', sans-serif;
+        background: linear-gradient(#d3edff, #b4dcff 62%, #9acfff);
+        color: #08123a;
+        font-family: 'Sofia Sans', sans-serif;
         -webkit-font-smoothing: antialiased;
       }
-      .text {
+      /* the first screen of the page, in its own 1440 by 900 pixels */
+      .stage {
         position: absolute;
-        inset: 0 420px 0 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 52px 0 52px 64px;
+        left: 138px;
+        bottom: 0;
+        width: 1440px;
+        height: 900px;
+        transform: scale(0.715);
+        transform-origin: 0 100%;
       }
-      .mark {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        font-size: 28px;
-        font-weight: 650;
-        letter-spacing: -0.02em;
+      .stage > * {
+        position: absolute;
       }
-      .mark svg {
-        width: 42px;
-        height: 42px;
+      .mach {
+        width: 1440px;
+        height: 900px;
       }
       h1 {
-        font-size: 74px;
-        font-weight: 700;
-        line-height: 0.98;
-        letter-spacing: -0.045em;
+        left: 70px;
+        top: 74px;
+        font:
+          950 122px/0.84 'Sofia Sans Extra Condensed',
+          sans-serif;
+        letter-spacing: -0.022em;
         white-space: nowrap;
       }
-      h1 span {
-        display: block;
-        padding-bottom: 0.14em;
-        background: linear-gradient(92deg, #046a34 0%, #0a6577 52%, #4338ca 100%);
+      h1 em {
+        padding: 0.1em 0.06em 0.1em 0;
+        background: linear-gradient(95deg, #ef4a00, #e3126f);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
+        font-style: normal;
       }
       p {
-        margin-top: 12px;
-        font-size: 28px;
-        white-space: nowrap;
-        font-weight: 550;
-        line-height: 1.25;
-        letter-spacing: -0.015em;
-        color: #2c3d51;
+        left: 446px;
+        top: 214px;
+        width: 470px;
+        font-size: 40px;
+        font-weight: 850;
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
       }
-      ul {
-        display: flex;
-        gap: 12px;
-        padding: 0;
-        list-style: none;
+      small {
+        display: block;
+        margin-top: 16px;
+        font-size: 27px;
+        font-weight: 600;
+        letter-spacing: 0;
       }
-      li {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 20px 10px 12px;
-        border-radius: 999px;
-        background: rgb(255 255 255 / 0.85);
-        box-shadow: 0 8px 20px -8px rgb(11 28 44 / 0.3);
-        font:
-          500 22px 'Geist Mono',
-          monospace;
+      .feed {
+        left: 60px;
+        top: 130px;
+        width: 360px;
+        height: 351px;
+        overflow: hidden;
       }
-      li svg {
-        width: 28px;
-        height: 28px;
-        color: #1e7f4f;
-      }
-      .panel {
+      .feed img {
         position: absolute;
-        top: 96px;
-        right: 20px;
-        bottom: -40px;
-        width: 410px;
-        border-radius: 48px;
-        background:
-          radial-gradient(60% 80% at 10% 8%, #9fdcff 0%, transparent 60%),
-          radial-gradient(50% 72% at 94% 6%, #b9a8ff 0%, transparent 62%),
-          radial-gradient(70% 70% at 84% 100%, #58dfae 0%, transparent 60%),
-          linear-gradient(160deg, #4ba6ff 0%, #5cc4f2 46%, #46cf9d 100%);
-        box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.55);
+        left: calc(97px + var(--x) * 1px);
+        top: calc(var(--y) * 1px - 130px);
+        width: 188px;
+        height: 266px;
+        border-radius: 2px;
+        box-shadow: -2px 4px 10px rgb(8 18 58 / 0.24);
+        transform: rotate(calc(var(--r) * 1deg));
+      }
+      .lamps {
+        left: 85px;
+        top: 556px;
+        width: 750px;
+        height: 100px;
+        mask: radial-gradient(circle at 67px 54px, #000 36px, transparent 48px) 0 0 / 103px 100px repeat-x;
+      }
+      .status {
+        left: 1092px;
+        top: 84px;
+        width: 120px;
+        height: 35px;
+      }
+      pre {
+        left: 140px;
+        top: 709px;
+        color: #7dffb4;
+        font:
+          600 17px/1.33 'Overpass Mono',
+          monospace;
+        text-shadow: 0 0 9px rgb(90 255 160 / 0.7);
+      }
+      b {
+        left: 632px;
+        top: 731px;
+        width: 136px;
+        color: #4d1500;
+        font:
+          900 40px/1 'Sofia Sans Extra Condensed',
+          sans-serif;
+        text-align: center;
       }
       .phone {
-        position: absolute;
-        top: 44px;
-        right: 72px;
-        width: 308px;
-        padding: 12px;
-        border-radius: 52px;
-        background: linear-gradient(
-          135deg,
-          #fbfcfd 0%,
-          #c9cdd4 12%,
-          #8c929c 28%,
-          #eceef1 46%,
-          #99a0aa 64%,
-          #d5d9df 82%,
-          #f5f6f8 100%
-        );
-        box-shadow:
-          inset 0 0 0 2px rgb(70 76 88 / 0.5),
-          0 40px 70px -20px rgb(11 28 44 / 0.55);
+        left: 999.5px;
+        top: 144.8px;
+        padding: 11.7px;
+        border-radius: 48.3px;
+        background: linear-gradient(135deg, #fbfcfd, #c9cdd4 12%, #8c929c 28%, #eceef1 46%, #99a0aa 64%, #d5d9df 82%, #f5f6f8);
       }
       .phone::before {
         content: '';
         position: absolute;
         inset: 4px;
-        border-radius: 48px;
+        border-radius: 44px;
         background: #05070a;
       }
-      .phone div {
+      .phone img {
         position: relative;
-        height: 620px;
-        border-radius: 40px;
-        background: #fff;
-        overflow: hidden;
+        display: block;
+        width: 293.9px;
+        border-radius: 37px;
       }
-      .phone div::after {
+      .phone::after {
         content: '';
         position: absolute;
-        top: 10px;
+        top: 20.5px;
         left: 50%;
-        width: 84px;
-        height: 25px;
-        margin-left: -42px;
-        border-radius: 13px;
+        width: 82px;
+        height: 24px;
+        margin-left: -41px;
+        border-radius: 12px;
         background: #000;
-      }
-      .phone img {
-        display: block;
-        width: 102%;
-        margin-left: -1%;
-      }
-      .paper {
-        position: absolute;
-        width: 176px;
-        padding: 16px 16px 58px;
-        border-radius: 16px;
-        background: #fff;
-        box-shadow:
-          0 2px 3px rgb(11 28 44 / 0.1),
-          0 22px 30px -8px rgb(30 80 130 / 0.4);
-        font-size: 15px;
-        font-weight: 700;
-        line-height: 1.25;
-      }
-      .paper small {
-        display: block;
-        margin-bottom: 12px;
-        color: #51627a;
-        font-size: 13.5px;
-        font-weight: 500;
-      }
-      .paper i {
-        display: block;
-        height: 7px;
-        margin-top: 7px;
-        border-radius: 4px;
-        background: #e3e9f0;
-      }
-      .paper svg {
-        position: absolute;
-        right: 12px;
-        bottom: 12px;
-        width: 40px;
-        height: 40px;
-        color: #1e7f4f;
-      }
-      .a {
-        top: 372px;
-        right: 322px;
-        transform: rotate(-8deg);
-      }
-      .b {
-        top: 150px;
-        right: 8px;
-        transform: rotate(7deg);
       }
     </style>
   </head>
   <body>
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <symbol id="seal" viewBox="0 0 40 40">
-        <circle
-          cx="20"
-          cy="20"
-          r="15"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="7"
-          stroke-dasharray="0.1 5.79"
-          stroke-linecap="round"
-        />
-        <circle cx="20" cy="20" r="15.5" fill="currentColor" />
-        <path
-          d="M12.5 20.5l5 5 10-11"
-          fill="none"
-          stroke="#fff"
-          stroke-width="3.4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </symbol>
-    </svg>
-    <div class="text">
-      <div class="mark">
-        <svg viewBox="0 0 26 26" aria-hidden="true">
-          <rect width="26" height="26" rx="7" fill="#1e7f4f" />
-          <path
-            d="M7 13.5l4.2 4.2L19.5 9"
-            fill="none"
-            stroke="#fff"
-            stroke-width="2.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        expo-subscription-starter
+    <div class="stage">
+      <img class="mach" src="public/machine/hero.avif" alt="" />
+      <h1>Paperwork in. <em>App out.</em></h1>
+      <p>The open source Expo starter for subscription apps. <small>iOS first. Ready for coding agents.</small></p>
+      <div class="feed">
+        <img src="public/machine/paper-pl.avif" alt="" style="--x: -34; --y: 232; --r: -12" />
+        <img src="public/machine/paper-nl.avif" alt="" style="--x: 32; --y: 234; --r: 10" />
+        <img src="public/machine/paper-pt-BR.avif" alt="" style="--x: -21; --y: 246; --r: -8" />
+        <img src="public/machine/paper-it.avif" alt="" style="--x: 24; --y: 252; --r: 6.5" />
+        <img src="public/machine/paper-es.avif" alt="" style="--x: -13; --y: 262; --r: -4.6" />
+        <img src="public/machine/paper-fr.avif" alt="" style="--x: 11; --y: 272; --r: 3.4" />
+        <img src="public/machine/paper-de.avif" alt="" style="--x: -4; --y: 284; --r: -1.8" />
+        <img src="public/machine/paper-en.avif" alt="" style="--x: 0; --y: 293; --r: 0" />
       </div>
-      <div>
-        <h1>The Expo starter that <span>does the paperwork.</span></h1>
-        <p>Open source, iOS first, for subscription apps.</p>
-      </div>
-      <ul>
-        <li>
-          <svg><use href="#seal" /></svg>pnpm check
-        </li>
-        <li>
-          <svg><use href="#seal" /></svg>8 languages
-        </li>
-        <li>
-          <svg><use href="#seal" /></svg>agent ready
-        </li>
-      </ul>
-    </div>
-    <div class="panel"></div>
-    <div class="phone">
-      <div><img src="../docs/media/screenshots/en/03-paywall.webp" alt="" /></div>
-    </div>
-    <div class="paper a">
-      Privacy policy<small>8 languages</small><i></i><i style="width: 86%"></i><i style="width: 62%"></i>
-      <svg><use href="#seal" /></svg>
-    </div>
-    <div class="paper b">
-      Store listing<small>13 store locales</small><i></i><i style="width: 70%"></i>
-      <svg><use href="#seal" /></svg>
+      <img class="lamps" src="public/machine/lamps-green.avif" alt="" />
+      <img class="status" src="public/machine/status-green.avif" alt="" />
+      <pre>
+Tests: 130 passed, 130 total
+store metadata ok: 13 store locales
+11 sources checked, 0 missing.
+all 7 checks pass</pre>
+      <b>check</b>
+      <div class="phone"><img src="../docs/media/screenshots/en/03-paywall.webp" alt="" /></div>
     </div>
   </body>
 </html>

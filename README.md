@@ -11,7 +11,7 @@ An open source Expo starter for subscription apps, with the store-review paperwo
 
 <p>
   <a href="https://erykkozyra.github.io/expo-subscription-starter/">
-    <img src="docs/media/banner.webp" width="100%" alt="The Expo starter that does the paperwork: the paywall screen in a phone frame, with paper cards for the privacy policy and the store listing that carry green check seals" />
+    <img src="docs/media/banner.webp" width="100%" alt="Paperwork in. App out. A blue machine takes in a stack of documents, seven green lamps check them, and a phone with the paywall screen comes out" />
   </a>
 </p>
 

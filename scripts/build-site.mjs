@@ -28,11 +28,10 @@ for (const [, code, stores, name] of languageBlock.matchAll(
   languages[code] = { name, stores: [...stores.matchAll(/'([^']+)'/g)].map((match) => match[1]) };
 }
 const codes = Object.keys(languages);
-// the copy on the page says "eight languages" and the terminal lists them: keep both honest
+// the copy on the page says "eight languages" and the belt lists them: keep both honest
 if (codes.length !== 8) fail(`site/page.html says eight languages, src/config/app.ts has ${codes.length}. Update the page copy.`);
-const listed = [...page.matchAll(/<span class="ok">✓<\/span> ([\w-]+)<\/span>/g)].map((match) => match[1]);
-if (listed.join() !== codes.join())
-  fail(`the terminal on the page lists "${listed.join(' ')}", the app ships "${codes.join(' ')}"`);
+const listed = [...page.matchAll(/data-lang="([\w-]+)"/g)].map((match) => match[1]);
+if (listed.join() !== codes.join()) fail(`the belt on the page lists "${listed.join(' ')}", the app ships "${codes.join(' ')}"`);
 
 // strings: every key the page script asks for with T('key') or TP('plural.base', count), in every language
 const flatten = (object, prefix = '') =>
@@ -137,7 +136,7 @@ fs.writeFileSync(
 // every local file the page points at must exist in the output, or the build fails here instead of on the live site
 const shots = [...new Set([...page.matchAll(/data-shot="([^"]+)"/g)].map((match) => match[1]))];
 const local = [
-  ...[...html.matchAll(/(?:src|href)="(?!https?:|#|\.\/|data:)([^"]+)"/g)].map((match) => match[1]),
+  ...[...html.matchAll(/(?:src|srcset|href)="(?!https?:|#|\.\/|data:)([^"]+)"/g)].map((match) => match[1]),
   ...[...style.matchAll(/url\('(?!data:)([^')]+)'\)/g)].map((match) => match[1]),
   ...codes.flatMap((code) => shots.map((shot) => `screenshots/${code}/${shot}.webp`)),
   'og.png',
