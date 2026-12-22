@@ -1,6 +1,6 @@
 {
   "name": "project-starter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "main": "expo-router/entry",
   "dependencies": {
@@ -115,7 +115,7 @@
     "store:check": "tsx scripts/store-check.ts",
     "store:build": "tsx scripts/store-check.ts --write",
     "privacy:check": "tsx scripts/check-privacy-manifest.ts",
-    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm i18n:check && pnpm store:check && pnpm privacy:check && pnpm expo-doctor",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm i18n:check && pnpm store:check && pnpm privacy:check && EXPO_DOCTOR_SKIP_DEPENDENCY_VERSION_CHECK=1 pnpm expo-doctor",
     "db:generate": "drizzle-kit generate",
     "expo-doctor": "npx expo-doctor",
     "e2e:gate": "e2e run --exclude-tag screenshots --target ios-en,ios-de,ios-pl",

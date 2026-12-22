@@ -1,6 +1,7 @@
 name: Website
 
 # Publishes site/ to GitHub Pages whenever the page, its screenshots or the app icon change on main.
+# Only in the starter's own repository: a copy made from the template has no such website.
 on:
   push:
     branches: [main]
@@ -23,6 +24,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.repository == 'ErykKozyra/expo-subscription-starter'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -35,6 +37,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.repository == 'ErykKozyra/expo-subscription-starter'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     environment:

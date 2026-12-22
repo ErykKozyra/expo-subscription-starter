@@ -24,9 +24,18 @@ export type LanguageStore = {
 
 export const LIMITS = { name: 30, subtitle: 30, keywordBytes: 100, promo: 170, description: 4000 } as const;
 
+/**
+ * Apple indexes keywords per storefront, and only the US one reads en-US: the UK reads en-GB, Canada en-CA and fr-CA. So
+ * each list needs the core keywords itself. Only Australia and New Zealand read two lists of one language, where a repeat
+ * is wasted. https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/
+ */
+const SHARED_STOREFRONT = ['en-GB', 'en-AU'];
+
 export const utf8Bytes = (s: string) => new TextEncoder().encode(s).length;
 const tokens = (text: string) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const nameWords = (name: string) => tokens(name).filter((w) => w.length >= 3);
+/** Apple indexes the app name anyway, so a keyword with one of its words (or a word that starts with one) is wasted. */
+export const repeatsName = (keyword: string, name: string) => nameWords(name).some((w) => tokens(keyword).some((t) => t.startsWith(w)));
 
 export function findStoreProblems(stores: LanguageStore[], version: string): string[] {
   const problems: string[] = [];
@@ -75,14 +84,16 @@ export function findStoreProblems(stores: LanguageStore[], version: string): str
         if (!value) continue;
         if (utf8Bytes(value) > LIMITS.keywordBytes) problems.push(`${at}/keywords.json: ${locale} is ${utf8Bytes(value)} bytes, the limit is ${LIMITS.keywordBytes}.`);
         if (/,\s|\s,/.test(value) || value !== value.trim()) problems.push(`${at}/keywords.json: ${locale} has whitespace next to a comma or at the ends.`);
-        const words = [...nameWords(s.appName), ...nameWords(listing?.overrides?.[locale]?.name ?? '')];
+        const names = `${s.appName} ${listing?.overrides?.[locale]?.name ?? ''}`;
         for (const keyword of value.split(',')) {
           const k = keyword.toLowerCase();
           if (!k) problems.push(`${at}/keywords.json: ${locale} has an empty keyword.`);
-          if (words.some((w) => tokens(k).some((t) => t.startsWith(w)))) problems.push(`${at}/keywords.json: ${locale} keyword "${keyword}" repeats the app name, which is indexed anyway.`);
-          const other = owner.get(k);
-          if (other) problems.push(`${at}/keywords.json: keyword "${keyword}" is in both ${other} and ${locale}; each store locale needs different terms.`);
-          else owner.set(k, locale);
+          if (repeatsName(keyword, names)) problems.push(`${at}/keywords.json: ${locale} keyword "${keyword}" repeats the app name, which is indexed anyway.`);
+          const slot = `${SHARED_STOREFRONT.includes(locale) ? 'AU' : locale} ${k}`;
+          const other = owner.get(slot);
+          if (other === locale) problems.push(`${at}/keywords.json: ${locale} has the keyword "${keyword}" twice.`);
+          else if (other) problems.push(`${at}/keywords.json: keyword "${keyword}" is in both ${other} and ${locale}, which the same storefront reads.`);
+          else owner.set(slot, locale);
         }
       }
     }

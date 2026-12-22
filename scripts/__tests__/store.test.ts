@@ -33,16 +33,22 @@ describe('findStoreProblems', () => {
     expect(problems(good({ keywords: { 'en-US': accented, 'en-GB': 'x' } })).join()).toMatch(/en-US is 179 bytes/);
   });
 
-  it('rejects spaces after commas, the app name and duplicates across the store locales of a language', () => {
+  it('rejects spaces after commas and the app name', () => {
     const p = problems(good({ keywords: { 'en-US': 'salon, color,hair notes', 'en-GB': 'salon,notes' } })).join('\n');
     expect(p).toMatch(/en-US has whitespace next to a comma/);
     expect(p).toMatch(/"hair notes" repeats the app name/);
     expect(p).toMatch(/"notes" repeats the app name/);
-    expect(p).toMatch(/keyword "salon" is in both en-US and en-GB/);
     // prefixes and trailing whitespace
     const q = problems(good({ keywords: { 'en-US': 'notesheet,color ', 'en-GB': 'barber' } })).join('\n');
     expect(q).toMatch(/"notesheet" repeats the app name/);
     expect(q).toMatch(/en-US has whitespace next to a comma or at the ends/);
+  });
+
+  it('lets countries repeat core keywords, but not two lists that one storefront reads', () => {
+    expect(problems(good({ keywords: { 'en-US': 'salon,color', 'en-GB': 'salon,colour' } }))).toEqual([]);
+    const au = good({ storeLocales: ['en-US', 'en-GB', 'en-AU'], keywords: { 'en-US': 'salon', 'en-GB': 'salon', 'en-AU': 'salon' } });
+    expect(problems(au)).toEqual([expect.stringMatching(/keyword "salon" is in both en-GB and en-AU/)]);
+    expect(problems(good({ keywords: { 'en-US': 'salon,salon', 'en-GB': 'barber' } }))).toEqual([expect.stringMatching(/en-US has the keyword "salon" twice/)]);
   });
 
   it('checks empty overrides and the last non-blank lines of the description', () => {
