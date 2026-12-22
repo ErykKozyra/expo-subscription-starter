@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
-import { app, features, languageCodes, variantDisplayName, type Language } from './src/config/app';
+import { app, features, languageCodes, resolvePerLanguage, variantDisplayName, type Language } from './src/config/app';
 import { readBuildEnv } from './src/config/env';
 import { validateConfig } from './src/config/validate';
 import { privacyManifests } from './src/config/privacy-manifest';
@@ -28,9 +28,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const suffix = build.variant === 'production' ? '' : `.${build.variant === 'development' ? 'dev' : 'preview'}`;
   const scheme = build.variant === 'production' ? app.scheme : `${app.scheme}-${build.variant === 'development' ? 'dev' : 'preview'}`;
 
-  // CFBundleDisplayName per language, generated from `languages` and `app.displayName`.
+  const permissionTexts = (lang: Language) => Object.fromEntries(Object.entries(app.permissionTexts).map(([key, text]) => [key, resolvePerLanguage(text, lang)]));
+  // Home screen name and permission texts per language, generated from `languages`, `app.displayName` and `app.permissionTexts`.
   const locales = Object.fromEntries(
-    languageCodes.map((lang: Language) => [lang, { ios: { CFBundleDisplayName: variantDisplayName(build.variant, lang) } }]),
+    languageCodes.map((lang: Language) => [lang, { ios: { CFBundleDisplayName: variantDisplayName(build.variant, lang), ...permissionTexts(lang) } }]),
   );
 
   const plugins: ExpoConfig['plugins'] = [
@@ -52,7 +53,14 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ['expo-notifications', { enableRemoteNotifications: features.remotePush, color: app.colors.brand }],
     [
       '@sentry/react-native/expo',
-      { organization: build.sentryOrg || undefined, project: build.sentryProject || undefined },
+      {
+        organization: build.sentryOrg || undefined,
+        project: build.sentryProject || undefined,
+        // Sentry is optional: without an org and project a Release build skips the source map upload instead of failing.
+        // Not tied to SENTRY_AUTH_TOKEN: the plugin options are part of the fingerprint (runtimeVersion), and a secret
+        // that only EAS can read would give `eas update` another runtime version than the build.
+        disableAutoUpload: !(build.sentryOrg && build.sentryProject),
+      },
     ],
   ];
   if (features.auth) plugins.push('expo-apple-authentication');
@@ -71,6 +79,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     locales,
     ios: {
       bundleIdentifier: `${app.iosBundleId}${suffix}`,
+      ...(app.appleTeamId ? { appleTeamId: app.appleTeamId } : {}),
       supportsTablet: app.supportsTablet,
       icon: {
         light: './assets/images/icon.png',
@@ -79,6 +88,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       },
       usesAppleSignIn: features.auth,
       infoPlist: {
+        ...permissionTexts('en'),
         CFBundleAllowMixedLocalizations: true,
         ITSAppUsesNonExemptEncryption: false,
       },
@@ -95,6 +105,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       // Inexact local notifications only: exact alarms need a Play policy exemption.
       blockedPermissions: ['android.permission.SCHEDULE_EXACT_ALARM', 'android.permission.USE_EXACT_ALARM'],
     },
+    ...(app.expoOwner ? { owner: app.expoOwner } : {}),
     plugins,
     runtimeVersion: { policy: 'fingerprint' },
     // Only point at EAS Update once `eas init` has written a project id, so the starter builds before that.

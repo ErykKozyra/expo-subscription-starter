@@ -17,7 +17,12 @@ export const sourceLanguage: Language = 'en';
 export const languageCodes = Object.keys(languages) as Language[];
 
 export const features = {
-  paywallMode: 'hard' as 'hard' | 'soft' | 'off',
+  // hard: no app without a purchase. soft: closable paywall once after onboarding. feature: no paywall at launch, Pro is
+  // sold from locked features and Settings. off: nothing is sold, everything is unlocked.
+  paywallMode: 'soft' as 'hard' | 'soft' | 'feature' | 'off',
+  // code: the paywall in src/features/paywall/CustomPaywall.tsx, the same one the E2E tests check. revenuecat: the one
+  // designed in the RevenueCat dashboard (A/B tests, changes without a release), which no test here can see.
+  paywallUi: 'code' as 'code' | 'revenuecat',
   localNotifications: true,
   trialReminder: true,
   auth: false, // Supabase auth + cloud backup + account deletion
@@ -48,8 +53,14 @@ export const app = {
   marketingVersion: '1.0.0',
   appStoreId: '', // numeric Apple id, set after creating the app in App Store Connect
   easProjectId: '', // set by `eas init`
+  appleTeamId: '', // Apple Developer team id (10 characters). Pins signing to one team; empty leaves the choice to Xcode and EAS
+  expoOwner: '', // Expo account or organization that owns the EAS project; empty uses the logged-in account
   supportEmail: 'support@example.com',
   supportsTablet: false,
+  // Info.plist permission texts per language, for example
+  // NSPhotoLibraryUsageDescription: { default: 'Pick a photo for your note.', de: '...', ... }. iOS shows them in the
+  // language of the app. The config check fails when a shipped language is missing.
+  permissionTexts: {} as Record<string, { default: string } & Partial<Record<Language, string>>>,
   colors: {
     brand: '#2F5BEA',
     brandDark: '#7C9BFF',
@@ -117,9 +128,4 @@ const variantSuffix = { development: ' (Dev)', preview: ' (Preview)', production
 /** Home screen name for a build variant: "<Name> (Dev)", "<Name> (Preview)" or "<Name>". */
 export function variantDisplayName(variant: keyof typeof variantSuffix, language: Language): string {
   return resolvePerLanguage(app.displayName, language) + variantSuffix[variant];
-}
-
-/** Xcode workspace and scheme name that `expo prebuild` derives from the English display name. */
-export function iosProjectName(variant: keyof typeof variantSuffix): string {
-  return variantDisplayName(variant, sourceLanguage).normalize('NFKD').replace(/[^A-Za-z0-9]/g, '');
 }

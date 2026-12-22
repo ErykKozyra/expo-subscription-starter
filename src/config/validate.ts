@@ -8,6 +8,7 @@ export type ValidateInput = {
   features?: Features | Record<string, unknown>;
   languages?: LanguageMap;
   consentMode?: string;
+  permissionTexts?: Record<string, Record<string, string>>;
   /** Language codes that have a translation file (src/locales/<code>.json). */
   localeFiles: readonly string[];
   /** Language codes that have a store metadata folder (store/<code>/). Skipped when undefined (in the app). */
@@ -27,7 +28,8 @@ export function findConfigProblems(input: ValidateInput): string[] {
   const consentMode = input.consentMode ?? app.privacy.consentMode;
   const problems: string[] = [];
 
-  if (!['hard', 'soft', 'off'].includes(f.paywallMode)) problems.push(`features.paywallMode "${f.paywallMode}" must be hard, soft or off.`);
+  if (!['hard', 'soft', 'feature', 'off'].includes(f.paywallMode)) problems.push(`features.paywallMode "${f.paywallMode}" must be hard, soft, feature or off.`);
+  if (!['code', 'revenuecat'].includes(f.paywallUi)) problems.push(`features.paywallUi "${f.paywallUi}" must be code or revenuecat.`);
   if (f.remotePush && !f.auth) problems.push('features.remotePush requires features.auth.');
   if (f.trialReminder && !f.localNotifications) problems.push('features.trialReminder requires features.localNotifications.');
   if (f.trialReminder && f.paywallMode === 'off') problems.push('features.trialReminder needs a paywall (paywallMode is off).');
@@ -35,6 +37,12 @@ export function findConfigProblems(input: ValidateInput): string[] {
 
   const codes = Object.keys(langs);
   if (!codes.includes(sourceLanguage)) problems.push(`languages must include the source language "${sourceLanguage}".`);
+
+  // The source language may use `default`; every other language needs its own text, or iOS shows English to those users.
+  for (const [key, texts] of Object.entries(input.permissionTexts ?? app.permissionTexts)) {
+    if (!/^NS\w+UsageDescription$/.test(key)) problems.push(`permissionTexts.${key} is not an Info.plist usage description key.`);
+    for (const code of codes) if (!(texts[code] ?? (code === sourceLanguage ? texts.default : ''))) problems.push(`permissionTexts.${key} has no text for ${code}.`);
+  }
 
   const seenStoreLocales = new Map<string, string>();
   for (const code of codes) {

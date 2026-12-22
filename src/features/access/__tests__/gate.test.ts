@@ -5,9 +5,11 @@ const gate = (patch: Partial<GateInput>) => evaluateGate({ ...base, ...patch });
 
 describe('every mode', () => {
   test('onboarding comes first in every mode, even for subscribers', () => {
-    for (const mode of ['hard', 'soft', 'off'] as const) expect(gate({ mode, onboardingCompleted: false, active: true })).toBe('onboarding');
+    for (const mode of ['hard', 'soft', 'feature', 'off'] as const) expect(gate({ mode, onboardingCompleted: false, active: true })).toBe('onboarding');
   });
-  test('off skips the paywall', () => expect(gate({ mode: 'off' })).toBe('home'));
+  test('off and feature open home without a paywall', () => {
+    for (const mode of ['off', 'feature'] as const) expect(gate({ mode, status: 'loading' })).toBe('home');
+  });
   test('hard requires the entitlement', () => {
     expect(gate({ mode: 'hard' })).toBe('paywall');
     expect(gate({ mode: 'hard', paywallDismissed: true })).toBe('paywall');

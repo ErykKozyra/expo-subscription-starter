@@ -18,7 +18,7 @@ export type GateInput = {
 export function evaluateGate({ consentNeeded, mode, onboardingCompleted, paywallDismissed, active, status }: GateInput): Gate {
   if (consentNeeded) return 'consent';
   if (!onboardingCompleted) return 'onboarding';
-  if (mode === 'off' || active) return 'home';
+  if (mode === 'off' || mode === 'feature' || active) return 'home';
   if (mode === 'soft' && paywallDismissed) return 'home';
   // Still loading the customer info (bounded by a timeout). Errors fall through: the paywall
   // screen shows the offline or unavailable state with Retry and Restore.

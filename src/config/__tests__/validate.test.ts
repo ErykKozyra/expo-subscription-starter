@@ -33,6 +33,13 @@ describe('validateConfig', () => {
     expect(problems.join()).toMatch(/consentMode/);
   });
 
+  it('wants a permission text in every shipped language', () => {
+    const all = Object.fromEntries(languageCodes.map((code) => [code, `text ${code}`]));
+    expect(findConfigProblems({ permissionTexts: { NSCameraUsageDescription: { default: 'x', ...all } }, localeFiles })).toEqual([]);
+    expect(findConfigProblems({ permissionTexts: { NSCameraUsageDescription: { ...all, default: 'x', de: '' } }, localeFiles })).toEqual(['permissionTexts.NSCameraUsageDescription has no text for de.']);
+    expect(findConfigProblems({ permissionTexts: { Camera: { default: 'x', ...all } }, localeFiles }).join()).toMatch(/not an Info.plist usage description key/);
+  });
+
   it('rejects a language without a translation file or store folder', () => {
     const langs = { ...languages, sv: { storeLocales: ['sv'], nativeName: 'Svenska' } };
     const problems = findConfigProblems({ languages: langs, localeFiles, storeFolders });
