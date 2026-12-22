@@ -1,7 +1,7 @@
 {
   "name": "Project Starter",
   "subtitle": "Organize your day, privately",
-  "description": "Project Starter is a calm, private place to organize your day.\n\nEverything you create stays on your device. There is no account to create and nothing to sign up for.\n\n• Works offline once set up\n• Available in 8 languages\n• Light and dark appearance\n• Export and import your data at any time\n\nThe yearly plan starts with a 7-day free trial. The subscription renews automatically at the price shown in the app, until you cancel it at least 24 hours before the end of the current period in your Apple ID settings.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://example.com/project-starter/en/privacy/",
+  "description": "Project Starter is a calm, private place to organize your day.\n\nEverything you create stays on your device. There is no account to create and nothing to sign up for.\n\n• Works offline once set up\n• Available in 8 languages\n• Light and dark appearance\n• Export and import your data at any time\n\nThe yearly plan starts with a 7-day free trial. The subscription renews automatically at the price shown in the app, until you cancel it at least 24 hours before the end of the current period in your Apple Account settings.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://example.com/project-starter/en/privacy/",
   "promotionalText": "Your content stays on your device. Try the yearly plan free for 7 days, or choose the monthly plan.",
   "releaseNotes": {
     "1.0.0": "First release."
@@ -14,7 +14,7 @@
       "subtitle": "Organise your day, privately"
     }
   },
-  "reviewNotes": "The app uses a hard paywall with a free trial. Purchase any plan with the sandbox account to access all features. No login is required.",
+  "reviewNotes": "The app is free to use with limits. A paywall that can be closed appears once after onboarding, and Settings, Upgrade to Pro opens it again. Purchase any plan with the sandbox account to unlock all features. The yearly plan has a free trial. No login is required.",
   "ageRating": {
     "alcoholTobaccoOrDrugUseOrReferences": "NONE",
     "contests": "NONE",
@@ -31,6 +31,14 @@
     "gambling": false,
     "unrestrictedWebAccess": false,
     "kidsAgeBand": null,
+    "advertising": false,
+    "ageAssurance": false,
+    "gunsOrOtherWeapons": "NONE",
+    "healthOrWellnessTopics": false,
+    "lootBox": false,
+    "messagingAndChat": false,
+    "parentalControls": false,
+    "userGeneratedContent": false,
     "ageRatingOverride": "NONE",
     "koreaAgeRatingOverride": "NONE"
   }

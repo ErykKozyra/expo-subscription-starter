@@ -7,7 +7,7 @@ Napisz na {{supportEmail}}. Podaj wersję aplikacji (na dole Ustawień), model u
 ## Zakupy
 
 - **Przywróć zakupy:** Ustawienia, Przywróć zakupy.
-- **Zarządzanie lub anulowanie subskrypcji:** Ustawienia, Zarządzaj subskrypcją albo ustawienia Apple ID (Ustawienia, Twoje imię, Subskrypcje).
+- **Zarządzanie lub anulowanie subskrypcji:** Ustawienia, Zarządzaj subskrypcją albo ustawienia konta Apple (Ustawienia, Twoje imię, Subskrypcje).
 - **Zwroty:** subskrypcję sprzedaje Apple, więc zwroty idą przez Apple: zaloguj się na [reportaproblem.apple.com](https://reportaproblem.apple.com) i wybierz Poproś o zwrot pieniędzy.
 - **Prawo odstąpienia w UE:** według warunków Apple możesz odstąpić od nowej subskrypcji w ciągu 14 dni od otrzymania potwierdzenia zakupu, bez podawania przyczyny: na swoim koncie Apple otwórz historię zakupów, wybierz zamówienie i wycofaj transakcję.
 

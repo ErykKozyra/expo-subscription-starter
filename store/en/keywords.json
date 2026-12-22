@@ -1,6 +1,6 @@
 {
-  "en-US": "planner,tasks,checklist,productivity,focus,routine,habits,notes,offline,daily,focus time",
-  "en-GB": "organiser,diary,schedule,reminders,tidy,to-do,lists,goals,journal,timetable,week,calendar",
-  "en-AU": "workflow,priorities,notebook,personal,simple,minimal,declutter,agenda,track,plan,mindful,calm",
-  "en-CA": "manager,tracker,daily planner,reminder,list maker,time,study,work,home,family,budget,secure"
+  "en-US": "planner,tasks,to-do,checklist,productivity,focus,routine,habits,notes,offline,daily,agenda,schedule",
+  "en-GB": "planner,tasks,to-do,checklist,productivity,focus,routine,habits,notes,offline,daily,organiser,diary",
+  "en-AU": "agenda,schedule,reminders,goals,journal,calendar,timetable,week,lists,tracker,notebook,private",
+  "en-CA": "planner,tasks,to-do,checklist,productivity,focus,routine,habits,notes,offline,daily,reminders"
 }

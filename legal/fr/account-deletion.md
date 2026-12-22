@@ -18,8 +18,8 @@ Votre historique d'achats reste chez Apple, car Apple vend et facture l'abonneme
 
 ## Abonnements
 
-La suppression de votre compte n'annule pas un abonnement. Annulez-le dans les réglages de votre identifiant Apple (Réglages, votre nom, Abonnements).
+La suppression de votre compte n'annule pas un abonnement. Annulez-le dans les réglages de votre compte Apple (Réglages, votre nom, Abonnements).
 
 ## Se connecter avec Apple
 
-Si vous vous êtes connecté avec Apple, vous pouvez aussi y mettre fin vous-même : ouvrez les Réglages iOS, touchez votre nom, puis Connexion et sécurité, Se connecter avec Apple, choisissez l’application et touchez Arrêter d’utiliser l’identifiant Apple.
+Si vous vous êtes connecté avec Apple, vous pouvez aussi y mettre fin vous-même : ouvrez les Réglages iOS, touchez votre nom, puis Se connecter avec Apple, choisissez l’application et touchez Supprimer.

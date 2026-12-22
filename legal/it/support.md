@@ -7,9 +7,9 @@ Scrivi a {{supportEmail}}. Indica la versione dell'app (in fondo a Impostazioni)
 ## Acquisti
 
 - **Ripristina acquisti:** Impostazioni, Ripristina acquisti.
-- **Gestire o disdire un abbonamento:** Impostazioni, Gestisci abbonamento, oppure le impostazioni del tuo ID Apple (Impostazioni, il tuo nome, Abbonamenti).
+- **Gestire o disdire un abbonamento:** Impostazioni, Gestisci abbonamento, oppure le impostazioni del tuo Apple Account (Impostazioni, il tuo nome, Abbonamenti).
 - **Rimborsi:** è Apple a vendere l'abbonamento, quindi i rimborsi passano da Apple: accedi a [reportaproblem.apple.com](https://reportaproblem.apple.com) e scegli Richiedi un rimborso.
-- **Diritto di recesso nell'UE:** secondo i termini di Apple, puoi recedere da un nuovo abbonamento entro 14 giorni dalla ricezione della ricevuta, senza indicare il motivo: nel tuo Account Apple apri la cronologia acquisti, seleziona l'ordine e scegli di recedere dalla transazione.
+- **Diritto di recesso nell'UE:** secondo i termini di Apple, puoi recedere da un nuovo abbonamento entro 14 giorni dalla ricezione della ricevuta, senza indicare il motivo: nel tuo Apple Account apri la cronologia acquisti, seleziona l'ordine e scegli di recedere dalla transazione.
 
 ## Privacy
 

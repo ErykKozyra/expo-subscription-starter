@@ -18,8 +18,8 @@ Tu historial de compras se queda en Apple, porque Apple vende y factura la suscr
 
 ## Suscripciones
 
-Eliminar tu cuenta no cancela una suscripción. Cancélala en los ajustes de tu ID de Apple (Ajustes, tu nombre, Suscripciones).
+Eliminar tu cuenta no cancela una suscripción. Cancélala en los ajustes de tu cuenta de Apple (Ajustes, tu nombre, Suscripciones).
 
 ## Iniciar sesión con Apple
 
-Si iniciaste sesión con Apple, también puedes detenerlo tú mismo: abre los Ajustes de iOS, toca tu nombre, luego Inicio de sesión y seguridad, Iniciar sesión con Apple, elige la aplicación y toca Dejar de usar el ID de Apple.
+Si iniciaste sesión con Apple, también puedes detenerlo tú mismo: abre los Ajustes de iOS, toca tu nombre, luego Iniciar sesión con Apple, elige la aplicación y toca Eliminar.

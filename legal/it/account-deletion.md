@@ -18,8 +18,8 @@ La cronologia degli acquisti resta presso Apple, perché è Apple a vendere e fa
 
 ## Abbonamenti
 
-Eliminare l'account non annulla un abbonamento. Annullalo nelle impostazioni del tuo ID Apple (Impostazioni, il tuo nome, Abbonamenti).
+Eliminare l'account non annulla un abbonamento. Annullalo nelle impostazioni del tuo Apple Account (Impostazioni, il tuo nome, Abbonamenti).
 
 ## Accedi con Apple
 
-Se hai effettuato l’accesso con Apple, puoi anche interromperlo da solo: apri le Impostazioni di iOS, tocca il tuo nome, poi Accesso e sicurezza, Accedi con Apple, scegli l’app e tocca Smetti di usare l’ID Apple.
+Se hai effettuato l’accesso con Apple, puoi anche interromperlo da solo: apri le Impostazioni di iOS, tocca il tuo nome, poi Accedi con Apple, scegli l’app e tocca Elimina.

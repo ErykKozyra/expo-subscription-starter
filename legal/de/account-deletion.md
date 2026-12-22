@@ -18,8 +18,8 @@ Deine Kaufhistorie bleibt bei Apple, denn Apple verkauft und berechnet das Abo. 
 
 ## Abos
 
-Das Löschen deines Kontos beendet kein Abo. Kündige es in den Einstellungen deiner Apple-ID (Einstellungen, dein Name, Abonnements).
+Das Löschen deines Kontos beendet kein Abo. Kündige es in den Einstellungen deines Apple Accounts (Einstellungen, dein Name, Abonnements).
 
 ## Mit Apple anmelden
 
-Wenn du dich mit Apple angemeldet hast, kannst du das auch selbst beenden: Öffne die iOS-Einstellungen, tippe auf deinen Namen, dann auf Anmeldung & Sicherheit, Mit Apple anmelden, wähle die App und tippe auf Apple-ID nicht mehr verwenden.
+Wenn du dich mit Apple angemeldet hast, kannst du das auch selbst beenden: Öffne die iOS-Einstellungen, tippe auf deinen Namen, dann auf Mit Apple anmelden, wähle die App und tippe auf Löschen.

@@ -18,8 +18,8 @@ Your purchase history stays with Apple, because Apple sells and bills the subscr
 
 ## Subscriptions
 
-Deleting your account does not cancel a subscription. Cancel it in your Apple ID settings (Settings, your name, Subscriptions).
+Deleting your account does not cancel a subscription. Cancel it in your Apple Account settings (Settings, your name, Subscriptions).
 
 ## Sign in with Apple
 
-If you signed in with Apple, you can also stop it yourself: open iOS Settings, tap your name, then Sign-In & Security, Sign in with Apple, choose the app and tap Stop Using Apple ID.
+If you signed in with Apple, you can also stop it yourself: open iOS Settings, tap your name, then Sign in with Apple, choose the app and tap Delete.

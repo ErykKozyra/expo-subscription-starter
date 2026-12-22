@@ -1,7 +1,7 @@
 {
   "name": "Project Starter",
   "subtitle": "Organiseer je dag privé",
-  "description": "Project Starter is een rustige, privé plek om je dag te organiseren.\n\nAlles wat je maakt, blijft op je apparaat. Je hoeft geen account aan te maken of je ergens aan te melden.\n\n• Werkt offline na de installatie\n• Beschikbaar in 8 talen\n• Licht en donker uiterlijk\n• Exporteer en importeer je gegevens wanneer je wilt\n\nHet jaarabonnement begint met 7 dagen gratis. Het abonnement wordt automatisch verlengd tegen de prijs die in de app staat, tot je het opzegt, uiterlijk 24 uur voor het einde van de lopende periode, in de instellingen van je Apple-ID.\n\nGebruiksvoorwaarden: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacybeleid: https://example.com/project-starter/nl/privacy/",
+  "description": "Project Starter is een rustige, privé plek om je dag te organiseren.\n\nAlles wat je maakt, blijft op je apparaat. Je hoeft geen account aan te maken of je ergens aan te melden.\n\n• Werkt offline na de installatie\n• Beschikbaar in 8 talen\n• Licht en donker uiterlijk\n• Exporteer en importeer je gegevens wanneer je wilt\n\nHet jaarabonnement begint met 7 dagen gratis. Het abonnement wordt automatisch verlengd tegen de prijs die in de app staat, tot je het opzegt, uiterlijk 24 uur voor het einde van de lopende periode, in de instellingen van je Apple Account.\n\nGebruiksvoorwaarden: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacybeleid: https://example.com/project-starter/nl/privacy/",
   "promotionalText": "Je inhoud blijft op je apparaat. Probeer het jaarabonnement 7 dagen gratis of kies het maandabonnement.",
   "releaseNotes": {
     "1.0.0": "Eerste versie."

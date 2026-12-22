@@ -18,8 +18,8 @@ Je aankoopgeschiedenis blijft bij Apple, omdat Apple het abonnement verkoopt en 
 
 ## Abonnementen
 
-Het verwijderen van je account beëindigt geen abonnement. Zeg het op in de instellingen van je Apple-ID (Instellingen, je naam, Abonnementen).
+Het verwijderen van je account beëindigt geen abonnement. Zeg het op in de instellingen van je Apple Account (Instellingen, je naam, Abonnementen).
 
 ## Inloggen met Apple
 
-Als je met Apple bent ingelogd, kun je dat ook zelf stopzetten: open de iOS-instellingen, tik op je naam, dan op Inloggen en beveiliging, Inloggen met Apple, kies de app en tik op Stop met gebruik van Apple-ID.
+Als je met Apple bent ingelogd, kun je dat ook zelf stopzetten: open de iOS-instellingen, tik op je naam, dan op Log in met Apple, kies de app en tik op Verwijder.

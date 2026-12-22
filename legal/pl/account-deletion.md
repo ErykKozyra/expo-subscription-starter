@@ -18,8 +18,8 @@ Historia zakupów zostaje w Apple, bo to Apple sprzedaje subskrypcję i wystawia
 
 ## Subskrypcje
 
-Usunięcie konta nie anuluje subskrypcji. Anuluj ją w ustawieniach swojego Apple ID (Ustawienia, Twoje imię, Subskrypcje).
+Usunięcie konta nie anuluje subskrypcji. Anuluj ją w ustawieniach swojego konta Apple (Ustawienia, Twoje imię, Subskrypcje).
 
 ## Logowanie przez Apple
 
-Jeśli zalogowano Cię przez Apple, możesz to też zakończyć samodzielnie: otwórz Ustawienia iOS, stuknij swoje imię, potem Logowanie i bezpieczeństwo, Zaloguj się przez Apple, wybierz aplikację i stuknij Przestań używać Apple ID.
+Jeśli zalogowano Cię przez Apple, możesz to też zakończyć samodzielnie: otwórz Ustawienia iOS, stuknij swoje imię, potem opcję „Zaloguj się, używając konta Apple”, wybierz aplikację i stuknij Usuń.

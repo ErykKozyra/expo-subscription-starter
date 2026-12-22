@@ -18,8 +18,8 @@ O seu histórico de compras continua na Apple, porque a Apple vende e cobra a as
 
 ## Assinaturas
 
-Excluir a conta não cancela uma assinatura. Cancele nos ajustes do seu ID Apple (Ajustes, seu nome, Assinaturas).
+Excluir a conta não cancela uma assinatura. Cancele nos ajustes da sua Conta Apple (Ajustes, seu nome, Assinaturas).
 
 ## Entrar com a Apple
 
-Se você entrou com a Apple, também pode encerrar isso por conta própria: abra os Ajustes do iOS, toque no seu nome, depois em Login e segurança, Entrar com a Apple, escolha o app e toque em Parar de usar o ID Apple.
+Se você entrou com a Apple, também pode encerrar isso por conta própria: abra os Ajustes do iOS, toque no seu nome, depois em Iniciar sessão com a Apple, escolha o app e toque em Apagar.
