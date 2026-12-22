@@ -1810,6 +1810,19 @@
     background: var(--p-primary);
     color: var(--p-primary-foreground);
   }
+  .pay-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: -8px;
+  }
+  .pay-top .p-badge {
+    align-self: center;
+  }
+  .pay-top .p-ghost {
+    margin-right: -10px;
+    color: var(--p-muted-foreground);
+  }
   .feats {
     display: flex;
     flex-direction: column;
@@ -1968,44 +1981,96 @@
     font-weight: 500;
   }
 
-  /* home */
-  .v-home {
-    padding-top: 62px;
+  /* home: the example list of src/features/items */
+  .home-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
   }
-  .v-home .gear {
-    align-self: flex-end;
+  .home-top .p-badge {
+    align-self: center;
+  }
+  .home-top .p-ghost {
+    margin: 0 -10px 0 auto;
+  }
+  .home-top + p {
+    margin-top: -10px;
+  }
+  .lock {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--p-border);
+    border-radius: 14px;
+    background: var(--p-card);
+  }
+  .lock-top {
+    display: flex;
+    gap: 12px;
+  }
+  .lock-top .onb-icon {
+    flex: none;
+    align-self: flex-start;
+    width: 44px;
+    height: 44px;
+  }
+  .lock-top .onb-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .lock b {
+    display: block;
+    font-weight: 600;
+  }
+  .lock .p-muted {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .add {
+    display: flex;
+    gap: 8px;
+  }
+  .add .field {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1px solid var(--p-input);
+    border-radius: 10px;
+  }
+  .add .plus {
     display: grid;
     place-items: center;
     width: 44px;
-    height: 44px;
     border-radius: 10px;
+    background: var(--p-primary);
+    color: var(--p-primary-foreground);
+    opacity: 0.5;
   }
-  .v-home .gear svg {
+  .add svg {
     width: 24px;
     height: 24px;
   }
-  .v-home .gear:hover {
-    background: var(--p-accent) !important;
-  }
-  .home-body {
-    flex: 1;
+  .items {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
     gap: 8px;
-    padding-bottom: 60px;
-    text-align: center;
   }
-  .home-body h3 {
-    font-size: 36px;
-    font-weight: 800;
-    line-height: 40px;
-    letter-spacing: -0.02em;
+  .items li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 54px;
+    padding: 0 16px;
+    border: 1px solid var(--p-border);
+    border-radius: 12px;
+    background: var(--p-card);
   }
-  .home-body p {
-    font-size: 20px;
-    line-height: 28px;
+  .items svg {
+    display: block;
+    width: 20px;
+    height: 20px;
   }
 
   /* settings: the system grouped list, so its colours are the system's, not the app tokens */
@@ -2537,6 +2602,7 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
       theme: 'light',
       view: 'paywall',
       goal: 'organize',
+      pro: false,
       plan: 'year',
       remind: false,
       stats: false,
@@ -2562,6 +2628,9 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
       back: svg('<path d="M15 5l-7 7 7 7"/>'),
       next: svg('<path d="M9 5l7 7-7 7"/>'),
       check: svg('<path d="M4.5 12.5l5 5 10-11"/>'),
+      close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+      plus: svg('<path d="M12 5v14M5 12h14"/>'),
+      bin: svg('<path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5M14 11v5"/>'),
       spark: svg(
         '<path d="M11 4c.7 5 2.3 6.6 7.3 7.3-5 .7-6.6 2.3-7.3 7.3-.7-5-2.3-6.6-7.3-7.3 5-.7 6.6-2.3 7.3-7.3z"/><path d="M19 2.5v4M17 4.5h4"/><circle cx="5" cy="19.5" r="1.5"/>',
       ),
@@ -2616,7 +2685,7 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
       const headline = state.goal ? GOALS[state.goal].headline() : T('paywall.headline.default');
       const plan = (id) => `<button class="plan" type="button" role="radio" aria-checked="${state.plan === id}" aria-label="${
         state.plan === id ? T('a11y.planSelected', { plan: title[id] }) : title[id]
-      }" data-a="plan" data-v="${id}">
+      }, ${billed(id)}" data-a="plan" data-v="${id}">
           <span class="row"><span class="name">${title[id]}</span>${id === 'year' ? `<span class="p-badge fill">${T('paywall.bestValue')}</span>` : ''}</span>
           <span class="billed">${billed(id)}</span>
           ${
@@ -2641,7 +2710,7 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
         : '';
       return `<div class="v v-pay">
         <div class="p-scroll" tabindex="0" role="group" aria-label="${headline}">
-          <span class="p-badge">${T('paywall.testMode')}</span>
+          <div class="pay-top"><span class="p-badge">${T('paywall.testMode')}</span><button class="p-ghost" type="button" data-a="close" aria-label="${T('a11y.close')}">${icon.close}</button></div>
           <h3 class="p-h2" aria-level="2">${headline}</h3>
           <ul class="feats"><li>${icon.check}<span>${T('paywall.feature1')}</span></li><li>${icon.check}<span>${T('paywall.feature2')}</span></li><li>${icon.check}<span>${T('paywall.feature3')}</span></li></ul>
           <div class="plans" role="radiogroup">${plan('year')}${plan('month')}</div>
@@ -2655,10 +2724,21 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
       </div>`;
     }
 
+    // The example home screen (src/features/items): three items for free, then the lock. Pro has no limit.
+    const FREE_ITEMS = 3;
     function home() {
+      const all = [T('demo.item1'), T('demo.item2'), T('demo.item3'), T('demo.item4'), T('demo.item5')];
+      const items = state.pro ? all : all.slice(0, FREE_ITEMS);
+      const top = state.pro
+        ? `<div class="add"><span class="field p-muted">${T('items.newItem')}</span><span class="plus">${icon.plus}</span></div>`
+        : `<div class="lock"><span class="lock-top"><span class="onb-icon">${icon.lock}</span><span><b>${T('items.lockTitle')}</b><span class="p-muted">${T('items.lockBody', { limit: FREE_ITEMS })}</span></span></span>
+          <button class="p-btn" type="button" data-a="upgrade">${T('settings.subscription.upgrade')}</button></div>`;
       return `<div class="v v-home">
-        <button class="gear" type="button" data-a="settings" aria-label="${T('home.openSettings')}">${icon.gear}</button>
-        <div class="home-body"><h3 aria-level="2">${T('home.title')}</h3><p class="p-muted">${T('home.subtitle')}</p><span class="p-badge pro">${T('home.badgePro')}</span></div>
+        <div class="home-top"><h3 class="p-h2" aria-level="2">${T('home.title')}</h3><span class="p-badge ${state.pro ? 'pro' : 'fill'}">${state.pro ? T('home.badgePro') : T('home.badgeFree')}</span>
+          <button class="p-ghost" type="button" data-a="settings" aria-label="${T('home.openSettings')}">${icon.gear}</button></div>
+        <p class="p-muted">${T('home.subtitle')}</p>
+        ${top}
+        <ul class="items">${items.map((title) => `<li>${title}<span class="p-muted">${icon.bin}</span></li>`).join('')}</ul>
       </div>`;
     }
 
@@ -2671,8 +2751,14 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
         <div class="set-scroll" tabindex="0" role="group" aria-label="${T('settings.title')}">
           <p class="set-h">${T('settings.subscription.section')}</p>
           <div class="set-card">
-            <div class="set-row"><span class="lbl">${T('settings.subscription.pro')}<br>${T('settings.subscription.trialEnds', { date: day(TRIAL_DAYS) })}</span></div>
-            ${row(T('settings.subscription.restore'))}${row(T('settings.subscription.manage'))}${row(T('settings.subscription.cancel'))}${row(T('settings.subscription.redeem'))}
+            ${
+              state.pro
+                ? `<div class="set-row"><span class="lbl">${T('settings.subscription.pro')}<br>${T('settings.subscription.trialEnds', { date: day(TRIAL_DAYS) })}</span></div>
+            ${row(T('settings.subscription.restore'))}${row(T('settings.subscription.manage'))}${row(T('settings.subscription.cancel'))}`
+                : `<div class="set-row"><span class="lbl">${T('settings.subscription.free')}</span></div>
+            <button class="set-row" type="button" data-a="upgrade"><span class="lbl">${T('settings.subscription.upgrade')}</span>${icon.next}</button>
+            ${row(T('settings.subscription.restore'))}${row(T('settings.subscription.redeem'))}`
+            }
           </div>
           <p class="set-h">${T('settings.preferences.section')}</p>
           <div class="set-card">
@@ -2681,8 +2767,7 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
               state.theme === 'dark' ? T('settings.preferences.themeDark') : T('settings.preferences.themeLight')
             }</span>${icon.updown}</button>
           </div>
-          <p class="set-h">${T('settings.reminders.section')}</p>
-          <div class="set-card">${toggle(T('settings.reminders.trialReminder'), 'remind')}</div>
+          ${state.pro ? `<p class="set-h">${T('settings.reminders.section')}</p><div class="set-card">${toggle(T('settings.reminders.trialReminder'), 'remind')}</div>` : ''}
           <p class="set-h">${T('settings.privacy.section')}</p>
           <div class="set-card">${toggle(T('settings.privacy.analytics'), 'stats')}${toggle(T('settings.privacy.crashReports'), 'crash')}</div>
           <p class="set-h">${T('settings.data.section')}</p>
@@ -2730,7 +2815,9 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
       goal: (v) => (state.goal = v),
       plan: (v) => (state.plan = v),
       remind: () => (state.remind = !state.remind),
-      buy: () => (state.view = 'home'),
+      buy: () => ((state.pro = true), (state.view = 'home')),
+      close: () => (state.view = 'home'),
+      upgrade: () => (state.view = 'paywall'),
       settings: () => (state.view = 'settings'),
       home: () => (state.view = 'home'),
       toggle: (v) => (state[v] = !state[v]),
@@ -2774,7 +2861,7 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
           '✗ expo-file-system declares NSPrivacyAccessedAPICategoryDiskSpace E174.1, missing in src/config/privacy-manifest.ts',
         ],
       },
-      { at: 0, says: ['src/app/(main)/index.tsx(24,38): error TS2345: Argument of type \'"/setings"\' is not assignable'] },
+      { at: 0, says: ['src/features/items/ItemsScreen.tsx(76,161): error TS2345: Argument of type \'"/setings"\' is not assignable'] },
     ];
     function machine(el) {
       const lamps = $$('.lamps li', el);
