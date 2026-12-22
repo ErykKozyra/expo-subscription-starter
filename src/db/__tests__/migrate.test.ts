@@ -1,6 +1,7 @@
 import { backupsToPrune, pendingMigrations } from '../migrate';
 
 jest.mock('../client', () => ({ db: {}, expoDb: {} }));
+jest.mock('@/lib/errors/sentry', () => ({ reportError: jest.fn() }));
 jest.mock('../migrations/migrations', () => ({ journal: { entries: [] }, migrations: {} }));
 
 

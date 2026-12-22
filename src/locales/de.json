@@ -4,16 +4,12 @@
     "cancel": "Abbrechen",
     "done": "Fertig",
     "retry": "Erneut versuchen",
-    "close": "Schließen",
     "ok": "OK",
     "back": "Zurück",
     "loading": "Wird geladen …",
     "notNow": "Nicht jetzt",
     "openSettings": "Einstellungen öffnen",
-    "errorGeneric": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
-    "selected": "Ausgewählt",
-    "on": "Ein",
-    "off": "Aus"
+    "errorGeneric": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
   },
   "duration": {
     "day_one": "{{count}} Tag",
@@ -31,6 +27,17 @@
     "badgeFree": "Gratis",
     "badgePro": "Pro",
     "openSettings": "Einstellungen öffnen"
+  },
+  "items": {
+    "newItem": "Neuer Eintrag",
+    "add": "Hinzufügen",
+    "free": "Gratis-Einträge: {{used}} von {{limit}}",
+    "emptyTitle": "Noch nichts hier",
+    "emptyBody": "Füge oben deinen ersten Eintrag hinzu.",
+    "delete": "Löschen",
+    "deleteTitle": "Diesen Eintrag löschen?",
+    "lockTitle": "So viele Einträge, wie du willst",
+    "lockBody": "Die Gratis-Version umfasst {{limit}} Einträge. Pro hat kein Limit."
   },
   "onboarding": {
     "skip": "Überspringen",
@@ -84,7 +91,7 @@
     "trialThen": "{{duration}} gratis, danach {{price}} pro {{period}}",
     "breakdownMonth": "Entspricht {{price}} pro Monat",
     "bestValue": "Bestes Angebot",
-    "autoRenew": "Das Abo verlängert sich automatisch zu {{price}} pro {{period}}, bis du es kündigst. Kündige jederzeit in deinen Apple-ID-Einstellungen, spätestens 24 Stunden vor Ende des aktuellen Zeitraums.",
+    "autoRenew": "Das Abo verlängert sich automatisch zu {{price}} pro {{period}}, bis du es kündigst. Kündige jederzeit in den Einstellungen deines Apple Accounts, spätestens 24 Stunden vor Ende des aktuellen Zeitraums.",
     "lifetimeNote": "Eine Zahlung, kein Abo.",
     "timeline": {
       "todayTitle": "Heute",
@@ -104,7 +111,8 @@
     "remindMe": "Vor Ende des Tests erinnern",
     "reminderScheduled": "Wir erinnern dich am {{date}}.",
     "purchaseFailed": "Der Kauf hat nicht geklappt. Bitte versuche es erneut.",
-    "restoreNone": "Für deine Apple-ID wurden keine früheren Käufe gefunden.",
+    "purchasePending": "Dein Kauf wartet auf Genehmigung. Pro wird automatisch freigeschaltet, sobald er genehmigt ist.",
+    "restoreNone": "Für deinen Apple Account wurden keine früheren Käufe gefunden.",
     "restoreSuccess": "Deine Käufe wurden wiederhergestellt.",
     "notConfigured": "Käufe sind in diesem Build nicht verfügbar.",
     "offlineTitle": "Verbinde dich mit dem Internet, um deinen Test zu starten",
@@ -177,7 +185,6 @@
     "debug": "Debug"
   },
   "backup": {
-    "exportDone": "Dein Export ist bereit.",
     "importConfirmTitle": "Daten ersetzen?",
     "importConfirmBody": "Damit werden alle Daten auf diesem Gerät durch die Sicherung vom {{date}} ersetzt. Das lässt sich nicht rückgängig machen.",
     "importConfirm": "Daten ersetzen",
@@ -239,8 +246,7 @@
     "deleteSubscriptionNotice": "Dein Abo wird über Apple abgerechnet und läuft weiter, wenn du dein Konto löschst. Kündige es in der Abo-Verwaltung.",
     "deleteConfirm": "Konto löschen",
     "deletedTitle": "Dein Konto wurde gelöscht",
-    "deletedBody": "Dein Konto und deine Cloud-Sicherungen sind gelöscht. Um auch „Mit Apple anmelden“ für diese App zu beenden, öffne die Einstellungen, tippe auf deinen Namen, dann auf Anmeldung & Sicherheit, Mit Apple anmelden, wähle die App und tippe auf Apple-ID nicht mehr verwenden.",
-    "pushEnable": "Push-Mitteilungen erhalten",
+    "deletedBody": "Dein Konto und deine Cloud-Sicherungen sind gelöscht. Um auch „Mit Apple anmelden“ für diese App zu beenden, öffne die Einstellungen, tippe auf deinen Namen, dann auf „Mit Apple anmelden“, wähle die App und beende dort die Verwendung von „Mit Apple anmelden“.",
     "backupFailed": "Sicherung fehlgeschlagen. Bitte versuche es erneut.",
     "restoreFailed": "Wiederherstellung fehlgeschlagen. Bitte versuche es erneut.",
     "deleteFailed": "Dein Konto konnte nicht gelöscht werden. Bitte versuche es erneut oder kontaktiere den Support.",

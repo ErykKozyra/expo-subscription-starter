@@ -9,8 +9,8 @@ test('the pro override forces the gate both ways', async ({ app, screen }) => {
 
   await screen.scrollUntilVisible(screen.getByTestId('debug-pro-override-off'));
   await screen.getByTestId('debug-pro-override-off').tap();
-  await expect(screen.getByTestId('paywall-mock')).toBeVisible(); // forced free: the hard paywall takes over
+  await expect(screen.getByTestId('paywall-code')).toBeVisible(); // forced free: the paywall was never closed, so the gate shows it
 
   await app.restart();
-  await expect(screen.getByTestId('paywall-mock')).toBeVisible(); // the override is stored
+  await expect(screen.getByTestId('paywall-code')).toBeVisible(); // the override is stored
 });

@@ -1,6 +1,7 @@
-import { isValidEmail } from '..';
+import { isValidEmail, signOut } from '..';
 
-jest.mock('../supabase', () => ({ getSupabase: () => null }));
+const mockSignOut = jest.fn(async () => ({ error: new Error('offline') }));
+jest.mock('../supabase', () => ({ getSupabase: () => ({ auth: { signOut: mockSignOut } }) }));
 jest.mock('@/lib/purchases', () => ({ identifyPurchases: jest.fn() }));
 
 describe('isValidEmail', () => {
@@ -11,4 +12,9 @@ describe('isValidEmail', () => {
   it('rejects obvious mistakes', () => {
     for (const bad of ['', 'anna', 'anna@', '@example.com', 'anna@example', 'an na@example.com']) expect(isValidEmail(bad)).toBe(false);
   });
+});
+
+it('signs out this device only, which also works offline', async () => {
+  await signOut();
+  expect(mockSignOut).toHaveBeenCalledWith({ scope: 'local' });
 });

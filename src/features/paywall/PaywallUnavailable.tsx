@@ -32,7 +32,7 @@ export function PaywallUnavailable({ reason, onRetry, onClose }: { reason: Purch
         </>
       }
     >
-      {onClose ? <CloseButton onPress={onClose} /> : null}
+      {onClose ? <CloseButton testID="paywall-close" onPress={onClose} /> : null}
       <View className="flex-1 items-center justify-center gap-3 px-2">
         <Icon as={WifiOff} className="text-muted-foreground size-10" />
         <Text variant="h3" className="text-center" testID="paywall-unavailable-title">

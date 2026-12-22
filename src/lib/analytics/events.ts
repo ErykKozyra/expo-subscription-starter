@@ -10,6 +10,8 @@ export type AnalyticsEvents = {
   purchase_completed: { productId: string; isTrial: boolean };
   purchase_failed: { productId: string; isTrial: boolean };
   purchase_cancelled: { productId: string; isTrial: boolean };
+  /** Ask to Buy or a bank check: not finished yet, not a failure. */
+  purchase_pending: { productId: string; isTrial: boolean };
   restore_completed: { hasEntitlement: boolean };
   trial_reminder_opt_in: undefined;
   /** First core value action. Define per app. */

@@ -16,7 +16,9 @@ export type NotificationTrigger =
   | { type: 'date'; at: number }
   | { type: 'daily'; hour: number; minute: number }
   /** weekday: 1 = Sunday ... 7 = Saturday. */
-  | { type: 'weekly'; weekday: number; hour: number; minute: number };
+  | { type: 'weekly'; weekday: number; hour: number; minute: number }
+  /** day: 1 to 31. A month without that day is skipped, so use 28 or less to fire every month. */
+  | { type: 'monthly'; day: number; hour: number; minute: number };
 
 export type LocalNotification = {
   id: string;
@@ -50,6 +52,8 @@ function toOsTrigger(trigger: NotificationTrigger): Notifications.SchedulableNot
       return { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: trigger.hour, minute: trigger.minute, channelId };
     case 'weekly':
       return { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, weekday: trigger.weekday, hour: trigger.hour, minute: trigger.minute, channelId };
+    case 'monthly':
+      return { type: Notifications.SchedulableTriggerInputTypes.MONTHLY, day: trigger.day, hour: trigger.hour, minute: trigger.minute, channelId };
   }
 }
 

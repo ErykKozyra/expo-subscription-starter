@@ -4,16 +4,12 @@
     "cancel": "Annuler",
     "done": "Terminé",
     "retry": "Réessayer",
-    "close": "Fermer",
     "ok": "OK",
     "back": "Retour",
     "loading": "Chargement…",
     "notNow": "Pas maintenant",
     "openSettings": "Ouvrir les Réglages",
-    "errorGeneric": "Une erreur s’est produite. Veuillez réessayer.",
-    "selected": "Sélectionné",
-    "on": "Activé",
-    "off": "Désactivé"
+    "errorGeneric": "Une erreur s’est produite. Veuillez réessayer."
   },
   "duration": {
     "day_one": "{{count}} jour",
@@ -35,6 +31,17 @@
     "badgeFree": "Gratuit",
     "badgePro": "Pro",
     "openSettings": "Ouvrir les réglages"
+  },
+  "items": {
+    "newItem": "Nouvel élément",
+    "add": "Ajouter",
+    "free": "Éléments gratuits : {{used}} sur {{limit}}",
+    "emptyTitle": "Rien pour l’instant",
+    "emptyBody": "Ajoutez votre premier élément ci-dessus.",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer cet élément ?",
+    "lockTitle": "Autant d’éléments que vous voulez",
+    "lockBody": "La version gratuite contient {{limit}} éléments. Pro n’a aucune limite."
   },
   "onboarding": {
     "skip": "Passer",
@@ -88,7 +95,7 @@
     "trialThen": "{{duration}} gratuits, puis {{price}} par {{period}}",
     "breakdownMonth": "Soit {{price}} par mois",
     "bestValue": "Meilleure offre",
-    "autoRenew": "L’abonnement se renouvelle automatiquement à {{price}} par {{period}} jusqu’à sa résiliation. Résiliez à tout moment dans les réglages de votre identifiant Apple, au moins 24 heures avant la fin de la période en cours.",
+    "autoRenew": "L’abonnement se renouvelle automatiquement à {{price}} par {{period}} jusqu’à sa résiliation. Résiliez à tout moment dans les réglages de votre compte Apple, au moins 24 heures avant la fin de la période en cours.",
     "lifetimeNote": "Un seul paiement, sans abonnement.",
     "timeline": {
       "todayTitle": "Aujourd’hui",
@@ -108,7 +115,8 @@
     "remindMe": "Me le rappeler avant la fin de l’essai",
     "reminderScheduled": "Nous vous le rappellerons le {{date}}.",
     "purchaseFailed": "L’achat n’a pas abouti. Veuillez réessayer.",
-    "restoreNone": "Aucun achat précédent n’a été trouvé pour votre identifiant Apple.",
+    "purchasePending": "Votre achat est en attente d’approbation. Pro se débloquera tout seul dès qu’il sera approuvé.",
+    "restoreNone": "Aucun achat précédent n’a été trouvé pour votre compte Apple.",
     "restoreSuccess": "Vos achats ont été restaurés.",
     "notConfigured": "Les achats ne sont pas disponibles dans cette version.",
     "offlineTitle": "Connectez-vous à Internet pour commencer votre essai",
@@ -181,7 +189,6 @@
     "debug": "Débogage"
   },
   "backup": {
-    "exportDone": "Votre export est prêt.",
     "importConfirmTitle": "Remplacer vos données ?",
     "importConfirmBody": "Toutes les données de cet appareil seront remplacées par la sauvegarde du {{date}}. Cette action est irréversible.",
     "importConfirm": "Remplacer les données",
@@ -244,8 +251,7 @@
     "deleteSubscriptionNotice": "Votre abonnement est facturé par Apple et continue après la suppression de votre compte. Résiliez-le dans la gestion des abonnements.",
     "deleteConfirm": "Supprimer le compte",
     "deletedTitle": "Votre compte a été supprimé",
-    "deletedBody": "Votre compte et vos sauvegardes dans le cloud sont supprimés. Pour aussi arrêter Se connecter avec Apple pour cette application, ouvrez Réglages, touchez votre nom, puis Connexion et sécurité, Se connecter avec Apple, choisissez l’application et touchez Arrêter d’utiliser l’identifiant Apple.",
-    "pushEnable": "Recevoir les notifications push",
+    "deletedBody": "Votre compte et vos sauvegardes dans le cloud sont supprimés. Pour aussi arrêter Se connecter avec Apple pour cette application, ouvrez Réglages, touchez votre nom, puis Se connecter avec Apple, choisissez l’application et cessez d’y utiliser Se connecter avec Apple.",
     "backupFailed": "La sauvegarde a échoué. Veuillez réessayer.",
     "restoreFailed": "La restauration a échoué. Veuillez réessayer.",
     "deleteFailed": "Impossible de supprimer votre compte. Réessayez ou contactez l’assistance.",

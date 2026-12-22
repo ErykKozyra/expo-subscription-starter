@@ -36,6 +36,11 @@ function apply() {
   }
 }
 
+/** For errors the app handles itself. No-op while Sentry is not running; beforeSend scrubs it like any other event. */
+export function reportError(error: unknown) {
+  if (running) Sentry.captureException(error);
+}
+
 let started = false;
 
 export function startCrashReporting() {

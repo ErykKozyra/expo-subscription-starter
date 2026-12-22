@@ -13,12 +13,18 @@ export async function completeOnboarding({ screen }: { screen: Page }) {
   await screen.getByTestId('onboarding-next').tap(); // value step 2
   await screen.getByTestId('onboarding-option-organize').tap();
   await screen.getByTestId('onboarding-next').tap();
-  await expect(screen.getByTestId('paywall-mock')).toBeVisible();
+  await expect(screen.getByTestId('paywall-code')).toBeVisible();
+}
+
+/** The default paywall is soft: closing it opens home on the free plan. */
+export async function closePaywall({ screen }: { screen: Page }) {
+  await screen.getByTestId('paywall-close').tap();
+  await expect(screen.getByTestId('home-badge-free')).toBeVisible();
 }
 
 /** Mock purchase of the preselected (yearly, trial) plan. */
 export async function buyMockPlan({ screen }: { screen: Page }) {
-  await screen.getByTestId('paywall-mock-purchase').tap();
+  await screen.getByTestId('paywall-purchase').tap();
   await expect(screen.getByTestId('home-screen')).toBeVisible();
 }
 

@@ -1,6 +1,6 @@
-// In-app paywall for the mock adapter (E2E, demo). Same compliance rules as dashboard paywalls
-// (docs/PAYWALL-CHECKLIST.md): store price strings only, billed amount most prominent, trial and
-// breakdown subordinate, renewal terms, restore and legal links on screen, trial timeline.
+// The paywall written in code (features.paywallUi 'code'): sells through RevenueCat, and through the mock store in E2E
+// and demo builds, so the tests check what customers see. Rules in docs/PAYWALL-CHECKLIST.md: store price strings only,
+// billed amount most prominent, trial and breakdown subordinate, renewal terms, restore and legal links on screen, timeline.
 import { Check } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,10 +15,11 @@ import { Text } from '@/components/ui/text';
 import { features } from '@/config/app';
 import { REMINDER_DAYS_BEFORE, disableTrialReminder, enableTrialReminder } from '@/features/reminders/trial-reminder';
 import { analytics } from '@/lib/analytics';
+import { reportError } from '@/lib/errors/sentry';
 import { haptics } from '@/lib/haptics';
 import { formatDate } from '@/lib/i18n/format';
 import { cn } from '@/lib/utils';
-import { purchases, type Offer, type Plan } from '@/lib/purchases';
+import { purchases, PurchasesFailure, type Offer, type Plan } from '@/lib/purchases';
 import { trialTimeline } from '@/lib/purchases/model';
 import { usePreferences } from '@/lib/storage/preferences';
 
@@ -35,7 +36,7 @@ type Props = {
 
 export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose }: Props) {
   const { t } = useTranslation();
-  const initial = offer.plans.find((p) => p.trialDays !== null) ?? offer.plans[0];
+  const initial = offer.plans.find((p) => p.trialDays !== null) ?? offer.plans.find((p) => p.period === 'year') ?? offer.plans[0];
   const [selectedId, setSelectedId] = useState(initial?.id);
   const [busy, setBusy] = useState(false);
   const selected = offer.plans.find((p) => p.id === selectedId) ?? initial;
@@ -45,6 +46,10 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
     plan.period === 'lifetime'
       ? t('paywall.billedLifetime', { price: plan.priceString })
       : t('paywall.billed', { price: plan.priceString, period: periodText(plan) });
+  const trialTerms = (plan: Plan) =>
+    plan.trialDays === null
+      ? null
+      : t('paywall.trialThen', { duration: t('duration.day', { count: plan.trialDays }), price: plan.priceString, period: periodText(plan) });
 
   const buy = async () => {
     if (!selected) return;
@@ -53,13 +58,15 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
     analytics.track('purchase_started', props);
     try {
       const result = await purchases.purchase(selected);
-      analytics.track(result === 'purchased' ? 'purchase_completed' : 'purchase_cancelled', props);
+      analytics.track(({ purchased: 'purchase_completed', cancelled: 'purchase_cancelled', pending: 'purchase_pending' } as const)[result], props);
       if (result === 'purchased') {
         haptics.success();
         onPurchased();
       }
-    } catch {
+      if (result === 'pending') Alert.alert(t('paywall.purchasePending'));
+    } catch (error) {
       analytics.track('purchase_failed', props);
+      if (!(error instanceof PurchasesFailure) || error.kind === 'unknown') reportError(error);
       Alert.alert(t('paywall.purchaseFailed'));
     } finally {
       setBusy(false);
@@ -76,10 +83,10 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
 
   return (
     <Screen
-      testID="paywall-mock"
+      testID="paywall-code"
       footer={
         <>
-          <Button size="lg" testID="paywall-mock-purchase" disabled={!selected || busy} onPress={buy}>
+          <Button size="lg" testID="paywall-purchase" disabled={!selected || busy} onPress={buy}>
             {busy ? (
               <ActivityIndicator />
             ) : (
@@ -99,7 +106,7 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
                 : t('paywall.autoRenew', { price: selected.priceString, period: periodText(selected) })}
             </Text>
           ) : null}
-          <LegalLinks testIDPrefix="paywall-mock" onRestored={onPurchased} />
+          <LegalLinks testIDPrefix="paywall" onRestored={onPurchased} />
         </>
       }
     >
@@ -111,7 +118,7 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
         ) : (
           <View />
         )}
-        {onClose ? <CloseButton onPress={onClose} /> : null}
+        {onClose ? <CloseButton testID="paywall-close" onPress={onClose} /> : null}
       </View>
 
       <Text variant="h2" className="border-b-0 pb-0" testID="paywall-headline">
@@ -135,7 +142,7 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
               testID={`paywall-plan-${plan.period}`}
               role="radio"
               aria-checked={isSelected}
-              accessibilityLabel={isSelected ? t('a11y.planSelected', { plan: plan.title }) : plan.title}
+              accessibilityLabel={[isSelected ? t('a11y.planSelected', { plan: plan.title }) : plan.title, billed(plan), trialTerms(plan)].filter(Boolean).join(', ')}
               onPress={() => {
                 haptics.selection();
                 setSelectedId(plan.id);
@@ -152,15 +159,7 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
               </View>
               {/* The billed amount is the most prominent price on the card. */}
               <Text className="text-lg font-semibold">{billed(plan)}</Text>
-              {plan.trialDays !== null ? (
-                <Text variant="muted">
-                  {t('paywall.trialThen', {
-                    duration: t('duration.day', { count: plan.trialDays }),
-                    price: plan.priceString,
-                    period: periodText(plan),
-                  })}
-                </Text>
-              ) : null}
+              {plan.trialDays !== null ? <Text variant="muted">{trialTerms(plan)}</Text> : null}
               {plan.pricePerMonthString ? (
                 <Text variant="muted" className="text-xs">
                   {t('paywall.breakdownMonth', { price: plan.pricePerMonthString })}

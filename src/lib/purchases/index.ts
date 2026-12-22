@@ -4,7 +4,7 @@ import { Platform } from 'react-native';
 import { create } from 'zustand';
 
 import { DEBUG_TOOLS, IS_E2E, env } from '@/config/env';
-import { useAppState } from '@/lib/storage/app-state';
+import { useAppState, type AppState } from '@/lib/storage/app-state';
 
 import { mockAdapter } from './mock';
 import { revenueCatAdapter, unconfiguredAdapter } from './revenuecat';
@@ -66,10 +66,15 @@ export function setSubscription(subscription: Subscription): void {
   useSubscriptionStore.setState({ status: 'ready', error: null, subscription });
 }
 
+const proOverride = (state: AppState) => (DEBUG_TOOLS ? state.proOverride : null);
+const isActive = (subscription: Subscription, override: AppState['proOverride']) => (override === null ? subscription.active : override === 'on');
+
 /** Entitlement status with the debug/E2E pro override applied. */
 export function useSubscription() {
   const state = useSubscriptionStore();
-  const override = useAppState((s) => (DEBUG_TOOLS ? s.proOverride : null));
-  const active = override === null ? state.subscription.active : override === 'on';
-  return { ...state, active, configured: purchases.kind !== 'none', override };
+  const override = useAppState(proOverride);
+  return { ...state, active: isActive(state.subscription, override), configured: purchases.kind !== 'none', override };
 }
+
+/** The `active` of useSubscription(), outside React. */
+export const isActiveNow = () => isActive(useSubscriptionStore.getState().subscription, proOverride(useAppState.getState()));

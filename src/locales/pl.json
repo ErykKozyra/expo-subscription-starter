@@ -4,16 +4,12 @@
     "cancel": "Anuluj",
     "done": "Gotowe",
     "retry": "Spróbuj ponownie",
-    "close": "Zamknij",
     "ok": "OK",
     "back": "Wstecz",
     "loading": "Wczytywanie…",
     "notNow": "Nie teraz",
     "openSettings": "Otwórz Ustawienia",
-    "errorGeneric": "Coś poszło nie tak. Spróbuj ponownie.",
-    "selected": "Wybrane",
-    "on": "Włączone",
-    "off": "Wyłączone"
+    "errorGeneric": "Coś poszło nie tak. Spróbuj ponownie."
   },
   "duration": {
     "day_one": "{{count}} dzień",
@@ -39,6 +35,17 @@
     "badgeFree": "Darmowa",
     "badgePro": "Pro",
     "openSettings": "Otwórz ustawienia"
+  },
+  "items": {
+    "newItem": "Nowa pozycja",
+    "add": "Dodaj",
+    "free": "Darmowe pozycje: {{used}} z {{limit}}",
+    "emptyTitle": "Jeszcze nic tu nie ma",
+    "emptyBody": "Dodaj powyżej pierwszą pozycję.",
+    "delete": "Usuń",
+    "deleteTitle": "Usunąć tę pozycję?",
+    "lockTitle": "Tyle pozycji, ile chcesz",
+    "lockBody": "Plan darmowy ma limit {{limit}} pozycji. Pro nie ma limitu."
   },
   "onboarding": {
     "skip": "Pomiń",
@@ -92,7 +99,7 @@
     "trialThen": "{{duration}} za darmo, potem {{price}} za {{period}}",
     "breakdownMonth": "To {{price}} miesięcznie",
     "bestValue": "Najlepsza cena",
-    "autoRenew": "Subskrypcja odnawia się automatycznie za {{price}} za {{period}}, dopóki jej nie anulujesz. Anuluj w dowolnym momencie w ustawieniach Apple ID, najpóźniej 24 godziny przed końcem bieżącego okresu.",
+    "autoRenew": "Subskrypcja odnawia się automatycznie za {{price}} za {{period}}, dopóki jej nie anulujesz. Anuluj w dowolnym momencie w ustawieniach konta Apple, najpóźniej 24 godziny przed końcem bieżącego okresu.",
     "lifetimeNote": "Jedna płatność, bez subskrypcji.",
     "timeline": {
       "todayTitle": "Dziś",
@@ -112,7 +119,8 @@
     "remindMe": "Przypomnij mi przed końcem okresu próbnego",
     "reminderScheduled": "Przypomnimy Ci {{date}}.",
     "purchaseFailed": "Zakup się nie udał. Spróbuj ponownie.",
-    "restoreNone": "Nie znaleziono wcześniejszych zakupów dla Twojego Apple ID.",
+    "purchasePending": "Twój zakup czeka na zatwierdzenie. Pro odblokuje się samo, gdy zakup zostanie zatwierdzony.",
+    "restoreNone": "Nie znaleziono wcześniejszych zakupów dla Twojego konta Apple.",
     "restoreSuccess": "Twoje zakupy zostały przywrócone.",
     "notConfigured": "Zakupy nie są dostępne w tej wersji.",
     "offlineTitle": "Połącz się z internetem, aby zacząć okres próbny",
@@ -185,7 +193,6 @@
     "debug": "Debugowanie"
   },
   "backup": {
-    "exportDone": "Eksport jest gotowy.",
     "importConfirmTitle": "Zastąpić Twoje dane?",
     "importConfirmBody": "Wszystkie dane na tym urządzeniu zostaną zastąpione kopią z {{date}}. Tego nie da się cofnąć.",
     "importConfirm": "Zastąp dane",
@@ -249,8 +256,7 @@
     "deleteSubscriptionNotice": "Subskrypcję rozlicza Apple i trwa ona dalej po usunięciu konta. Anuluj ją w zarządzaniu subskrypcjami.",
     "deleteConfirm": "Usuń konto",
     "deletedTitle": "Konto zostało usunięte",
-    "deletedBody": "Twoje konto i kopie w chmurze zostały usunięte. Aby zakończyć też logowanie przez Apple dla tej aplikacji, otwórz Ustawienia, stuknij swoje imię, potem Logowanie i bezpieczeństwo, Zaloguj się przez Apple, wybierz aplikację i stuknij Przestań używać Apple ID.",
-    "pushEnable": "Otrzymuj powiadomienia push",
+    "deletedBody": "Twoje konto i kopie w chmurze zostały usunięte. Aby zakończyć też logowanie kontem Apple w tej aplikacji, otwórz Ustawienia, stuknij swoje imię, potem „Zaloguj się, używając konta Apple”, wybierz aplikację i zakończ w niej logowanie kontem Apple.",
     "backupFailed": "Nie udało się utworzyć kopii. Spróbuj ponownie.",
     "restoreFailed": "Nie udało się przywrócić danych. Spróbuj ponownie.",
     "deleteFailed": "Nie udało się usunąć konta. Spróbuj ponownie lub skontaktuj się z pomocą.",

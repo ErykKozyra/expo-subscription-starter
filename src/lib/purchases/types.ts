@@ -46,7 +46,8 @@ export class PurchasesFailure extends Error {
   }
 }
 
-export type PurchaseResult = 'purchased' | 'cancelled';
+/** pending: Ask to Buy or a bank check. The store listener unlocks the app once it is approved. */
+export type PurchaseResult = 'purchased' | 'cancelled' | 'pending';
 
 export interface PurchasesAdapter {
   readonly kind: 'revenuecat' | 'mock' | 'none';

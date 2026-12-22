@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import Purchases, { LOG_LEVEL, PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesOffering, type PurchasesPackage } from 'react-native-purchases';
+import Purchases, { INTRO_ELIGIBILITY_STATUS, LOG_LEVEL, PURCHASES_ERROR_CODE, type CustomerInfo, type IntroEligibility, type PurchasesOffering, type PurchasesPackage } from 'react-native-purchases';
 import RevenueCatUI from 'react-native-purchases-ui';
 
 import { app, features } from '@/config/app';
@@ -44,6 +44,23 @@ function toOffer(offering: PurchasesOffering): Offer {
   return { id: offering.identifier, plans: offering.availablePackages.map(toPlan).filter((p): p is Plan => p !== null && (features.lifetimePurchase || p.period !== 'lifetime')), ref: offering };
 }
 
+const ELIGIBILITY_TIMEOUT_MS = 2_000;
+
+/**
+ * Keeps the trial only on products this user can still try. No answer (unknown, failed or slow) shows the plain price,
+ * as RevenueCat advises: never promise a trial the store will not give.
+ */
+async function withoutUsedTrials(plans: Plan[]): Promise<Plan[]> {
+  const ids = plans.filter((p) => p.trialDays !== null).map((p) => p.productId);
+  // Google Play returns only the offers a user is eligible for, and this check always answers "unknown" there.
+  if (Platform.OS !== 'ios' || ids.length === 0) return plans;
+  const eligibility = await Promise.race([
+    Purchases.checkTrialOrIntroductoryPriceEligibility(ids),
+    new Promise<Record<string, IntroEligibility>>((resolve) => setTimeout(() => resolve({}), ELIGIBILITY_TIMEOUT_MS)),
+  ]).catch((): Record<string, IntroEligibility> => ({}));
+  return plans.map((p) => (eligibility[p.productId]?.status === INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE ? p : { ...p, trialDays: null }));
+}
+
 function failure(error: unknown): PurchasesFailure {
   const code = (error as { code?: string } | null)?.code;
   if (code === PURCHASES_ERROR_CODE.NETWORK_ERROR || code === PURCHASES_ERROR_CODE.OFFLINE_CONNECTION_ERROR) return new PurchasesFailure('network');
@@ -80,14 +97,18 @@ export const revenueCatAdapter: PurchasesAdapter = {
   getOffer: (placement) =>
     call(async () => {
       const offering = (await Purchases.getCurrentOfferingForPlacement(app.purchases.placements[placement])) ?? (await Purchases.getOfferings()).current;
-      return offering ? toOffer(offering) : null;
+      if (!offering) return null;
+      const offer = toOffer(offering);
+      return { ...offer, plans: await withoutUsedTrials(offer.plans) };
     }),
   async purchase(plan) {
     try {
       await Purchases.purchasePackage(plan.ref as PurchasesPackage);
       return 'purchased';
     } catch (error) {
-      if ((error as { code?: string }).code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return 'cancelled';
+      const { code } = error as { code?: string };
+      if (code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return 'cancelled';
+      if (code === PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR) return 'pending';
       throw failure(error);
     }
   },

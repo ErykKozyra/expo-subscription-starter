@@ -36,7 +36,7 @@ The secret key from `supabase status` never goes into the app or any `EXPO_PUBLI
 
 Email codes in the local stack go to Mailpit (the "Mailpit" URL in `supabase status`), not to a real inbox.
 
-Sign in with Apple cannot be tried against the local stack from the simulator in a useful way: Apple's identity token is only issued on a device or simulator signed in with an Apple ID, and its audience must be listed in `client_id`. Create `supabase/.env` (git-ignored) before `supabase start`:
+Sign in with Apple cannot be tried against the local stack from the simulator in a useful way: Apple's identity token is only issued on a device or simulator signed in with an Apple Account, and its audience must be listed in `client_id`. Create `supabase/.env` (git-ignored) before `supabase start`:
 
 ```sh
 SUPABASE_AUTH_EXTERNAL_APPLE_CLIENT_ID=com.example.app,com.example.app.preview,com.example.app.dev

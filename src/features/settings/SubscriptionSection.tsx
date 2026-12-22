@@ -40,14 +40,14 @@ export function SubscriptionSection() {
         <SettingsRow testID="settings-upgrade" title={t('settings.subscription.upgrade')} onPress={() => router.push('/upgrade?placement=settings_upgrade')} />
       ) : null}
       {configured ? <SettingsRow testID="settings-restore" title={t('settings.subscription.restore')} onPress={() => void restorePurchases()} /> : null}
-      {active && sub.active && configured ? (
+      {active && sub.active && !sub.lifetime && configured ? (
         <SettingsRow testID="settings-manage" title={t('settings.subscription.manage')} onPress={run(purchases.manage, error)} />
       ) : null}
       {cancellable && configured ? (
         // Goes straight to the system subscription page; retention offers live only in Manage.
         <SettingsRow testID="settings-cancel-subscription" title={t('settings.subscription.cancel')} onPress={run(purchases.cancel, error)} />
       ) : null}
-      {configured && Platform.OS === 'ios' ? (
+      {!active && configured && Platform.OS === 'ios' ? (
         <SettingsRow testID="settings-redeem" title={t('settings.subscription.redeem')} onPress={run(purchases.redeemCode, error)} />
       ) : null}
     </SettingsSection>

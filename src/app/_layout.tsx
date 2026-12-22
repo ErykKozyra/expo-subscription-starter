@@ -3,9 +3,10 @@ import '../../global.css';
 import * as Sentry from '@sentry/react-native';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Loading } from '@/components/ui/loading';
 import { features } from '@/config/app';
 import { DEBUG_TOOLS, IS_DEMO_DATA } from '@/config/env';
 import { seedDemoData } from '@/db/demo';
@@ -58,11 +59,16 @@ function RootLayout() {
     if (IS_DEMO_DATA && migrations.status === 'ready') void seedDemoData();
   }, [migrations.status]);
 
-  if (!ready) return null;
+  // Before the first screen the splash covers the wait. Later waits (onboarding finished before the store answered, a
+  // migration tried again) need something on screen.
+  const [shown, setShown] = useState(false);
+  if (ready && !shown) setShown(true);
+
+  if (!ready && !shown) return null;
   return (
     <ThemeRoot>
       <Sentry.ErrorBoundary fallback={({ resetError }) => <ErrorFallback resetError={resetError} />}>
-        {migrations.status === 'error' ? <MigrationErrorScreen /> : <AppStack />}
+        {migrations.status === 'error' ? <MigrationErrorScreen onRetry={migrations.retry} /> : ready ? <AppStack /> : <Loading testID="app-loading" />}
       </Sentry.ErrorBoundary>
     </ThemeRoot>
   );

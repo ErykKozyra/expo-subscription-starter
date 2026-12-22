@@ -5,14 +5,15 @@ test('first launch: onboarding with a question leads to a compliant paywall', as
   await app.clearState();
   await completeOnboarding({ screen });
 
+  await expect(screen.getByTestId('paywall-close')).toBeVisible(); // soft paywall
   // What the paywall must show without scrolling away from the purchase button: plans, renewal terms, legal links.
   await expect(screen.getByTestId('paywall-headline')).toBeVisible();
   await expect(screen.getByTestId('paywall-plan-year')).toBeChecked();
   await expect(screen.getByTestId('paywall-plan-month')).toBeVisible();
   await expect(screen.getByTestId('paywall-renewal-terms')).toBeVisible();
-  await expect(screen.getByTestId('paywall-mock-restore')).toBeVisible();
-  await expect(screen.getByTestId('paywall-mock-terms')).toBeVisible();
-  await expect(screen.getByTestId('paywall-mock-privacy')).toBeVisible();
+  await expect(screen.getByTestId('paywall-restore')).toBeVisible();
+  await expect(screen.getByTestId('paywall-terms')).toBeVisible();
+  await expect(screen.getByTestId('paywall-privacy')).toBeVisible();
   await expect(screen.getByTestId('paywall-timeline')).toBeVisible();
 
   // Switching the plan moves the selection (and drops the trial timeline: the monthly plan has no trial).

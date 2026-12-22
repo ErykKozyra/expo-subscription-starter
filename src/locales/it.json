@@ -4,16 +4,12 @@
     "cancel": "Annulla",
     "done": "Fine",
     "retry": "Riprova",
-    "close": "Chiudi",
     "ok": "OK",
     "back": "Indietro",
     "loading": "Caricamento…",
     "notNow": "Non ora",
     "openSettings": "Apri Impostazioni",
-    "errorGeneric": "Qualcosa è andato storto. Riprova.",
-    "selected": "Selezionato",
-    "on": "Attivo",
-    "off": "Disattivo"
+    "errorGeneric": "Qualcosa è andato storto. Riprova."
   },
   "duration": {
     "day_one": "{{count}} giorno",
@@ -35,6 +31,17 @@
     "badgeFree": "Gratis",
     "badgePro": "Pro",
     "openSettings": "Apri impostazioni"
+  },
+  "items": {
+    "newItem": "Nuovo elemento",
+    "add": "Aggiungi",
+    "free": "Elementi gratuiti: {{used}} di {{limit}}",
+    "emptyTitle": "Ancora niente qui",
+    "emptyBody": "Aggiungi il tuo primo elemento qui sopra.",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare questo elemento?",
+    "lockTitle": "Tutti gli elementi che vuoi",
+    "lockBody": "Il piano gratuito include {{limit}} elementi. Pro non ha limiti."
   },
   "onboarding": {
     "skip": "Salta",
@@ -88,7 +95,7 @@
     "trialThen": "{{duration}} gratis, poi {{price}} {{period}}",
     "breakdownMonth": "Pari a {{price}} al mese",
     "bestValue": "Più conveniente",
-    "autoRenew": "L’abbonamento si rinnova automaticamente a {{price}} {{period}} fino alla disdetta. Disdici quando vuoi nelle impostazioni del tuo ID Apple, almeno 24 ore prima della fine del periodo in corso.",
+    "autoRenew": "L’abbonamento si rinnova automaticamente a {{price}} {{period}} fino alla disdetta. Disdici quando vuoi nelle impostazioni del tuo Apple Account, almeno 24 ore prima della fine del periodo in corso.",
     "lifetimeNote": "Un solo pagamento, nessun abbonamento.",
     "timeline": {
       "todayTitle": "Oggi",
@@ -108,7 +115,8 @@
     "remindMe": "Avvisami prima della fine della prova",
     "reminderScheduled": "Ti avviseremo il {{date}}.",
     "purchaseFailed": "L’acquisto non è andato a buon fine. Riprova.",
-    "restoreNone": "Nessun acquisto precedente trovato per il tuo ID Apple.",
+    "purchasePending": "Il tuo acquisto è in attesa di approvazione. Pro si sbloccherà da solo non appena sarà approvato.",
+    "restoreNone": "Nessun acquisto precedente trovato per il tuo Apple Account.",
     "restoreSuccess": "I tuoi acquisti sono stati ripristinati.",
     "notConfigured": "Gli acquisti non sono disponibili in questa build.",
     "offlineTitle": "Connettiti a internet per iniziare la prova",
@@ -181,7 +189,6 @@
     "debug": "Debug"
   },
   "backup": {
-    "exportDone": "La tua esportazione è pronta.",
     "importConfirmTitle": "Sostituire i tuoi dati?",
     "importConfirmBody": "Tutti i dati su questo dispositivo verranno sostituiti con il backup del {{date}}. L’operazione non può essere annullata.",
     "importConfirm": "Sostituisci dati",
@@ -244,8 +251,7 @@
     "deleteSubscriptionNotice": "Il tuo abbonamento è addebitato da Apple e continua anche dopo l’eliminazione dell’account. Disdicilo nella gestione degli abbonamenti.",
     "deleteConfirm": "Elimina account",
     "deletedTitle": "Il tuo account è stato eliminato",
-    "deletedBody": "Il tuo account e i backup nel cloud sono stati eliminati. Per interrompere anche Accedi con Apple per questa app, apri Impostazioni, tocca il tuo nome, poi Accesso e sicurezza, Accedi con Apple, scegli l’app e tocca Smetti di usare l’ID Apple.",
-    "pushEnable": "Ricevi notifiche push",
+    "deletedBody": "Il tuo account e i backup nel cloud sono stati eliminati. Per interrompere anche Accedi con Apple per questa app, apri Impostazioni, tocca il tuo nome, poi Accedi con Apple, scegli l’app e smetti di usare Accedi con Apple per quell’app.",
     "backupFailed": "Backup non riuscito. Riprova.",
     "restoreFailed": "Ripristino non riuscito. Riprova.",
     "deleteFailed": "Impossibile eliminare il tuo account. Riprova o contatta l’assistenza.",

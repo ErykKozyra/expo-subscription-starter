@@ -21,7 +21,7 @@ test('capture store screenshots', { tags: ['screenshots'] }, async ({ app, devic
   await screen.getByTestId('onboarding-option-organize').tap();
   await shoot('02-onboarding-question');
   await screen.getByTestId('onboarding-next').tap();
-  await expect(screen.getByTestId('paywall-mock')).toBeVisible();
+  await expect(screen.getByTestId('paywall-code')).toBeVisible();
   await shoot('03-paywall');
   await buyMockPlan({ screen });
   await shoot('04-home');

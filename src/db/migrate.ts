@@ -2,6 +2,8 @@ import { migrate } from 'drizzle-orm/expo-sqlite/migrator';
 import { Directory, File, Paths } from 'expo-file-system';
 import { useEffect, useState } from 'react';
 
+import { reportError } from '@/lib/errors/sentry';
+
 import { db, expoDb } from './client';
 import migrations from './migrations/migrations';
 
@@ -50,12 +52,20 @@ export async function runMigrations(): Promise<void> {
 
 export type MigrationState = { status: 'pending' } | { status: 'ready' } | { status: 'error'; error: Error };
 
-export function useDatabaseMigrations(): MigrationState {
+export function useDatabaseMigrations(): MigrationState & { retry: () => void } {
   const [state, setState] = useState<MigrationState>({ status: 'pending' });
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     runMigrations()
       .then(() => setState({ status: 'ready' }))
-      .catch((error: unknown) => setState({ status: 'error', error: error instanceof Error ? error : new Error(String(error)) }));
-  }, []);
-  return state;
+      .catch((error: unknown) => {
+        reportError(error);
+        setState({ status: 'error', error: error instanceof Error ? error : new Error(String(error)) });
+      });
+  }, [attempt]);
+  const retry = () => {
+    setState({ status: 'pending' });
+    setAttempt((a) => a + 1);
+  };
+  return { ...state, retry };
 }

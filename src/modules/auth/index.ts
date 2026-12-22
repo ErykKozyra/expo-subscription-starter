@@ -79,5 +79,7 @@ export async function signOut(): Promise<void> {
   // sign-out stops, so a token never stays behind on the server for a device that may change hands.
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy require: the module's code must not run while its flag is off
   if (features.remotePush) await (require('@/modules/push') as typeof import('@/modules/push')).unregisterPush();
-  await getSupabase()?.auth.signOut();
+  // 'local' ends the session on this device even offline. The default signs out every device and does nothing without a
+  // network. The returned error only says that the server could not be told, so it is ignored.
+  await getSupabase()?.auth.signOut({ scope: 'local' });
 }

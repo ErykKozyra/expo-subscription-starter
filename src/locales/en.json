@@ -4,16 +4,12 @@
     "cancel": "Cancel",
     "done": "Done",
     "retry": "Retry",
-    "close": "Close",
     "ok": "OK",
     "back": "Back",
     "loading": "Loading…",
     "notNow": "Not now",
     "openSettings": "Open Settings",
-    "errorGeneric": "Something went wrong. Please try again.",
-    "selected": "Selected",
-    "on": "On",
-    "off": "Off"
+    "errorGeneric": "Something went wrong. Please try again."
   },
   "duration": {
     "day_one": "{{count}} day",
@@ -31,6 +27,17 @@
     "badgeFree": "Free",
     "badgePro": "Pro",
     "openSettings": "Open settings"
+  },
+  "items": {
+    "newItem": "New item",
+    "add": "Add",
+    "free": "Free items: {{used}} of {{limit}}",
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "Add your first item above.",
+    "delete": "Delete",
+    "deleteTitle": "Delete this item?",
+    "lockTitle": "Add as many items as you like",
+    "lockBody": "The free plan holds {{limit}} items. Pro has no limit."
   },
   "onboarding": {
     "skip": "Skip",
@@ -84,7 +91,7 @@
     "trialThen": "{{duration}} free, then {{price}} per {{period}}",
     "breakdownMonth": "Equals {{price}} per month",
     "bestValue": "Best value",
-    "autoRenew": "Subscription renews automatically at {{price}} per {{period}} until cancelled. Cancel anytime in your Apple ID settings at least 24 hours before the current period ends.",
+    "autoRenew": "Subscription renews automatically at {{price}} per {{period}} until cancelled. Cancel anytime in your Apple Account settings at least 24 hours before the current period ends.",
     "lifetimeNote": "One payment, no subscription.",
     "timeline": {
       "todayTitle": "Today",
@@ -104,7 +111,8 @@
     "remindMe": "Remind me before my trial ends",
     "reminderScheduled": "We will remind you on {{date}}.",
     "purchaseFailed": "The purchase did not go through. Please try again.",
-    "restoreNone": "No previous purchases were found for your Apple ID.",
+    "purchasePending": "Your purchase is waiting for approval. Pro unlocks by itself as soon as it is approved.",
+    "restoreNone": "No previous purchases were found for your Apple Account.",
     "restoreSuccess": "Your purchases were restored.",
     "notConfigured": "Purchases are not available in this build.",
     "offlineTitle": "Connect to the internet to start your trial",
@@ -177,7 +185,6 @@
     "debug": "Debug"
   },
   "backup": {
-    "exportDone": "Your export is ready.",
     "importConfirmTitle": "Replace your data?",
     "importConfirmBody": "This replaces all data on this device with the backup from {{date}}. This cannot be undone.",
     "importConfirm": "Replace data",
@@ -239,8 +246,7 @@
     "deleteSubscriptionNotice": "Your subscription is billed by Apple and continues after you delete your account. Cancel it in subscription management.",
     "deleteConfirm": "Delete account",
     "deletedTitle": "Your account was deleted",
-    "deletedBody": "Your account and cloud backups are gone. To also stop Sign in with Apple for this app, open Settings, tap your name, then Sign-In & Security, Sign in with Apple, choose the app and tap Stop Using Apple ID.",
-    "pushEnable": "Get push notifications",
+    "deletedBody": "Your account and cloud backups are gone. To also stop Sign in with Apple for this app, open Settings, tap your name, then Sign in with Apple, choose the app and stop using Sign in with Apple for it.",
     "backupFailed": "Backup failed. Please try again.",
     "restoreFailed": "Restore failed. Please try again.",
     "deleteFailed": "Could not delete your account. Please try again or contact support.",

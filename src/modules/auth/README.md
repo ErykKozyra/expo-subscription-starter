@@ -26,7 +26,7 @@ Settings, Account, Delete account. If the user has an active subscription the di
 
 Apple asks apps that offer Sign in with Apple to revoke the user's tokens when the account is deleted. Doing that reliably means: send `credential.authorizationCode` to the server at sign-in, exchange it with Apple (`https://appleid.apple.com/auth/token`) for a refresh token using a client secret signed with the Sign in with Apple key (.p8), store that refresh token server-side only, and call `https://appleid.apple.com/auth/revoke` from `delete-account` before the auth user is deleted. The starter does not ship this: it needs an Apple developer key and a real Apple account to verify, and unverified revocation code is worse than none. Both extension points are marked in `apple.ts` and `supabase/functions/delete-account/index.ts`.
 
-Until it is added, account deletion removes all data on our side (auth user, profile, push tokens, cloud backups), and the user can revoke the app's Apple access themselves: iOS Settings, [your name], Sign-In & Security, Sign in with Apple, [app], Stop Using Apple ID. The deletion confirmation screen and the account deletion page mention this step.
+Until it is added, account deletion removes all data on our side (auth user, profile, push tokens, cloud backups), and the user can revoke the app's Apple access themselves: iOS Settings, [your name], Sign in with Apple, [app], Delete. The deletion confirmation screen and the account deletion page mention this step.
 
 ## Adding another login provider
 

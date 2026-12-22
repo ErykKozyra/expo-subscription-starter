@@ -4,16 +4,12 @@
     "cancel": "Cancelar",
     "done": "Listo",
     "retry": "Reintentar",
-    "close": "Cerrar",
     "ok": "Aceptar",
     "back": "Atrás",
     "loading": "Cargando…",
     "notNow": "Ahora no",
     "openSettings": "Abrir Ajustes",
-    "errorGeneric": "Algo salió mal. Inténtalo de nuevo.",
-    "selected": "Seleccionado",
-    "on": "Activado",
-    "off": "Desactivado"
+    "errorGeneric": "Algo salió mal. Inténtalo de nuevo."
   },
   "duration": {
     "day_one": "{{count}} día",
@@ -35,6 +31,17 @@
     "badgeFree": "Gratis",
     "badgePro": "Pro",
     "openSettings": "Abrir ajustes"
+  },
+  "items": {
+    "newItem": "Nuevo elemento",
+    "add": "Añadir",
+    "free": "Elementos gratis: {{used}} de {{limit}}",
+    "emptyTitle": "Aún no hay nada",
+    "emptyBody": "Añade tu primer elemento arriba.",
+    "delete": "Eliminar",
+    "deleteTitle": "¿Eliminar este elemento?",
+    "lockTitle": "Todos los elementos que quieras",
+    "lockBody": "El plan gratuito incluye {{limit}} elementos. Pro no tiene límite."
   },
   "onboarding": {
     "skip": "Omitir",
@@ -88,7 +95,7 @@
     "trialThen": "{{duration}} gratis, después {{price}} por {{period}}",
     "breakdownMonth": "Equivale a {{price}} al mes",
     "bestValue": "Mejor precio",
-    "autoRenew": "La suscripción se renueva automáticamente por {{price}} por {{period}} hasta que la canceles. Cancela cuando quieras en los ajustes de tu Apple ID, al menos 24 horas antes de que termine el periodo actual.",
+    "autoRenew": "La suscripción se renueva automáticamente por {{price}} por {{period}} hasta que la canceles. Cancela cuando quieras en los ajustes de tu cuenta de Apple, al menos 24 horas antes de que termine el periodo actual.",
     "lifetimeNote": "Un solo pago, sin suscripción.",
     "timeline": {
       "todayTitle": "Hoy",
@@ -108,7 +115,8 @@
     "remindMe": "Avisarme antes de que termine la prueba",
     "reminderScheduled": "Te avisaremos el {{date}}.",
     "purchaseFailed": "No se pudo completar la compra. Inténtalo de nuevo.",
-    "restoreNone": "No se encontraron compras anteriores para tu Apple ID.",
+    "purchasePending": "Tu compra está pendiente de aprobación. Pro se desbloqueará solo en cuanto se apruebe.",
+    "restoreNone": "No se encontraron compras anteriores para tu cuenta de Apple.",
     "restoreSuccess": "Tus compras se han restaurado.",
     "notConfigured": "Las compras no están disponibles en esta versión.",
     "offlineTitle": "Conéctate a internet para empezar tu prueba",
@@ -181,7 +189,6 @@
     "debug": "Depuración"
   },
   "backup": {
-    "exportDone": "Tu exportación está lista.",
     "importConfirmTitle": "¿Reemplazar tus datos?",
     "importConfirmBody": "Se reemplazarán todos los datos de este dispositivo por la copia del {{date}}. No se puede deshacer.",
     "importConfirm": "Reemplazar datos",
@@ -244,8 +251,7 @@
     "deleteSubscriptionNotice": "Tu suscripción la cobra Apple y continúa aunque elimines tu cuenta. Cancélala en la gestión de suscripciones.",
     "deleteConfirm": "Eliminar cuenta",
     "deletedTitle": "Tu cuenta se ha eliminado",
-    "deletedBody": "Tu cuenta y tus copias en la nube se han eliminado. Para dejar también Iniciar sesión con Apple en esta aplicación, abre Ajustes, toca tu nombre, luego Inicio de sesión y seguridad, Iniciar sesión con Apple, elige la aplicación y toca Dejar de usar el ID de Apple.",
-    "pushEnable": "Recibir notificaciones push",
+    "deletedBody": "Tu cuenta y tus copias en la nube se han eliminado. Para dejar también Iniciar sesión con Apple en esta aplicación, abre Ajustes, toca tu nombre, luego Iniciar sesión con Apple, elige la aplicación y deja de usar Iniciar sesión con Apple en ella.",
     "backupFailed": "La copia de seguridad falló. Inténtalo de nuevo.",
     "restoreFailed": "La restauración falló. Inténtalo de nuevo.",
     "deleteFailed": "No se pudo eliminar tu cuenta. Inténtalo de nuevo o contacta con soporte.",

@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
-import type { PurchasesOffering } from 'react-native-purchases';
+import { View } from 'react-native';
+import { PURCHASES_ERROR_CODE, type PurchasesOffering } from 'react-native-purchases';
 import RevenueCatUI, { CustomVariableValue } from 'react-native-purchases-ui';
 
-import { features } from '@/config/app';
+import { Loading } from '@/components/ui/loading';
+import { app, features } from '@/config/app';
 import { IS_DEMO_DATA } from '@/config/env';
 import { analytics } from '@/lib/analytics';
 import { offerTrialReminder } from '@/features/reminders/trial-reminder';
 import { purchases, PurchasesFailure, refreshSubscription, type Offer, type Placement, type PurchasesErrorKind } from '@/lib/purchases';
+import { trialDaysFromIntro } from '@/lib/purchases/model';
 import { useAppState } from '@/lib/storage/app-state';
 
 import { CustomPaywall } from './CustomPaywall';
@@ -45,6 +47,7 @@ export function PaywallScreen({ placement, onClose, onUnlocked }: Props) {
 
   const [attempt, setAttempt] = useState(0);
   const started = useRef<{ productId: string; isTrial: boolean } | null>(null);
+  const unlocked = useRef(false);
   useEffect(() => {
     let current = true;
     void loadOffer(placement).then((next) => current && setLoad(next));
@@ -66,19 +69,13 @@ export function PaywallScreen({ placement, onClose, onUnlocked }: Props) {
       }
     : null;
 
-  // Soft mode with no offering means "no paywall": continue straight away.
-  const skip = load.status === 'none' && features.paywallMode === 'soft' && close;
+  // Soft mode with no offering means "no paywall at launch": continue straight away. A paywall the user opened stays and says why.
+  const skip = placement === 'onboarding' && load.status === 'none' && features.paywallMode === 'soft' && close;
   useEffect(() => {
     if (skip) skip();
   }, [skip]);
 
-  if (load.status === 'loading' || skip) {
-    return (
-      <View className="bg-background flex-1 items-center justify-center" testID="paywall-loading">
-        <ActivityIndicator accessibilityLabel={t('common.loading')} />
-      </View>
-    );
-  }
+  if (load.status === 'loading' || skip) return <Loading testID="paywall-loading" />;
 
   if (load.status !== 'ready') {
     const reason = load.status === 'error' ? load.kind : 'unknown';
@@ -97,29 +94,36 @@ export function PaywallScreen({ placement, onClose, onUnlocked }: Props) {
 
   const headline = t(goal === 'organize' || goal === 'saveTime' || goal === 'explore' ? `paywall.headline.${goal}` : 'paywall.headline.default');
 
-  if (purchases.kind === 'revenuecat') {
+  if (purchases.kind === 'revenuecat' && features.paywallUi === 'revenuecat') {
+    const unlock = () => {
+      unlocked.current = true;
+      onUnlocked();
+    };
     return (
       <View className="bg-background flex-1" testID="paywall-revenuecat">
         <RevenueCatUI.Paywall
           style={{ flex: 1 }}
           options={{ offering: load.offer.ref as PurchasesOffering, displayCloseButton: close !== null, customVariables: { headline: CustomVariableValue.string(headline) } }}
           onPurchaseStarted={({ packageBeingPurchased: pkg }) => {
-            started.current = { productId: pkg.product.identifier, isTrial: pkg.product.introPrice !== null };
+            started.current = { productId: pkg.product.identifier, isTrial: trialDaysFromIntro(pkg.product.introPrice) !== null };
             analytics.track('purchase_started', started.current);
           }}
           onPurchaseCompleted={() => {
             if (started.current) analytics.track('purchase_completed', started.current);
-            onUnlocked();
+            unlock();
             void offerTrialReminder();
           }}
           onPurchaseCancelled={() => started.current && analytics.track('purchase_cancelled', started.current)}
-          onPurchaseError={() => started.current && analytics.track('purchase_failed', started.current)}
+          onPurchaseError={({ error }) => started.current && analytics.track(error.code === PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR ? 'purchase_pending' : 'purchase_failed', started.current)}
           onRestoreCompleted={({ customerInfo }) => {
-            const hasEntitlement = Object.keys(customerInfo.entitlements.active).length > 0;
+            const hasEntitlement = customerInfo.entitlements.active[app.purchases.entitlementId] !== undefined;
             analytics.track('restore_completed', { hasEntitlement });
-            if (hasEntitlement) onUnlocked();
+            if (hasEntitlement) unlock();
           }}
-          onDismiss={close ?? undefined}
+          // RevenueCat also calls this right after a purchase, when onUnlocked has already left the screen.
+          onDismiss={() => {
+            if (!unlocked.current) close?.();
+          }}
         />
       </View>
     );

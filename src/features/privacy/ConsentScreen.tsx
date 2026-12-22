@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { ListItem, ListSection } from '@/components/ui/list-item';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
+import { features } from '@/config/app';
+import { openLegal } from '@/features/paywall/actions';
 import { usePreferences } from '@/lib/storage/preferences';
 
 /** optIn consent mode: one choice before any analytics or crash reporting SDK starts. Both start off. */
@@ -20,7 +22,14 @@ export function ConsentScreen() {
         <Button
           size="lg"
           testID="consent-confirm"
-          onPress={() => usePreferences.getState().set({ analyticsEnabled: analytics, crashReportsEnabled: crashReports, consentAnswered: true })}
+          // null: never asked, so a module switched on in a later version stays off until the user turns it on.
+          onPress={() =>
+            usePreferences.getState().set({
+              analyticsEnabled: features.analytics ? analytics : null,
+              crashReportsEnabled: features.crashReporting ? crashReports : null,
+              consentAnswered: true,
+            })
+          }
         >
           <Text>{t('consent.confirm')}</Text>
         </Button>
@@ -31,9 +40,16 @@ export function ConsentScreen() {
       </Text>
       <Text className="text-muted-foreground">{t('consent.body')}</Text>
       <ListSection>
-        <ListItem kind="switch" testID="consent-analytics" title={t('consent.analytics')} subtitle={t('settings.privacy.analyticsHint')} value={analytics} onValueChange={setAnalytics} />
-        <ListItem kind="switch" testID="consent-crash-reports" title={t('consent.crashReports')} subtitle={t('settings.privacy.crashReportsHint')} value={crashReports} onValueChange={setCrashReports} />
+        {features.analytics ? (
+          <ListItem kind="switch" testID="consent-analytics" title={t('consent.analytics')} subtitle={t('settings.privacy.analyticsHint')} value={analytics} onValueChange={setAnalytics} />
+        ) : null}
+        {features.crashReporting ? (
+          <ListItem kind="switch" testID="consent-crash-reports" title={t('consent.crashReports')} subtitle={t('settings.privacy.crashReportsHint')} value={crashReports} onValueChange={setCrashReports} />
+        ) : null}
       </ListSection>
+      <Button variant="link" className="self-center" testID="consent-privacy" accessibilityHint={t('a11y.externalLink')} onPress={() => openLegal('privacy')}>
+        <Text>{t('legal.privacy')}</Text>
+      </Button>
     </Screen>
   );
 }

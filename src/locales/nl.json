@@ -4,16 +4,12 @@
     "cancel": "Annuleer",
     "done": "Klaar",
     "retry": "Probeer opnieuw",
-    "close": "Sluit",
     "ok": "OK",
     "back": "Terug",
     "loading": "Laden…",
     "notNow": "Niet nu",
     "openSettings": "Open Instellingen",
-    "errorGeneric": "Er ging iets mis. Probeer het opnieuw.",
-    "selected": "Geselecteerd",
-    "on": "Aan",
-    "off": "Uit"
+    "errorGeneric": "Er ging iets mis. Probeer het opnieuw."
   },
   "duration": {
     "day_one": "{{count}} dag",
@@ -31,6 +27,17 @@
     "badgeFree": "Gratis",
     "badgePro": "Pro",
     "openSettings": "Open instellingen"
+  },
+  "items": {
+    "newItem": "Nieuw item",
+    "add": "Voeg toe",
+    "free": "Gratis items: {{used}} van {{limit}}",
+    "emptyTitle": "Nog niets hier",
+    "emptyBody": "Voeg hierboven je eerste item toe.",
+    "delete": "Verwijder",
+    "deleteTitle": "Dit item verwijderen?",
+    "lockTitle": "Zoveel items als je wilt",
+    "lockBody": "De gratis versie heeft plaats voor {{limit}} items. Pro heeft geen limiet."
   },
   "onboarding": {
     "skip": "Sla over",
@@ -84,7 +91,7 @@
     "trialThen": "{{duration}} gratis, daarna {{price}} per {{period}}",
     "breakdownMonth": "Komt neer op {{price}} per maand",
     "bestValue": "Voordeligst",
-    "autoRenew": "Het abonnement wordt automatisch verlengd voor {{price}} per {{period}} tot je het opzegt. Zeg op elk moment op in je Apple ID-instellingen, minstens 24 uur voor het einde van de huidige periode.",
+    "autoRenew": "Het abonnement wordt automatisch verlengd voor {{price}} per {{period}} tot je het opzegt. Zeg op elk moment op in de instellingen van je Apple Account, minstens 24 uur voor het einde van de huidige periode.",
     "lifetimeNote": "Eén betaling, geen abonnement.",
     "timeline": {
       "todayTitle": "Vandaag",
@@ -104,7 +111,8 @@
     "remindMe": "Herinner me voor het einde van de proefperiode",
     "reminderScheduled": "We herinneren je op {{date}}.",
     "purchaseFailed": "De aankoop is niet gelukt. Probeer het opnieuw.",
-    "restoreNone": "Er zijn geen eerdere aankopen gevonden voor je Apple ID.",
+    "purchasePending": "Je aankoop wacht op goedkeuring. Pro wordt vanzelf ontgrendeld zodra die is goedgekeurd.",
+    "restoreNone": "Er zijn geen eerdere aankopen gevonden voor je Apple Account.",
     "restoreSuccess": "Je aankopen zijn hersteld.",
     "notConfigured": "Aankopen zijn niet beschikbaar in deze build.",
     "offlineTitle": "Maak verbinding met internet om je proefperiode te starten",
@@ -177,7 +185,6 @@
     "debug": "Debug"
   },
   "backup": {
-    "exportDone": "Je export staat klaar.",
     "importConfirmTitle": "Je gegevens vervangen?",
     "importConfirmBody": "Alle gegevens op dit apparaat worden vervangen door de back-up van {{date}}. Dit kan niet ongedaan worden gemaakt.",
     "importConfirm": "Vervang gegevens",
@@ -239,8 +246,7 @@
     "deleteSubscriptionNotice": "Je abonnement wordt via Apple afgerekend en loopt door nadat je je account verwijdert. Zeg het op in abonnementsbeheer.",
     "deleteConfirm": "Verwijder account",
     "deletedTitle": "Je account is verwijderd",
-    "deletedBody": "Je account en je cloudback-ups zijn verwijderd. Om ook Inloggen met Apple voor deze app stop te zetten, open je Instellingen, tik je op je naam, dan op Inloggen en beveiliging, Inloggen met Apple, kies je de app en tik je op Stop met gebruik van Apple-ID.",
-    "pushEnable": "Ontvang pushmeldingen",
+    "deletedBody": "Je account en je cloudback-ups zijn verwijderd. Om ook Log in met Apple voor deze app stop te zetten, open je Instellingen, tik je op je naam, dan op Log in met Apple, kies je de app en stop je daar met het gebruik van Log in met Apple.",
     "backupFailed": "Back-up mislukt. Probeer het opnieuw.",
     "restoreFailed": "Herstellen mislukt. Probeer het opnieuw.",
     "deleteFailed": "Je account kon niet worden verwijderd. Probeer het opnieuw of neem contact op met support.",
