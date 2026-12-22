@@ -2205,8 +2205,8 @@
           <li class="g" style="--i: 6"><i></i><span>Expo</span></li>
         </ol>
         <div class="lcd" aria-hidden="true">
-          <span class="w">Tests: 130 passed, 130 total</span><span class="w">store metadata ok: 13 store locales</span
-          ><span class="w">11 sources checked, 0 missing.</span><span class="n">130 of 130 tests pass</span
+          <span class="w">Tests: all passed, 0 failed</span><span class="w">store metadata ok: 13 store locales</span
+          ><span class="w">11 sources checked, 0 missing.</span><span class="n">all unit tests pass</span
           ><span class="n">13 store locales ok</span><span class="n">0 privacy reasons missing</span
           ><span>ready, press the button</span>
         </div>
@@ -2264,7 +2264,7 @@
       </ol>
       <div class="lcd" aria-hidden="true">
         <span>$ pnpm test</span><span class="bad">● locale files › de has no problems against en.json</span
-        ><span class="bad">Tests: 1 failed, 129 passed, 130 total</span>
+        ><span class="bad">Tests: 1 failed, all others passed</span>
       </div>
       <button class="push needs-js" type="button" aria-label="Run pnpm check without the mistake"><span>check</span></button>
       <p class="sr" role="status"></p>
@@ -2365,7 +2365,7 @@
         </li>
         <li style="--c: 1; --l: 2">
           <h3>E2E tests and CI</h3>
-          <p>30 of 30 pass in English, German and Polish</p>
+          <p>The gate runs in English, German and Polish</p>
           <code>tests/</code>
         </li>
         <li style="--c: 2; --l: 2">
@@ -2470,8 +2470,8 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
       <ul>
         <li><b>Accounts.</b> Apple Developer, RevenueCat and Expo (EAS). TelemetryDeck, Sentry and Supabase are optional.</li>
         <li>
-          <b>RevenueCat.</b> Products, offerings and paywall templates. A sandbox purchase on a real device was never run for the
-          starter, so test it yourself.
+          <b>RevenueCat.</b> Products and offerings. The code paywall has not been through a real purchase in the starter itself,
+          so test it with a sandbox account.
         </li>
         <li>
           <b>App Store Connect.</b> Agreements, prices, trader information for the EU, privacy labels, screenshots, review notes.
@@ -2754,19 +2754,19 @@ pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes</code></pre>
 
     /* ---------- the machine ---------- */
     const pause = (ms) => new Promise((done) => setTimeout(done, still ? 0 : ms));
-    // what each step of pnpm check prints when it passes, from a real run
+    // what each step of pnpm check prints when it passes, from a real run; the test count is left out, it changes too often
     const STEPS = [
       ['$ pnpm typecheck'],
       ['$ pnpm lint'],
-      ['$ pnpm test', 'Tests: 130 passed, 130 total'],
+      ['$ pnpm test', 'Tests: all passed, 0 failed'],
       ['$ pnpm i18n:check', `✓ ${codes.join(' ')}`],
       ['$ pnpm store:check', 'store metadata ok: 13 store locales'],
       ['$ pnpm privacy:check', '11 sources checked, 0 missing.'],
-      ['$ pnpm expo-doctor', '20 of 20 checks'],
+      ['$ pnpm expo-doctor', 'No issues detected!'],
     ];
-    // every message was recorded from a real run on a copy of the starter with that mistake in it
+    // every message was recorded from a real run on a copy of the starter with that mistake in it (test count left out)
     const FAULTS = [
-      { at: 2, says: ['● locale files › de has no problems against en.json', 'Tests: 1 failed, 129 passed, 130 total'] },
+      { at: 2, says: ['● locale files › de has no problems against en.json', 'Tests: 1 failed, all others passed'] },
       { at: 4, says: ['✗ store/en/listing.json: subtitle has 34 characters, the limit is 30.'] },
       {
         at: 5,

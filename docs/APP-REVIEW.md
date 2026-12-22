@@ -17,7 +17,7 @@ This page is based on one such request from December 2026. Apple may ask for oth
 ## Before you record
 
 - Install the build from TestFlight. It must be the build attached to the version in review.
-- The paywall only shows without an active subscription. If you bought one in TestFlight earlier, cancel it and wait until it runs out.
+- The paywall only shows without an active subscription. In the `soft` mode it comes up by itself once, after onboarding, so use a fresh install. If you bought one in TestFlight earlier, cancel it and wait until it runs out.
 - Start recording on the home screen, then open the app. A recording that starts inside the app can be sent back.
 - Turn on a Focus mode so no notification appears.
 - A system file picker or photo picker shows your own files. Prepare a folder or an album with only the sample files.

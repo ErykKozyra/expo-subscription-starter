@@ -25,6 +25,12 @@ An open source Expo starter for subscription apps, with the store-review paperwo
 
 Website: https://erykkozyra.github.io/expo-subscription-starter/
 
+Versions: [CHANGELOG.md](CHANGELOG.md)
+
+## First app built from it
+
+[Wooltally](https://apps.apple.com/app/id6846392080), a row counter for knitting and crochet, has been on the App Store since 16 December 2026. App Review approved it with subscriptions and a one-time purchase. It uses the RevenueCat dashboard paywall (`paywallUi: 'revenuecat'`), not the code paywall that 1.1 made the default.
+
 The sample app inside is called "Project Starter" (slug `project-starter`, scheme `projectstarter`). Keep those names until you run `pnpm app:rename`: the script looks for them to turn the starter into your app.
 
 ## Requirements
@@ -32,6 +38,7 @@ The sample app inside is called "Project Starter" (slug `project-starter`, schem
 - A Mac with Xcode 27 and an iOS simulator
 - Node 24.8 or newer
 - pnpm 12
+- CocoaPods. When it is missing, Expo installs it by itself through gem or Homebrew during the first `pnpm ios`.
 
 ## Quick start
 
@@ -46,7 +53,7 @@ pnpm install
 pnpm ios
 ```
 
-`pnpm ios` makes a development build and opens it in the simulator. Without keys, purchases report "not configured" and the paywall offers a "Dev: unlock Pro" button (debug and E2E builds only). Analytics and crash reports stay off.
+`pnpm ios` makes a development build and opens it in the simulator. The home screen is a small example: a list with a free limit and a Pro upgrade. Without keys, purchases report "not configured" and the paywall offers a "Dev: unlock Pro" button (debug and E2E builds only). Analytics and crash reports stay off.
 
 When you are ready to make it your app:
 
@@ -54,26 +61,28 @@ When you are ready to make it your app:
 pnpm app:rename --name "Hair Notes" --bundle com.yourname.hairnotes
 ```
 
-It renames the app everywhere, replaces the icons with placeholders and prints the manual checklist. The account setup is in [docs/SETUP.md](docs/SETUP.md).
+It renames the app everywhere, removes the website and other files of the starter project, replaces the icons with placeholders and prints the manual checklist. It runs once. The account setup is in [docs/SETUP.md](docs/SETUP.md).
 
 ## Why use it
 
-- **A paywall built from a written checklist** for App Store Guideline 3.1.2 ([docs/PAYWALL-CHECKLIST.md](docs/PAYWALL-CHECKLIST.md)). It shows store price strings only, never prices typed into the code.
+- **A paywall built from a written checklist** for App Store Guideline 3.1.2 ([docs/PAYWALL-CHECKLIST.md](docs/PAYWALL-CHECKLIST.md)). It shows store price strings only, never prices typed into the code. The paywall is a file in the repo and sells through RevenueCat, so the screen the E2E tests check is the one your customers see. One config line switches to a paywall from the RevenueCat dashboard.
+- **A free app with Pro features is ready.** `usePro()` tells a feature whether it is unlocked, `<ProLock>` takes its place when it is not. By default the paywall comes up once after onboarding and can be closed. One config line makes it a hard paywall, or shows none at launch.
 - **Eight languages, enforced by `pnpm i18n:check`.** Missing keys, changed variables, missing plural categories and untranslated English all fail.
 - **Store paperwork in the repo.** Store metadata for eight languages, a privacy manifest check and privacy label answers per SDK.
 - **Consent before analytics.** The app asks once before it sends usage statistics or crash reports, which is what the EU ePrivacy rule and App Store Guideline 5.1.1(ii) ask for. One config line changes the mode ([docs/LEGAL.md](docs/LEGAL.md#consent-modes)).
 - **Local first.** SQLite with Drizzle, migrations that copy the database first, export and import. The app works with no account and no API keys.
-- **One command, `pnpm check`,** runs typecheck, lint, unit tests, i18n, store metadata, privacy manifest and expo-doctor. CI runs it on every push and pull request. An E2E gate in three languages runs on top, on the iOS simulator.
-- **`pnpm app:rename`** turns the starter into your app and prints the manual checklist.
+- **One command, `pnpm check`,** runs typecheck, lint, unit tests, i18n, store metadata, privacy manifest and expo-doctor. CI runs it on every push and pull request. A weekly workflow checks for newer Expo packages, so a release there never turns your pull request red. An E2E gate in three languages runs on top, on the iOS simulator.
+- **`pnpm app:rename`** turns the starter into your app, and `pnpm check` is green right after it.
 - **Files for coding agents** with the project conventions, plus an e2e skill and MCP server, so an agent can check its own work.
 
 ## What is inside
 
 | What | Where | Checked by |
 | --- | --- | --- |
-| Paywall (RevenueCat paywall, mock paywall for E2E, offline screen) | `src/features/paywall/` | [docs/PAYWALL-CHECKLIST.md](docs/PAYWALL-CHECKLIST.md), `tests/purchase.e2e.ts`, `tests/onboarding-paywall.e2e.ts` |
+| Paywall in code, offline screen, optional RevenueCat dashboard paywall | `src/features/paywall/` | [docs/PAYWALL-CHECKLIST.md](docs/PAYWALL-CHECKLIST.md), `tests/purchase.e2e.ts`, `tests/onboarding-paywall.e2e.ts` (the dashboard paywall only by hand) |
 | Purchases (RevenueCat 11, mock and "not configured" adapters) | `src/lib/purchases/` | `src/lib/purchases/__tests__/` |
-| Access gate (hard, soft or no paywall) | `src/features/access/` | `src/features/access/__tests__/gate.test.ts` |
+| Launch gate (soft, feature, hard or no paywall) | `src/features/access/` | `src/features/access/__tests__/gate.test.ts` |
+| Pro gate (`usePro()`, `openPaywall()`, `<ProLock>`) and its example on the home screen | `src/features/access/`, `src/features/items/` | `src/features/access/__tests__/pro.test.ts`, `src/features/items/__tests__/`, `tests/pro-gate.e2e.ts` |
 | Onboarding | `src/features/onboarding/` | `tests/onboarding-paywall.e2e.ts` |
 | Local database (Drizzle on SQLite) | `src/db/` | `src/db/__tests__/migrate.test.ts` |
 | Backup export and import | `src/features/backup/` | `src/features/backup/__tests__/`, `tests/export-import.e2e.ts` |
@@ -85,6 +94,7 @@ It renames the app everywhere, replaces the icons with placeholders and prints t
 | Consent, analytics (TelemetryDeck) and crash reports (Sentry) | `src/features/privacy/`, `src/lib/analytics/`, `src/lib/errors/` | `consent.test.ts`, `telemetrydeck.test.ts`, `scrub.test.ts` |
 | Local notifications and trial reminder | `src/lib/notifications/`, `src/features/reminders/` | `queue.test.ts`, `trial-reminder.test.ts`, `tests/trial-reminder.e2e.ts` |
 | Review prompt | `src/lib/review/` | `review.test.ts` |
+| Colors | `src/theme/tokens.ts` | `src/theme/__tests__/contrast.test.ts` (text at least 4.5:1) |
 | Rename script | `scripts/app-rename.ts` | `scripts/__tests__/rename.test.ts` |
 | Optional auth and cloud backup (Supabase) | `src/modules/auth/`, `supabase/` | `src/modules/auth/__tests__/`, `supabase/tests/auth_module_rls_test.sql` |
 | Optional remote push | `src/modules/push/` | `src/modules/push/__tests__/link.test.ts` |
@@ -101,7 +111,9 @@ Stack: Expo SDK 58, React Native 0.88, Expo Router, NativeWind with React Native
 | Translations | `pnpm i18n:check` | a locale has missing or extra keys, other variables, missing plural categories or English text |
 | Store metadata | `pnpm store:check` | text is too long, legal links are missing, keywords break the rules, or `store.config.json` is stale |
 | Privacy manifest | `pnpm privacy:check` | a package declares a required-reason API that the app manifest does not |
-| Expo | `pnpm expo-doctor` | dependency versions or config do not match the SDK |
+| Expo | `pnpm expo-doctor` without its version comparison | the config or the dependency setup does not fit the SDK |
+
+On its own, `pnpm expo-doctor` also compares the installed packages with the versions Expo recommends today. That list changes without a commit in your repo, so it is not part of `pnpm check`. The `dependencies` workflow runs it every week, and GitHub mails you when it fails.
 
 E2E is separate because it needs a simulator build: `pnpm e2e:build:ios`, then `pnpm e2e:gate` (English, German and Polish) or `pnpm e2e:smoke` (every language).
 
@@ -124,10 +136,10 @@ What an agent can check on its own:
 ## What you still do yourself
 
 - Accounts: Apple Developer, RevenueCat, Expo (EAS), and optionally TelemetryDeck, Sentry and Supabase.
-- RevenueCat: products, entitlement, offerings, placements and paywall templates. A sandbox purchase on a real device was never run for the starter, so test it yourself.
+- RevenueCat: products, entitlement, offerings and placements. The code paywall has not been through a real purchase in the starter itself, so buy and restore once with a sandbox account on a real device before you ship.
 - App Store Connect: agreements, subscription products and prices, trader information for the EU, privacy labels, screenshots and the review notes. If App Review answers with "Information Needed", the reply template is in [docs/APP-REVIEW.md](docs/APP-REVIEW.md).
 - Legal pages: fill in your business details and read the pages once. They cover the GDPR, the ePrivacy consent rule, the App Store privacy and subscription rules and the EU trader information for a small EU business, and the text follows your feature flags. Sources and limits: [docs/LEGAL.md](docs/LEGAL.md). Provided as is, not legal advice.
-- Your own look: App Store Guideline 4.3 rejects apps that look like copies. Change colors, icons, onboarding and the home screen.
+- Your own look: App Store Guideline 4.3 rejects apps that look like copies. Change colors, icons, onboarding and the home screen, which is only an example.
 
 The steps, in order: [docs/SETUP.md](docs/SETUP.md).
 
@@ -153,7 +165,7 @@ Flags live in `features` in `src/config/app.ts`. **A flag change needs a new nat
 
 - **Auth and cloud backup** (`features.auth`, off by default): Sign in with Apple and an emailed code, cloud backup and restore, in-app account deletion. See [supabase/README.md](supabase/README.md) and [src/modules/auth/README.md](src/modules/auth/README.md).
 - **Remote push** (`features.remotePush`, off by default, requires auth): [src/modules/push/README.md](src/modules/push/README.md) says when to use it instead of local notifications.
-- Others: `paywallMode` (`hard`, `soft`, `off`), `localNotifications`, `trialReminder`, `analytics`, `crashReporting`, `lifetimePurchase`. Privacy defaults and the consent mode are under `privacy`.
+- Others: `paywallMode` (`soft`, `feature`, `hard`, `off`), `paywallUi` (`code`, `revenuecat`), `localNotifications`, `trialReminder`, `analytics`, `crashReporting`, `lifetimePurchase`. What the paywall values do: [docs/SETUP.md](docs/SETUP.md#choices-in-srcconfigappts). Privacy defaults and the consent mode are under `privacy`.
 
 ## Languages
 
@@ -168,6 +180,7 @@ English (source), German, French, Spanish, Italian, Brazilian Portuguese, Dutch 
 - [docs/LEGAL.md](docs/LEGAL.md): what the legal pages cover, with sources, and the consent mode assessment
 - [docs/TRANSLATION.md](docs/TRANSLATION.md): languages and the glossary template
 - [docs/UPGRADING.md](docs/UPGRADING.md): SDK upgrade runbook
+- [CHANGELOG.md](CHANGELOG.md): versions, and what to port into an app that started from an older one
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md)
 
 ## License

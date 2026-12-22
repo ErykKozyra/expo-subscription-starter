@@ -16,13 +16,15 @@ Reusables components are copied source, not a package. There is nothing to bump 
 ## Expo SDK upgrade runbook
 
 1. Commit or stash local work. Read the changelog of the new SDK (expo.dev/changelog) and note anything that touches this starter in docs/DECISIONS.md.
-2. `npx expo install expo@^<N> --fix`, then `npx expo-doctor`. Fix what it reports instead of silencing it. `expo install` cannot write to the dynamic `app.config.ts`: when a package gains a config plugin, it prints the plugin name and exits with an error. Add the plugin to `plugins` in `app.config.ts` and run it again.
+2. `npx expo install expo@^<N> --fix`, then `pnpm expo-doctor` (the full run: `pnpm check` skips its version comparison). Fix what it reports instead of silencing it. `expo install` cannot write to the dynamic `app.config.ts`: when a package gains a config plugin, it prints the plugin name and exits with an error. Add the plugin to `plugins` in `app.config.ts` and run it again.
 3. `pnpm check` (typecheck, lint, tests, i18n, store, privacy manifest, expo-doctor). `pnpm privacy:check` compares the privacy manifest with every package's own `PrivacyInfo.xcprivacy`: add what it reports to `src/config/privacy-manifest.ts`.
 4. `pnpm e2e:build:ios`, then `pnpm e2e:gate` and `pnpm e2e:smoke`. Look at `/debug/ui` in light, dark and the pseudo-locale.
 5. Re-check the Reusables and Expo UI notes above.
 
 ## Known blockers
 
-- **RevenueCat 12**: `react-native-purchases` 12 is the current major, the starter stays on 11. When the starter was built (November 2026), version 12 was noted to need Swift Package Manager on iOS, which the CocoaPods based Expo prebuild did not use. This was not tested. Re-read its changelog and the Expo SPM status before upgrading, and re-run a sandbox purchase.
+- **RevenueCat 12** ([12.0.0](https://github.com/RevenueCat/react-native-purchases/releases/tag/12.0.0), 2026-11-27) dropped CocoaPods and needs Swift Package Manager on iOS. Expo SDK 58 prebuild uses CocoaPods, so the starter stays on 11.
+- **Expo SDK 59** is in beta since 2026-12-16 ([announcement](https://expo.dev/changelog/sdk-59-beta)). `ios.useCocoaPods: false` makes its prebuild use Swift Package Manager.
+- **The plan** is to move to SDK 59 and RevenueCat 12 together in version 2.0 of the starter. This was not tried yet. If you do it earlier, run a sandbox purchase and a restore again afterwards.
 - **NativeWind 5**: only a release candidate exists (`rc` dist-tag). The starter stays on NativeWind 4 with Tailwind 3. When v5 ships, expect changes to the Babel preset, the Metro wrapper, `global.css` and the `react-native-css-interop` pin (docs/DECISIONS.md, "UI kit").
 - **Expo UI** follows the SDK; `@expo/ui` APIs for the universal components changed between releases, so re-check the adapter in `src/components/system/settings-form.tsx`.
