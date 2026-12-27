@@ -3,8 +3,8 @@
 // the way a storefront would, from a fixed catalog (the only place prices exist in code).
 import { Alert } from 'react-native';
 
-import { features } from '@/config/app';
-import { i18n } from '@/lib/i18n';
+import { app, features, resolvePerLanguage } from '@/config/app';
+import { currentLanguage, i18n } from '@/lib/i18n';
 import { formatNumber } from '@/lib/i18n/format';
 import { storage } from '@/lib/storage/mmkv';
 
@@ -26,7 +26,7 @@ function plans(): Plan[] {
   return catalog.map((p) => ({
     id: p.id,
     productId: p.id,
-    title: i18n.t(`paywall.plan.${p.period}`),
+    title: `${resolvePerLanguage(app.displayName, currentLanguage())} ${i18n.t('settings.subscription.pro')} ${i18n.t(`paywall.plan.${p.period}`)}`,
     period: p.period,
     priceString: money(p.price),
     pricePerMonthString: p.period === 'year' ? money(Math.floor((p.price / 12) * 100) / 100) : null,

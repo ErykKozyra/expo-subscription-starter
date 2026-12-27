@@ -3,7 +3,7 @@
 Run this for every paywall before you submit a build, and for each language the app ships. The starter's own screens (the code paywall in `src/features/paywall/CustomPaywall.tsx` and the offline/unavailable screen) are built to follow it, so with `paywallUi: 'code'` you check your products, your texts and your changes. With `paywallUi: 'revenuecat'` you check every item on every dashboard paywall, because no test here sees it. Rules come from App Review Guideline 3.1.2 and the Paid Apps Agreement (Schedule 2). Re-read the current guideline text before each release: Apple changes it.
 
 ## What every paywall must show
-- [ ] Subscription name (the product's display name, not an internal id).
+- [ ] Subscription name (the product's display name, not an internal id). It opens the renewal terms; the cards carry the short names from the app's own translations.
 - [ ] Period of each plan (weekly, monthly, yearly), taken from the store product.
 - [ ] Full renewal price, from the store product's localized price string. Never typed into the template or the translation.
 - [ ] Free trial length and the exact price billed after the trial ("7 days free, then $39.99 per year"). Someone who has used the trial sees the price without it.

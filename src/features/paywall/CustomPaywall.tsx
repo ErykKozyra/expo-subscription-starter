@@ -4,7 +4,7 @@
 import { Check } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, useWindowDimensions, View } from 'react-native';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -41,6 +41,8 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
   const [busy, setBusy] = useState(false);
   const selected = offer.plans.find((p) => p.id === selectedId) ?? initial;
 
+  // The app's own names, in its language. The store's name follows the country of the Apple Account, so it only opens the terms.
+  const nameOf = (plan: Plan) => t(`paywall.plan.${plan.period}`);
   const periodText = (plan: Plan) => (plan.period === 'lifetime' ? '' : t(`paywall.periodUnit.${plan.period}`));
   const billed = (plan: Plan) =>
     plan.period === 'lifetime'
@@ -81,6 +83,23 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
         ? t('paywall.ctaTrial')
         : t('paywall.ctaSubscribe');
 
+  // At large text sizes only the button stays pinned: the terms and links under it would cover the plans and the close button.
+  const legalPinned = useWindowDimensions().fontScale < 1.2;
+  const legal = (
+    <>
+      {selected ? (
+        <Text variant="muted" className="text-center text-xs" testID="paywall-renewal-terms">
+          {`${selected.title}. ${
+            selected.period === 'lifetime'
+              ? t('paywall.lifetimeNote')
+              : t('paywall.autoRenew', { price: selected.priceString, period: periodText(selected) })
+          }`}
+        </Text>
+      ) : null}
+      <LegalLinks testIDPrefix="paywall" onRestored={onPurchased} restoreDisabled={busy} />
+    </>
+  );
+
   return (
     <Screen
       testID="paywall-code"
@@ -99,14 +118,7 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
               </View>
             )}
           </Button>
-          {selected ? (
-            <Text variant="muted" className="text-center text-xs" testID="paywall-renewal-terms">
-              {selected.period === 'lifetime'
-                ? t('paywall.lifetimeNote')
-                : t('paywall.autoRenew', { price: selected.priceString, period: periodText(selected) })}
-            </Text>
-          ) : null}
-          <LegalLinks testIDPrefix="paywall" onRestored={onPurchased} />
+          {legalPinned ? legal : null}
         </>
       }
     >
@@ -142,7 +154,7 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
               testID={`paywall-plan-${plan.period}`}
               role="radio"
               aria-checked={isSelected}
-              accessibilityLabel={[isSelected ? t('a11y.planSelected', { plan: plan.title }) : plan.title, billed(plan), trialTerms(plan)].filter(Boolean).join(', ')}
+              accessibilityLabel={[isSelected ? t('a11y.planSelected', { plan: nameOf(plan) }) : nameOf(plan), billed(plan), trialTerms(plan)].filter(Boolean).join(', ')}
               onPress={() => {
                 haptics.selection();
                 setSelectedId(plan.id);
@@ -150,7 +162,7 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
               className={cn('min-h-11 gap-1 rounded-lg border-2 bg-card p-4', isSelected ? 'border-primary' : 'border-border')}
             >
               <View className="flex-row flex-wrap items-center gap-2">
-                <Text className="flex-1 font-medium">{plan.title}</Text>
+                <Text className="flex-1 font-medium">{nameOf(plan)}</Text>
                 {plan.period === 'year' && offer.plans.length > 1 ? (
                   <Badge variant="secondary">
                     <Text>{t('paywall.bestValue')}</Text>
@@ -171,6 +183,7 @@ export function CustomPaywall({ offer, headline, testMode, onPurchased, onClose 
       </View>
 
       {selected?.trialDays ? <TrialTimeline plan={selected} billed={billed(selected)} /> : null}
+      {legalPinned ? null : legal}
     </Screen>
   );
 }
