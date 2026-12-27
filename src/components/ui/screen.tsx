@@ -14,11 +14,21 @@ type Props = {
   className?: string;
 };
 
-export function Screen({ children, testID, scroll = true, edges = ['top', 'bottom'], footer, className }: Props) {
+// In a window on an iPad the three dots of the window lie over the top corner. Only this safe area counts them.
+// The sides matter on an iPhone Duo: its camera and clock stand on the right.
+const windowDots = Platform.OS === 'ios' && Platform.constants.systemName === 'iPadOS' ? 'vertical' : undefined;
+
+export function Screen({ children, testID, scroll = true, edges = ['top', 'bottom', 'left', 'right'], footer, className }: Props) {
   const windowHeight = useWindowDimensions().height;
   const [height, setHeight] = useState(windowHeight);
   return (
-    <SafeAreaView edges={edges} className="flex-1 bg-background" testID={testID} onLayout={(e) => setHeight(e.nativeEvent.layout.height)}>
+    <SafeAreaView
+      edges={edges}
+      cornerAdaptation={windowDots}
+      className="flex-1 bg-background"
+      testID={testID}
+      onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
+    >
       {/*
         Keeps the footer and the focused field above the keyboard. It sits inside the safe area, so the bottom inset is
         not added on top of the keyboard. It only knows its position inside this screen, so a screen that starts lower
