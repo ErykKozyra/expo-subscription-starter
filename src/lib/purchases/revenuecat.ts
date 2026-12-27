@@ -21,6 +21,14 @@ function toSubscription(info: CustomerInfo): Subscription {
   };
 }
 
+/**
+ * RevenueCat hands out its last answer first. When that is older than three days, it compares the end of a subscription
+ * with today, so one that was renewed in the meantime looks finished. Such an answer counts for nothing: only a new one
+ * can tell.
+ */
+const mayBeRenewed = ({ entitlements, requestDate }: CustomerInfo) =>
+  Object.values(entitlements.all).some(({ isActive, expirationDate }) => !isActive && expirationDate !== null && Date.parse(expirationDate) > Date.parse(requestDate));
+
 function toPlan(pkg: PurchasesPackage): Plan | null {
   const product = pkg.product;
   const period = periodFromIso(product.subscriptionPeriod);
@@ -83,14 +91,23 @@ export const revenueCatAdapter: PurchasesAdapter = {
     if (__DEV__) void Purchases.setLogLevel(LOG_LEVEL.INFO);
     Purchases.configure({ apiKey });
   },
-  getSubscription: () => call(async () => toSubscription(await Purchases.getCustomerInfo())),
+  getSubscription: () =>
+    call(async () => {
+      const info = await Purchases.getCustomerInfo();
+      if (!mayBeRenewed(info)) return toSubscription(info);
+      await Purchases.invalidateCustomerInfoCache();
+      // Asks the server now. Without internet this fails, which is right: then nobody knows.
+      return toSubscription(await Purchases.getCustomerInfo());
+    }),
   async identify(userId) {
     if (userId) await call(() => Purchases.logIn(userId));
     else if (!(await Purchases.isAnonymous())) await call(() => Purchases.logOut()); // logOut throws for an anonymous user
   },
   setAttributes: (attributes) => void Purchases.setAttributes(attributes).catch((error: unknown) => console.warn('[purchases] setAttributes failed', error)),
   onChange(listener) {
-    const handler = (info: CustomerInfo) => listener(toSubscription(info));
+    const handler = (info: CustomerInfo) => {
+      if (!mayBeRenewed(info)) listener(toSubscription(info));
+    };
     Purchases.addCustomerInfoUpdateListener(handler);
     return () => Purchases.removeCustomerInfoUpdateListener(handler);
   },

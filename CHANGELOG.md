@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `pnpm app:rename` writes the starter version you began with into your README.
 
+## [Unreleased]
+
+### Fixed
+
+- A subscription renewed during a break of more than three days looked finished when the app was opened again: the old answer of RevenueCat came first. The app asks the server now before it believes that Pro is over. **Take this into your app too:** `mayBeRenewed` in `src/lib/purchases/revenuecat.ts` and the two places that use it.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added
