@@ -31,16 +31,19 @@ The content you create is stored only on your device, and we cannot see it. Back
 
 You buy subscriptions from Apple through the App Store. Apple handles payment, billing, cancellation and refunds under its own terms and privacy policy. In the European Union, the seller is Apple Distribution International Ltd. We never receive your payment details.
 
-To check your subscription and unlock the app, we use RevenueCat (RevenueCat, Inc., USA). RevenueCat receives:
+To check your subscription and unlock the app, we use RevenueCat (RevenueCat, Inc., USA). The app connects to RevenueCat when it starts, also when you have not bought anything. RevenueCat receives:
 
 - a random app user ID that the app creates and stores on your device{{#if auth}} (your account ID instead, once you sign in){{/if}}
 - the purchase data that Apple provides for this app: products, prices, dates, trial and renewal status
+- the identifier that iOS gives to all apps of one developer on your device (identifier for vendor)
 - technical data such as your IP address, device type, iOS and app version, language and country
 {{#if analytics}}
 - the hashed install ID from the usage statistics, while they are on (see below)
 {{/if}}
 
-**Legal basis:** performance of the contract with you (Art. 6(1)(b) GDPR). Without this data we cannot give you the subscription you paid for. RevenueCat processes the data on our behalf (Art. 28 GDPR).
+RevenueCat also shows us totals: how many people started the app, in which countries, and what was bought.
+
+**Legal basis:** performance of the contract with you (Art. 6(1)(b) GDPR). Without this data we cannot give you the subscription you paid for. For the totals it is our legitimate interest in knowing how the app sells (Art. 6(1)(f) GDPR). RevenueCat processes the data on our behalf (Art. 28 GDPR).
 **Retention:** as long as you use the app. We delete your RevenueCat record when you ask us, unless the law requires us to keep it.
 
 {{#if analytics}}
@@ -114,7 +117,7 @@ Only if you switch on push notifications in Settings, Account and allow them in 
 {{/if}}
 ## Emails to us
 
-When you write to us, we use your email address and your message to answer you.
+When you write to us, we use your email address and your message to answer you. When you write from the app, it fills in its version, your device model, your iOS version and your language. You see it before you send it and you can delete it.
 
 **Legal basis:** performance of the contract (Art. 6(1)(b) GDPR) for questions about your purchase{{#if auth}} or account{{/if}}, otherwise our legitimate interest in answering you (Art. 6(1)(f) GDPR).
 **Retention:** until your request is resolved and no follow-up questions are to be expected.
@@ -139,6 +142,7 @@ These pages set no cookies and contain no analytics. To deliver the pages, our w
 {{#if expo}}
 - 650 Industries, Inc. (Expo, USA): certified under the EU-U.S. Data Privacy Framework.
 {{/if}}
+- Our web host and our email provider: if they process data outside the EU, they do so under an adequacy decision of the European Commission or the EU standard contractual clauses.
 
 You can ask us for a copy of the standard contractual clauses at {{businessEmail}}.
 
@@ -164,7 +168,7 @@ No. You do not need to give us any personal data to use the app. Without the pur
 
 ## Children
 
-The app is not directed at children under 16. We do not knowingly process personal data of children under 16.
+The app is not directed at children. It asks nobody for their age, and we do not knowingly process personal data of children.
 
 ## Users outside the EU
 

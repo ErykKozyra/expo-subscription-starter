@@ -31,16 +31,19 @@ El contenido que creas se guarda solo en tu dispositivo y no podemos verlo. Las 
 
 Compras las suscripciones a Apple a través de la App Store. Apple se encarga del pago, la facturación, la cancelación y los reembolsos según sus propias condiciones y su propia política de privacidad. En la Unión Europea, el vendedor es Apple Distribution International Ltd. Nunca recibimos tus datos de pago.
 
-Para comprobar tu suscripción y desbloquear la aplicación usamos RevenueCat (RevenueCat, Inc., EE. UU.). RevenueCat recibe:
+Para comprobar tu suscripción y desbloquear la aplicación usamos RevenueCat (RevenueCat, Inc., EE. UU.). La aplicación se conecta a RevenueCat al iniciarse, aunque no hayas comprado nada. RevenueCat recibe:
 
 - un ID de usuario aleatorio que la aplicación crea y guarda en tu dispositivo{{#if auth}} (tu ID de cuenta en su lugar, cuando inicias sesión){{/if}}
 - los datos de compra que Apple facilita para esta aplicación: productos, precios, fechas, estado de la prueba y de la renovación
+- el identificador que iOS asigna a todas las aplicaciones de un mismo desarrollador en tu dispositivo (identifier for vendor)
 - datos técnicos como tu dirección IP, el tipo de dispositivo, las versiones de iOS y de la aplicación, el idioma y el país
 {{#if analytics}}
 - el ID de instalación con hash de las estadísticas de uso, mientras estén activadas (ver más abajo)
 {{/if}}
 
-**Base jurídica:** ejecución del contrato contigo (art. 6.1.b) RGPD). Sin estos datos no podemos darte la suscripción que has pagado. RevenueCat trata los datos por cuenta nuestra como encargado del tratamiento (art. 28 RGPD).
+RevenueCat también nos muestra totales: cuántas personas han abierto la aplicación, en qué países y qué se ha comprado.
+
+**Base jurídica:** ejecución del contrato contigo (art. 6.1.b) RGPD). Sin estos datos no podemos darte la suscripción que has pagado. Para los totales es nuestro interés legítimo en saber cómo se vende la aplicación (art. 6.1.f) RGPD). RevenueCat trata los datos por cuenta nuestra como encargado del tratamiento (art. 28 RGPD).
 **Plazo de conservación:** mientras uses la aplicación. Eliminamos tu registro en RevenueCat cuando nos lo pidas, salvo que la ley nos obligue a conservarlo.
 
 {{#if analytics}}
@@ -114,7 +117,7 @@ Solo si activas las notificaciones push en Ajustes, Cuenta y las permites en iOS
 {{/if}}
 ## Correos que nos envías
 
-Cuando nos escribes, usamos tu correo electrónico y tu mensaje para responderte.
+Cuando nos escribes, usamos tu correo electrónico y tu mensaje para responderte. Cuando escribes desde la aplicación, esta añade su versión, el modelo de tu dispositivo, tu versión de iOS y tu idioma. Lo ves antes de enviarlo y puedes borrarlo.
 
 **Base jurídica:** ejecución del contrato (art. 6.1.b) RGPD) para preguntas sobre tu compra{{#if auth}} o tu cuenta{{/if}}; en los demás casos, nuestro interés legítimo en responderte (art. 6.1.f) RGPD).
 **Plazo de conservación:** hasta que tu consulta esté resuelta y no se esperen más preguntas.
@@ -139,6 +142,7 @@ Estas páginas no usan cookies ni herramientas de analítica. Para servir las p�
 {{#if expo}}
 - 650 Industries, Inc. (Expo, EE. UU.): certificado en el Marco de Privacidad de Datos UE-EE. UU.
 {{/if}}
+- Nuestro proveedor de alojamiento y nuestro proveedor de correo: si tratan datos fuera de la UE, lo hacen con base en una decisión de adecuación de la Comisión Europea o en las cláusulas contractuales tipo de la UE.
 
 Puedes pedirnos una copia de las cláusulas contractuales tipo en {{businessEmail}}.
 
@@ -164,7 +168,7 @@ No. No necesitas darnos ningún dato personal para usar la aplicación. Sin los 
 
 ## Menores
 
-La aplicación no está dirigida a menores de 16 años. No tratamos a sabiendas datos personales de menores de 16 años.
+La aplicación no está dirigida a menores. No pregunta la edad a nadie y no tratamos a sabiendas datos personales de menores.
 
 ## Usuarios fuera de la UE
 

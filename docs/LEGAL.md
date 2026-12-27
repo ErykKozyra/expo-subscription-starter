@@ -43,7 +43,7 @@ The pages in `legal/<language>/` (privacy, business information, account deletio
 | Automated decisions and profiling | GDPR Art. 13(2)(f), Art. 22 | the same section (there are none) |
 | Clear and plain language; answer within one month | GDPR Art. 12(1), 12(3) | whole page; "Your rights" |
 | Right to object, shown clearly and separately | GDPR Art. 21(1) and 21(4) | bold "Right to object" paragraph |
-| Children's consent age (16, or down to 13 by national law) | GDPR Art. 8 | "Children" (not directed at under 16) |
+| Children's consent age (16, or down to 13 by national law) | GDPR Art. 8 | "Children" (not directed at children, nobody is asked for an age; the page names no age, because the limit differs by country) |
 | Consent before storing or reading information on the device, unless strictly necessary | [ePrivacy Directive Art. 5(3)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02002L0058-20091219), Germany [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html) | usage statistics and crash reports; see "Consent modes" below |
 | SDKs that make the device send stored information, and unique identifiers, are within Art. 5(3) | [EDPB Guidelines 2/2023 v2](https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2023/guidelines-22023-technical-scope-art-53-eprivacy_en), paras. 33, 34 and 63 | see "Consent modes" |
 | First-party analytics are not exempt from consent | [WP29 Opinion 04/2012](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2012/wp194_en.pdf), section 4.3 | see "Consent modes" |
@@ -95,6 +95,7 @@ Italy: the pages show the VAT number (Partita IVA) through `vatId`. The rule tha
 - Sentry: create the project in the EU region. In the project settings (Security & Privacy) turn on "Prevent Storing of IP Addresses" and add the advanced data scrubbing rule `[Remove] [Anything] from [$user.geo.**]`, because Sentry derives a location from the IP address even when it does not store the address ([server-side scrubbing](https://docs.sentry.io/security-legal-pii/scrubbing/server-side-scrubbing/)). The privacy page says both are done.
 - Supabase (auth module): a project in an EU region. If you send sign-in codes through your own SMTP provider, add that provider to the privacy page.
 - Sign in with Apple (auth module): Guideline 5.1.1(v) asks you to revoke the user's Apple tokens when the account is deleted. The starter does not do this yet. The extension point and the steps are in `src/modules/auth/README.md`; until you add it, the deletion screen and the account deletion page tell the user how to stop Sign in with Apple themselves.
+- Your web host and your email provider: the page says that they process data outside the EU only under an adequacy decision or the standard contractual clauses. Check both; for companies in the USA there is the [Data Privacy Framework list](https://www.dataprivacyframework.gov/list).
 - Data processing agreements with RevenueCat, Sentry and Supabase. Accept TelemetryDeck's agreement too; it says TelemetryDeck is not a processor.
 - Anything the code does not do yet: a new SDK, a new analytics property with user text, `Sentry.setUser`, a RevenueCat subscriber attribute, web purchases. Each needs a line in the privacy page and in `docs/PRIVACY-LABELS.md`.
 - Before each release: check that the EU-U.S. adequacy decision is still in force and that the vendors still state the same safeguards.
@@ -118,7 +119,7 @@ Italy: the pages show the VAT number (Partita IVA) through `vatId`. The rule tha
 
 What the app stores on the device and sends:
 
-- RevenueCat: an anonymous app user ID. It is needed to give the user the subscription they buy, which fits the "strictly necessary for a service explicitly requested" exception of Art. 5(3).
+- RevenueCat: an anonymous app user ID, and the identifier for vendor that iOS provides. The SDK sends both at every start, also for people who never buy. The app user ID is needed to give the user the subscription they buy, which fits the "strictly necessary for a service explicitly requested" exception of Art. 5(3).
 - TelemetryDeck: a random install ID stored in MMKV, read for every event, hashed and sent, and also set as a RevenueCat attribute to join usage with purchases.
 - Sentry: the SDK reads device details (model, iOS version, memory) and sends them with each report.
 - EAS Update (when `app.easProjectId` is set): a random client ID stored on the device and sent with every update check, used to roll out updates to a share of devices.

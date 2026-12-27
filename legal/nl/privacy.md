@@ -31,16 +31,19 @@ De inhoud die je maakt, wordt alleen op je apparaat opgeslagen en wij kunnen die
 
 Je koopt abonnementen bij Apple via de App Store. Apple regelt betaling, facturering, opzegging en terugbetalingen volgens zijn eigen voorwaarden en privacybeleid. In de Europese Unie is Apple Distribution International Ltd. de verkoper. Je betaalgegevens krijgen wij nooit.
 
-Om je abonnement te controleren en de app te ontgrendelen, gebruiken we RevenueCat (RevenueCat, Inc., VS). RevenueCat ontvangt:
+Om je abonnement te controleren en de app te ontgrendelen, gebruiken we RevenueCat (RevenueCat, Inc., VS). De app maakt bij het opstarten verbinding met RevenueCat, ook als je niets hebt gekocht. RevenueCat ontvangt:
 
 - een willekeurige gebruikers-ID die de app op je apparaat maakt en bewaart{{#if auth}} (je account-ID in plaats daarvan, zodra je inlogt){{/if}}
 - de aankoopgegevens die Apple voor deze app levert: producten, prijzen, data, proef- en verlengingsstatus
+- de identificatie die iOS op je apparaat aan alle apps van dezelfde ontwikkelaar geeft (identifier for vendor)
 - technische gegevens zoals je IP-adres, apparaattype, iOS- en appversie, taal en land
 {{#if analytics}}
 - de gehashte installatie-ID uit de gebruiksstatistieken, zolang die aan staan (zie hieronder)
 {{/if}}
 
-**Rechtsgrond:** uitvoering van de overeenkomst met jou (art. 6 lid 1 sub b AVG). Zonder deze gegevens kunnen we je het betaalde abonnement niet leveren. RevenueCat verwerkt de gegevens namens ons als verwerker (art. 28 AVG).
+RevenueCat laat ons ook totalen zien: hoeveel mensen de app hebben gestart, in welke landen en wat er is gekocht.
+
+**Rechtsgrond:** uitvoering van de overeenkomst met jou (art. 6 lid 1 sub b AVG). Zonder deze gegevens kunnen we je het betaalde abonnement niet leveren. Voor de totalen is het ons gerechtvaardigd belang om te weten hoe de app verkoopt (art. 6 lid 1 sub f AVG). RevenueCat verwerkt de gegevens namens ons als verwerker (art. 28 AVG).
 **Bewaartermijn:** zolang je de app gebruikt. Je gegevens bij RevenueCat verwijderen we op verzoek, tenzij de wet ons verplicht ze te bewaren.
 
 {{#if analytics}}
@@ -114,7 +117,7 @@ Alleen als je pushmeldingen aanzet in Instellingen, Account en ze in iOS toestaa
 {{/if}}
 ## E-mails aan ons
 
-Als je ons schrijft, gebruiken we je e-mailadres en je bericht om je te antwoorden.
+Als je ons schrijft, gebruiken we je e-mailadres en je bericht om je te antwoorden. Als je vanuit de app schrijft, vult de app de appversie, je apparaatmodel, je iOS-versie en je taal in. Je ziet dit voordat je de mail verstuurt en je kunt het verwijderen.
 
 **Rechtsgrond:** uitvoering van de overeenkomst (art. 6 lid 1 sub b AVG) bij vragen over je aankoop{{#if auth}} of account{{/if}}, anders ons gerechtvaardigd belang om je te antwoorden (art. 6 lid 1 sub f AVG).
 **Bewaartermijn:** totdat je vraag is afgehandeld en er geen vervolgvragen meer te verwachten zijn.
@@ -139,6 +142,7 @@ Deze pagina's plaatsen geen cookies en bevatten geen analysetools. Om de pagina'
 {{#if expo}}
 - 650 Industries, Inc. (Expo, VS): gecertificeerd onder het EU-VS-gegevensprivacykader (Data Privacy Framework).
 {{/if}}
+- Onze hostingpartij en onze e-mailprovider: als zij gegevens buiten de EU verwerken, doen ze dat op basis van een adequaatheidsbesluit van de Europese Commissie of de EU-modelcontractbepalingen.
 
 Een kopie van de modelcontractbepalingen kun je opvragen via {{businessEmail}}.
 
@@ -164,7 +168,7 @@ Nee. Om de app te gebruiken, hoef je ons geen persoonsgegevens te geven. Zonder 
 
 ## Kinderen
 
-De app is niet gericht op kinderen jonger dan 16 jaar. We verwerken niet bewust persoonsgegevens van kinderen jonger dan 16 jaar.
+De app is niet gericht op kinderen. De app vraagt niemand naar de leeftijd en we verwerken niet bewust persoonsgegevens van kinderen.
 
 ## Gebruikers buiten de EU
 

@@ -31,16 +31,19 @@ Le contenu que vous créez est enregistré uniquement sur votre appareil, et nou
 
 Vous achetez les abonnements auprès d'Apple, via l'App Store. Apple gère le paiement, la facturation, la résiliation et les remboursements selon ses propres conditions et sa propre politique de confidentialité. Dans l'Union européenne, le vendeur est Apple Distribution International Ltd. Nous ne recevons jamais vos données de paiement.
 
-Pour vérifier votre abonnement et débloquer l'application, nous utilisons RevenueCat (RevenueCat, Inc., États-Unis). RevenueCat reçoit :
+Pour vérifier votre abonnement et débloquer l'application, nous utilisons RevenueCat (RevenueCat, Inc., États-Unis). L'application se connecte à RevenueCat au démarrage, même si vous n'avez rien acheté. RevenueCat reçoit :
 
 - un identifiant utilisateur aléatoire que l'application crée et enregistre sur votre appareil{{#if auth}} (votre identifiant de compte à la place, une fois connecté){{/if}}
 - les données d'achat qu'Apple fournit pour cette application : produits, prix, dates, statut d'essai et de renouvellement
+- l'identifiant qu'iOS attribue à toutes les applications d'un même développeur sur votre appareil (identifier for vendor)
 - des données techniques comme votre adresse IP, le type d'appareil, les versions d'iOS et de l'application, la langue et le pays
 {{#if analytics}}
 - l'identifiant d'installation haché des statistiques d'utilisation, tant qu'elles sont activées (voir ci-dessous)
 {{/if}}
 
-**Base légale :** exécution du contrat conclu avec vous (art. 6, paragraphe 1, point b), du RGPD). Sans ces données, nous ne pouvons pas vous fournir l'abonnement payé. RevenueCat traite les données pour notre compte, en tant que sous-traitant (art. 28 du RGPD).
+RevenueCat nous montre aussi des totaux : combien de personnes ont lancé l'application, dans quels pays et ce qui a été acheté.
+
+**Base légale :** exécution du contrat conclu avec vous (art. 6, paragraphe 1, point b), du RGPD). Sans ces données, nous ne pouvons pas vous fournir l'abonnement payé. Pour les totaux, il s'agit de notre intérêt légitime à savoir comment l'application se vend (art. 6, paragraphe 1, point f), du RGPD). RevenueCat traite les données pour notre compte, en tant que sous-traitant (art. 28 du RGPD).
 **Durée de conservation :** tant que vous utilisez l'application. Nous supprimons votre dossier chez RevenueCat sur demande, sauf obligation légale de le conserver.
 
 {{#if analytics}}
@@ -114,7 +117,7 @@ Uniquement si vous activez les notifications push dans Réglages, Compte et les 
 {{/if}}
 ## E-mails que vous nous envoyez
 
-Quand vous nous écrivez, nous utilisons votre adresse e-mail et votre message pour vous répondre.
+Quand vous nous écrivez, nous utilisons votre adresse e-mail et votre message pour vous répondre. Quand vous écrivez depuis l'application, elle inscrit dans le message sa version, le modèle de votre appareil, votre version d'iOS et votre langue. Vous le voyez avant l'envoi et vous pouvez l'effacer.
 
 **Base légale :** exécution du contrat (art. 6, paragraphe 1, point b), du RGPD) pour les questions sur votre achat{{#if auth}} ou votre compte{{/if}}, sinon notre intérêt légitime à vous répondre (art. 6, paragraphe 1, point f), du RGPD).
 **Durée de conservation :** jusqu'au traitement complet de votre demande, quand plus aucune question de suivi n'est attendue.
@@ -139,6 +142,7 @@ Ces pages ne déposent aucun cookie et ne contiennent aucun outil de mesure d'au
 {{#if expo}}
 - 650 Industries, Inc. (Expo, États-Unis) : certifié au titre du cadre de protection des données UE-États-Unis (Data Privacy Framework).
 {{/if}}
+- Notre hébergeur et notre fournisseur de messagerie : s'ils traitent des données hors de l'UE, c'est sur la base d'une décision d'adéquation de la Commission européenne ou des clauses contractuelles types de l'UE.
 
 Vous pouvez obtenir une copie des clauses contractuelles types en écrivant à {{businessEmail}}.
 
@@ -164,7 +168,7 @@ Non. Vous n'avez à nous fournir aucune donnée personnelle pour utiliser l'appl
 
 ## Enfants
 
-L'application ne s'adresse pas aux enfants de moins de 16 ans. Nous ne traitons pas sciemment de données personnelles d'enfants de moins de 16 ans.
+L'application ne s'adresse pas aux enfants. Elle ne demande son âge à personne, et nous ne traitons pas sciemment de données personnelles d'enfants.
 
 ## Utilisateurs hors de l'UE
 

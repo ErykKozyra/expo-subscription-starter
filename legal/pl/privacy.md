@@ -31,16 +31,19 @@ Treści, które tworzysz, są zapisane tylko na Twoim urządzeniu i nie mamy do 
 
 Subskrypcje kupujesz od Apple w App Store. Apple obsługuje płatności, rozliczenia, anulowanie i zwroty na własnych warunkach i według własnej polityki prywatności. W Unii Europejskiej sprzedawcą jest Apple Distribution International Ltd. Nigdy nie otrzymujemy Twoich danych płatniczych.
 
-Do sprawdzania subskrypcji i odblokowania aplikacji używamy RevenueCat (RevenueCat, Inc., USA). RevenueCat otrzymuje:
+Do sprawdzania subskrypcji i odblokowania aplikacji używamy RevenueCat (RevenueCat, Inc., USA). Aplikacja łączy się z RevenueCat przy uruchomieniu, także wtedy, gdy nic nie zostało kupione. RevenueCat otrzymuje:
 
 - losowy identyfikator użytkownika, który aplikacja tworzy i zapisuje na Twoim urządzeniu{{#if auth}} (po zalogowaniu zamiast niego identyfikator Twojego konta){{/if}}
 - dane zakupu, które Apple przekazuje dla tej aplikacji: produkty, ceny, daty, stan okresu próbnego i odnowienia
+- identyfikator, który iOS nadaje na Twoim urządzeniu wszystkim aplikacjom jednego twórcy (identifier for vendor)
 - dane techniczne, takie jak adres IP, typ urządzenia, wersja iOS i aplikacji, język i kraj
 {{#if analytics}}
 - zahaszowany identyfikator instalacji ze statystyk użycia, dopóki są włączone (zob. niżej)
 {{/if}}
 
-**Podstawa prawna:** wykonanie umowy z Tobą (art. 6 ust. 1 lit. b RODO). Bez tych danych nie możemy zapewnić subskrypcji, za którą płacisz. RevenueCat przetwarza dane w naszym imieniu jako podmiot przetwarzający (art. 28 RODO).
+RevenueCat pokazuje nam też sumy: ile osób uruchomiło aplikację, w jakich krajach i co zostało kupione.
+
+**Podstawa prawna:** wykonanie umowy z Tobą (art. 6 ust. 1 lit. b RODO). Bez tych danych nie możemy zapewnić subskrypcji, za którą płacisz. W przypadku sum to nasz prawnie uzasadniony interes, czyli wiedza o tym, jak aplikacja się sprzedaje (art. 6 ust. 1 lit. f RODO). RevenueCat przetwarza dane w naszym imieniu jako podmiot przetwarzający (art. 28 RODO).
 **Okres przechowywania:** dopóki korzystasz z aplikacji. Twój rekord w RevenueCat usuwamy na żądanie, chyba że przepisy nakazują nam go przechowywać.
 
 {{#if analytics}}
@@ -114,7 +117,7 @@ Tylko jeśli włączysz powiadomienia push w Ustawieniach, w sekcji Konto, i zez
 {{/if}}
 ## Wiadomości do nas
 
-Gdy do nas piszesz, używamy Twojego adresu e-mail i wiadomości, żeby Ci odpowiedzieć.
+Gdy do nas piszesz, używamy Twojego adresu e-mail i wiadomości, żeby Ci odpowiedzieć. Gdy piszesz z aplikacji, wpisuje ona swoją wersję, model urządzenia, wersję iOS i język. Widzisz to przed wysłaniem i możesz to usunąć.
 
 **Podstawa prawna:** wykonanie umowy (art. 6 ust. 1 lit. b RODO) przy pytaniach o zakup{{#if auth}} lub konto{{/if}}, w pozostałych sprawach nasz prawnie uzasadniony interes, czyli odpowiedź na wiadomość (art. 6 ust. 1 lit. f RODO).
 **Okres przechowywania:** do załatwienia sprawy, gdy nie spodziewamy się już dalszych pytań.
@@ -139,6 +142,7 @@ Te strony nie zapisują plików cookie i nie mają narzędzi analitycznych. Żeb
 {{#if expo}}
 - 650 Industries, Inc. (Expo, USA): certyfikacja w ramach EU-U.S. Data Privacy Framework.
 {{/if}}
+- Nasz dostawca hostingu i nasz dostawca poczty: jeśli przetwarzają dane poza UE, to na podstawie decyzji Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony albo standardowych klauzul umownych UE.
 
 Kopię standardowych klauzul umownych możesz dostać na prośbę wysłaną na {{businessEmail}}.
 
@@ -164,7 +168,7 @@ Nie. Do korzystania z aplikacji nie musisz podawać nam żadnych danych osobowyc
 
 ## Dzieci
 
-Aplikacja nie jest skierowana do dzieci poniżej 16 lat. Świadomie nie przetwarzamy danych osobowych dzieci poniżej 16 lat.
+Aplikacja nie jest skierowana do dzieci. Nikogo nie pyta o wiek, a my świadomie nie przetwarzamy danych osobowych dzieci.
 
 ## Użytkownicy spoza UE
 

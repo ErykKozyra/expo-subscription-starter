@@ -31,16 +31,19 @@ O conteúdo que você cria fica salvo apenas no seu dispositivo, e nós não tem
 
 Você compra as assinaturas da Apple, pela App Store. A Apple cuida do pagamento, da cobrança, do cancelamento e dos reembolsos conforme os próprios termos e a própria política de privacidade. Na União Europeia, a vendedora é a Apple Distribution International Ltd. Nunca recebemos os seus dados de pagamento.
 
-Para verificar a sua assinatura e desbloquear o app, usamos o RevenueCat (RevenueCat, Inc., EUA). O RevenueCat recebe:
+Para verificar a sua assinatura e desbloquear o app, usamos o RevenueCat (RevenueCat, Inc., EUA). O app se conecta ao RevenueCat ao iniciar, mesmo que você não tenha comprado nada. O RevenueCat recebe:
 
 - um ID de usuário aleatório que o app cria e salva no seu dispositivo{{#if auth}} (o ID da sua conta no lugar dele, depois que você entra){{/if}}
 - os dados de compra que a Apple fornece para este app: produtos, preços, datas, status do teste e da renovação
+- o identificador que o iOS dá a todos os apps do mesmo desenvolvedor no seu dispositivo (identifier for vendor)
 - dados técnicos como seu endereço IP, tipo de dispositivo, versões do iOS e do app, idioma e país
 {{#if analytics}}
 - o ID de instalação com hash das estatísticas de uso, enquanto elas estiverem ativadas (veja abaixo)
 {{/if}}
 
-**Base legal:** execução de contrato com você (art. 7º, V, da LGPD; art. 6(1)(b) do RGPD). Sem esses dados não conseguimos fornecer a assinatura que você pagou. O RevenueCat trata os dados em nosso nome, como operador.
+O RevenueCat também nos mostra totais: quantas pessoas abriram o app, em quais países e o que foi comprado.
+
+**Base legal:** execução de contrato com você (art. 7º, V, da LGPD; art. 6(1)(b) do RGPD). Sem esses dados não conseguimos fornecer a assinatura que você pagou. Para os totais, é o nosso legítimo interesse em saber como o app vende (art. 7º, IX, da LGPD; art. 6(1)(f) do RGPD). O RevenueCat trata os dados em nosso nome, como operador.
 **Retenção:** enquanto você usar o app. Excluímos o seu registro no RevenueCat quando você pedir, salvo se a lei exigir que o mantenhamos.
 
 {{#if analytics}}
@@ -114,7 +117,7 @@ Somente se você ativar as notificações push em Ajustes, Conta e permiti-las n
 {{/if}}
 ## E-mails para nós
 
-Quando você nos escreve, usamos o seu e-mail e a sua mensagem para responder.
+Quando você nos escreve, usamos o seu e-mail e a sua mensagem para responder. Quando você escreve pelo app, ele preenche a própria versão, o modelo do seu dispositivo, a sua versão do iOS e o seu idioma. Você vê isso antes de enviar e pode apagar.
 
 **Base legal:** execução de contrato (art. 7º, V, da LGPD; art. 6(1)(b) do RGPD) para perguntas sobre a sua compra{{#if auth}} ou conta{{/if}}; nos demais casos, o nosso legítimo interesse em responder (art. 7º, IX, da LGPD; art. 6(1)(f) do RGPD).
 **Retenção:** até o seu pedido ser resolvido e não se esperarem mais perguntas.
@@ -141,6 +144,7 @@ Os seus dados são tratados fora do Brasil pelos destinatários abaixo.
 {{#if expo}}
 - 650 Industries, Inc. (Expo, EUA): certificada no EU-U.S. Data Privacy Framework.
 {{/if}}
+- O nosso provedor de hospedagem e o nosso provedor de e-mail: se tratarem dados fora da UE, fazem isso com base em uma decisão de adequação da Comissão Europeia ou nas cláusulas contratuais padrão da UE.
 
 Você pode pedir uma cópia das cláusulas contratuais padrão pelo e-mail {{businessEmail}}.
 
@@ -168,9 +172,9 @@ A maior parte dos dados descritos aqui não está ligada ao seu nome nem ao seu 
 
 Não. Você não precisa nos dar nenhum dado pessoal para usar o app. Sem os dados de compra, porém, não conseguimos fornecer uma assinatura{{#if auth}}, e sem um e-mail ou "Entrar com a Apple" você não consegue criar uma conta{{/if}}. Não tomamos decisões baseadas unicamente em tratamento automatizado, incluindo a definição de perfis, que produzam efeitos jurídicos ou afetem você de forma igualmente significativa.
 
-## Crianças e adolescentes
+## Crianças
 
-O app não é direcionado a crianças nem a adolescentes menores de 16 anos. Não tratamos de forma consciente dados pessoais de menores de 16 anos.
+O app não é direcionado a crianças. Ele não pergunta a idade a ninguém, e não tratamos de forma consciente dados pessoais de crianças.
 
 ## Alterações
 

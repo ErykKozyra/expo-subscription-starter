@@ -1,6 +1,6 @@
 # Privacy labels
 
-Answers for the App Store privacy nutrition label and the Google Play Data safety form, per SDK. **To be verified against each vendor's current docs before you submit** (the vendors change what they collect; the starter's code is the source of truth for what is sent). Sources were read on 2026-11-28; the RevenueCat, TelemetryDeck and Sentry answers were checked again on 2026-12-14.
+Answers for the App Store privacy nutrition label and the Google Play Data safety form, per SDK. **To be verified against each vendor's current docs before you submit** (the vendors change what they collect; the starter's code is the source of truth for what is sent). Sources were read on 2026-11-28; the RevenueCat, TelemetryDeck and Sentry answers were checked again on 2026-12-14, the identifier for vendor and the country at RevenueCat on 2026-12-25.
 
 The app never asks for App Tracking Transparency, never reads an advertising identifier, and never sends user content (notes, names, client data) to any service. Analytics properties are enums and numbers (`src/lib/analytics/events.ts`), crash reports are scrubbed (`src/lib/errors/scrub.ts`).
 
@@ -9,15 +9,15 @@ The app never asks for App Tracking Transparency, never reads an advertising ide
 | Data type | Collected | Linked to identity | Used for tracking | Purpose | Source |
 | --- | --- | --- | --- | --- | --- |
 | Purchases (purchase history) | Yes | No with anonymous RevenueCat ids; Yes if you log users in (auth module) | No | App functionality, Analytics | RevenueCat |
-| Identifiers, Device ID | Yes | No | No | Analytics | TelemetryDeck (hashed install id) |
+| Identifiers, Device ID | Yes | No | No | Analytics, App functionality | TelemetryDeck (hashed install id): Analytics. RevenueCat (the identifier for vendor, which iOS gives to all apps of one developer; not the advertising identifier): App functionality |
 | Usage data, Product interaction | Yes | No | No | Analytics | TelemetryDeck |
 | Diagnostics: crash data, performance data, other diagnostic data | Yes | No | No | App functionality | Sentry |
-| Location, Coarse location | Only if you skip the Sentry IP settings (below) | No | No | App functionality | Sentry (location derived from the IP address) |
+| Location, Coarse location | Yes | No | No | Analytics; add App functionality if you skip the Sentry IP settings (below) | RevenueCat (the country, read from the IP address): Analytics. Sentry (location derived from the IP address): App functionality |
 | Contact info, Email address | Only with auth on | Yes | No | App functionality | Supabase |
 | User content (cloud backups) | Only with auth on | Yes | No | App functionality | Supabase |
 | Identifiers, User ID | Only with auth on | Yes | No | App functionality | Supabase, RevenueCat (`logIn`) |
 
-"Data not collected" applies to everything else: location, contacts, health, financial info (payment details are handled by Apple), browsing history, sensitive info.
+"Data not collected" applies to everything else: precise location, contacts, health, financial info (payment details are handled by Apple), browsing history, sensitive info.
 
 ## Google Play: Data safety
 
@@ -34,7 +34,9 @@ The app never asks for App Tracking Transparency, never reads an advertising ide
 ### RevenueCat (`react-native-purchases` 11)
 - Collects purchase history; Apple's guidance from RevenueCat: Analytics and App Functionality purposes. Does not inherently track across apps and does not collect device diagnostics.
 - Linked to identity depends on the app user id. The starter uses anonymous ids until the auth module calls `logIn`; after that, answer Yes (user id).
-- Identifiers or contact info become relevant only if you add subscriber attributes such as email, or an advertising-id integration. The starter only sets `$telemetryDeckAppId` and `$telemetryDeckUserId` (a hash of a random install id).
+- Sends the identifier for vendor with every request, also for people who never buy (header `X-Apple-Device-Identifier` in `Sources/Networking/HTTPClient/HTTPClient.swift` of the iOS package 5.103.2): Device ID, App functionality. RevenueCat's page does not mention it.
+- Its page marks Coarse location as required (the country, read from the IP address): Analytics.
+- Contact info or an advertising identifier become relevant only if you add subscriber attributes such as email, or an advertising-id integration. The starter only sets `$telemetryDeckAppId` and `$telemetryDeckUserId` (a hash of a random install id).
 - Sources: revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy and .../google-platform-resources/google-plays-data-safety.
 
 ### TelemetryDeck (in-house client, API v3)
@@ -59,7 +61,7 @@ Once `app.easProjectId` is set, expo-updates asks `u.expo.dev` for updates at la
 ## What changes when modules are enabled
 - `features.auth`: adds Email, User ID and User content (backups) as collected and linked to identity; RevenueCat purchases become linked to identity; account deletion becomes mandatory (App Store 5.1.1(v), Google Play).
 - `features.remotePush`: adds the device push token (Identifiers, Device ID, App functionality, linked to the account) stored in Supabase.
-- `features.analytics: false` or `crashReporting: false`: remove the matching rows.
+- `features.analytics: false` or `crashReporting: false`: remove the matching rows. Device ID (App functionality) and Coarse location (Analytics) stay, because RevenueCat needs them on its own.
 - `privacy.consentMode: 'none'` removes the user's choice; keep the defaults off if you want to answer "optional" on Play.
 
 ## Privacy manifest (iOS)

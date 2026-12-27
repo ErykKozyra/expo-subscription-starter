@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `pn
 ### Fixed
 
 - A subscription renewed during a break of more than three days looked finished when the app was opened again: the old answer of RevenueCat came first. The app asks the server now before it believes that Pro is over, and without internet it keeps what the store said last. **Take this into your app too:** `mayBeRenewed` in `src/lib/purchases/revenuecat.ts` with the two places that use it, and `persist` in `src/lib/purchases/index.ts`.
+- The privacy page left out things that the app already does: RevenueCat receives the identifier for vendor, is contacted at every start and shows you totals, a mail from the app carries the version, device model, iOS version and language, and your web host and mail provider receive data too. It also named an age of 16 that the app never asks for. The label answers now include Device ID and Coarse location for RevenueCat. **Take this into your app too:** `legal/<language>/privacy.md`, and the first table in `docs/PRIVACY-LABELS.md`.
 
 ## [1.1.0] - 2026-12-22
 
