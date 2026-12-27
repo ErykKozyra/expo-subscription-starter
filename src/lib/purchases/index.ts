@@ -2,9 +2,11 @@
 // hooks. Screens never import react-native-purchases directly.
 import { Platform } from 'react-native';
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
 import { DEBUG_TOOLS, IS_E2E, env } from '@/config/env';
 import { useAppState, type AppState } from '@/lib/storage/app-state';
+import { persistStorage } from '@/lib/storage/mmkv';
 
 import { mockAdapter } from './mock';
 import { revenueCatAdapter, unconfiguredAdapter } from './revenuecat';
@@ -25,7 +27,16 @@ type SubscriptionState = {
   subscription: Subscription;
 };
 
-export const useSubscriptionStore = create<SubscriptionState>()(() => ({ status: 'loading', error: null, subscription: NO_SUBSCRIPTION }));
+/** The last certain answer is saved: a customer whose plan may have been renewed keeps Pro without internet, until the store says otherwise. */
+export const useSubscriptionStore = create<SubscriptionState>()(
+  persist((): SubscriptionState => ({ status: 'loading', error: null, subscription: NO_SUBSCRIPTION }), {
+    name: 'subscription',
+    version: 1,
+    storage: persistStorage,
+    migrate: (persisted) => persisted as Pick<SubscriptionState, 'subscription'>,
+    partialize: ({ subscription }) => ({ subscription }),
+  }),
+);
 
 const TIMEOUT_MS = 10_000;
 

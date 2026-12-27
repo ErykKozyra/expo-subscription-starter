@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `pn
 
 ### Fixed
 
-- A subscription renewed during a break of more than three days looked finished when the app was opened again: the old answer of RevenueCat came first. The app asks the server now before it believes that Pro is over. **Take this into your app too:** `mayBeRenewed` in `src/lib/purchases/revenuecat.ts` and the two places that use it.
+- A subscription renewed during a break of more than three days looked finished when the app was opened again: the old answer of RevenueCat came first. The app asks the server now before it believes that Pro is over, and without internet it keeps what the store said last. **Take this into your app too:** `mayBeRenewed` in `src/lib/purchases/revenuecat.ts` with the two places that use it, and `persist` in `src/lib/purchases/index.ts`.
 
 ## [1.1.0] - 2026-12-22
 
