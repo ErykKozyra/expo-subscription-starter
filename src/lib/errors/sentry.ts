@@ -5,6 +5,7 @@ import * as Sentry from '@sentry/react-native';
 import { app } from '@/config/app';
 import { env, isConfigured } from '@/config/env';
 import { resolveConsent } from '@/features/privacy/consent';
+import { useAge } from '@/lib/age';
 import { currentLanguage, i18n } from '@/lib/i18n';
 import { usePreferences } from '@/lib/storage/preferences';
 
@@ -49,6 +50,9 @@ export function startCrashReporting() {
   apply();
   usePreferences.subscribe((state, prev) => {
     if (state.crashReportsEnabled !== prev.crashReportsEnabled || state.consentAnswered !== prev.consentAnswered) apply();
+  });
+  useAge.subscribe((age, prev) => {
+    if (age.group !== prev.group) apply();
   });
   i18n.on('languageChanged', (language: string) => {
     if (running) Sentry.setTag('app.language', language);

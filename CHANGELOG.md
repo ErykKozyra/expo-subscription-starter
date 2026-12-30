@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `pn
 
 ## [Unreleased]
 
+### Added
+
+- The app asks the iPhone for the age range of the user where a law requires it (Declared Age Range, `src/lib/age/`), and nowhere else. The range is never stored or sent. For somebody under 13 there is no statistics, no crash reports, no paywall that opens by itself and no rating prompt; buying and restoring work. **Take this into your app too:** `src/lib/age/`, `src/features/access/`, `src/features/privacy/`, `src/lib/{analytics,errors,review}/`, `src/app/_layout.tsx`, the entitlement in `app.config.ts`, the "Children" chapter in `legal/` and `ageAssurance` in `store/en/listing.json`.
+
 ### Fixed
 
 - A subscription renewed during a break of more than three days looked finished when the app was opened again: the old answer of RevenueCat came first. The app asks the server now before it believes that Pro is over, and without internet it keeps what the store said last. **Take this into your app too:** `mayBeRenewed` in `src/lib/purchases/revenuecat.ts` with the two places that use it, and `persist` in `src/lib/purchases/index.ts`.

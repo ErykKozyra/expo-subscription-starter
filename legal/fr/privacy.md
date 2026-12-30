@@ -168,7 +168,16 @@ Non. Vous n'avez à nous fournir aucune donnée personnelle pour utiliser l'appl
 
 ## Enfants
 
-L'application ne s'adresse pas aux enfants. Elle ne demande son âge à personne, et nous ne traitons pas sciemment de données personnelles d'enfants.
+L'application ne s'adresse pas aux enfants. Elle ne demande sa date de naissance à personne.
+
+Dans certaines régions, par exemple au Texas et en Californie, la loi nous impose de vérifier la tranche d'âge de la personne qui utilise l'application. L'application ne la demande à l'iPhone que dans ces régions. L'iPhone donne uniquement la tranche d'âge liée au compte Apple, par exemple « moins de 13 ans », et jamais la date de naissance. Dans certains pays, il vous demande d'abord s'il peut partager la tranche d'âge. L'application ne l'utilise que pour respecter ces lois, ne l'enregistre pas et ne nous l'envoie pas.
+
+{{#if privacySwitches}}
+Si l'iPhone indique que cette personne a moins de 13 ans, l'application ne pose aucune question sur les statistiques d'utilisation et les rapports de plantage et n'envoie ni les unes ni les autres. Elle n'ouvre pas non plus d'elle-même l'offre d'abonnement et ne demande pas de note. Au sujet de cette personne, les entreprises citées dans cette politique ne reçoivent que les autres données décrites plus haut. Au-delà, nous ne collectons sciemment aucune donnée sur des enfants de moins de 13 ans.
+{{/if}}
+{{#if !privacySwitches}}
+Si l'iPhone indique que cette personne a moins de 13 ans, l'application n'ouvre pas d'elle-même l'offre {{appName}} Pro et ne demande pas de note. Au sujet de cette personne, les entreprises citées dans cette politique ne reçoivent que ce qui est décrit plus haut. Au-delà, nous ne collectons sciemment aucune donnée sur des enfants de moins de 13 ans.
+{{/if}}
 
 ## Utilisateurs hors de l'UE
 

@@ -94,6 +94,7 @@ It renames the app everywhere, removes the website and other files of the starte
 | Consent, analytics (TelemetryDeck) and crash reports (Sentry) | `src/features/privacy/`, `src/lib/analytics/`, `src/lib/errors/` | `consent.test.ts`, `telemetrydeck.test.ts`, `scrub.test.ts` |
 | Local notifications and trial reminder | `src/lib/notifications/`, `src/features/reminders/` | `queue.test.ts`, `trial-reminder.test.ts`, `tests/trial-reminder.e2e.ts` |
 | Review prompt | `src/lib/review/` | `review.test.ts` |
+| Age range where a law asks for it (Declared Age Range) | `src/lib/age/` | `age.test.ts`, `child.test.tsx` |
 | Colors | `src/theme/tokens.ts` | `src/theme/__tests__/contrast.test.ts` (text at least 4.5:1) |
 | Rename script | `scripts/app-rename.ts` | `scripts/__tests__/rename.test.ts` |
 | Optional auth and cloud backup (Supabase) | `src/modules/auth/`, `supabase/` | `src/modules/auth/__tests__/`, `supabase/tests/auth_module_rls_test.sql` |

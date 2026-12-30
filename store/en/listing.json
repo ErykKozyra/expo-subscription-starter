@@ -14,7 +14,7 @@
       "subtitle": "Organise your day, privately"
     }
   },
-  "reviewNotes": "The app is free to use with limits. A paywall that can be closed appears once after onboarding, and Settings, Upgrade to Pro opens it again. Purchase any plan with the sandbox account to unlock all features. The yearly plan has a free trial. No login is required.",
+  "reviewNotes": "The app is free to use with limits. A paywall that can be closed appears once after onboarding, and Settings, Upgrade to Pro opens it again. Purchase any plan with the sandbox account to unlock all features. The yearly plan has a free trial. No login is required. Where isEligibleForAgeFeatures is true, the app reads the age range from iOS (Declared Age Range API). Elsewhere nothing is asked. The range is not stored or sent.",
   "ageRating": {
     "alcoholTobaccoOrDrugUseOrReferences": "NONE",
     "contests": "NONE",
@@ -32,7 +32,7 @@
     "unrestrictedWebAccess": false,
     "kidsAgeBand": null,
     "advertising": false,
-    "ageAssurance": false,
+    "ageAssurance": true,
     "gunsOrOtherWeapons": "NONE",
     "healthOrWellnessTopics": false,
     "lootBox": false,

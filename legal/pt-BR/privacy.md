@@ -174,7 +174,16 @@ Não. Você não precisa nos dar nenhum dado pessoal para usar o app. Sem os dad
 
 ## Crianças
 
-O app não é direcionado a crianças. Ele não pergunta a idade a ninguém, e não tratamos de forma consciente dados pessoais de crianças.
+O app não é direcionado a crianças. Ele não pergunta a data de nascimento a ninguém.
+
+Em alguns lugares, como no Texas e na Califórnia, a lei nos obriga a verificar a faixa etária de quem usa o app. Só nesses lugares o app pede essa informação ao iPhone. O iPhone informa apenas a faixa etária da Conta Apple, por exemplo “menos de 13 anos”, e nunca a data de nascimento. Em alguns países, ele pergunta antes se pode compartilhar a faixa etária. O app a usa só para cumprir essas leis, não a salva e não a envia para nós.
+
+{{#if privacySwitches}}
+Se o iPhone informar que essa pessoa tem menos de 13 anos, o app não pergunta sobre estatísticas de uso e relatórios de falhas e não os envia. Também não abre sozinho a oferta de assinatura e não pede avaliação. Nesse caso, as empresas citadas nesta política recebem só os outros dados descritos acima. Fora isso, não coletamos conscientemente dados de menores de 13 anos.
+{{/if}}
+{{#if !privacySwitches}}
+Se o iPhone informar que essa pessoa tem menos de 13 anos, o app não abre sozinho a oferta do {{appName}} Pro e não pede avaliação. Nesse caso, as empresas citadas nesta política recebem só o que está descrito acima. Fora isso, não coletamos conscientemente dados de menores de 13 anos.
+{{/if}}
 
 ## Alterações
 

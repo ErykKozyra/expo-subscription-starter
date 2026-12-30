@@ -16,3 +16,6 @@ jest.mock('react-native-mmkv', () => ({
     };
   },
 }));
+
+// A phone in a place without a law about the age. A test about the age brings its own.
+jest.mock('expo-age-range', () => ({ isEligibleForAgeFeaturesAsync: () => Promise.resolve(false) }));

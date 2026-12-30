@@ -1,6 +1,6 @@
 import { evaluateGate, type GateInput } from '../gate';
 
-const base: GateInput = { consentNeeded: false, mode: 'hard', onboardingCompleted: true, paywallDismissed: false, active: false, status: 'ready' };
+const base: GateInput = { consentNeeded: false, mode: 'hard', onboardingCompleted: true, paywallDismissed: false, child: false, active: false, status: 'ready' };
 const gate = (patch: Partial<GateInput>) => evaluateGate({ ...base, ...patch });
 
 describe('every mode', () => {
@@ -18,6 +18,11 @@ describe('every mode', () => {
   test('soft shows the paywall once', () => {
     expect(gate({ mode: 'soft' })).toBe('paywall');
     expect(gate({ mode: 'soft', paywallDismissed: true })).toBe('home');
+  });
+  test('a child gets no paywall that opens by itself, except where nothing works without it', () => {
+    expect(gate({ mode: 'soft', child: true })).toBe('home');
+    expect(gate({ mode: 'soft', child: true, onboardingCompleted: false })).toBe('onboarding');
+    expect(gate({ mode: 'hard', child: true })).toBe('paywall');
   });
 });
 

@@ -12,11 +12,12 @@ import { DEBUG_TOOLS, IS_DEMO_DATA } from '@/config/env';
 import { seedDemoData } from '@/db/demo';
 import { useDatabaseStudio } from '@/db/studio';
 import { useDatabaseMigrations } from '@/db/migrate';
-import { useAccessGate } from '@/features/access/use-access-gate';
+import { useAccessGate, waitForAge } from '@/features/access/use-access-gate';
 import { afterConsent } from '@/features/privacy/consent';
 import { ErrorFallback } from '@/features/errors/ErrorFallback';
 import { MigrationErrorScreen } from '@/features/errors/MigrationErrorScreen';
 import { startTrialReminder } from '@/features/reminders/trial-reminder';
+import { startAge } from '@/lib/age/tester';
 import { analytics } from '@/lib/analytics';
 import { startAnalytics } from '@/lib/analytics/setup';
 import { startCrashReporting } from '@/lib/errors/sentry';
@@ -31,8 +32,7 @@ void SplashScreen.preventAutoHideAsync();
 
 // Stores hydrate synchronously from MMKV, so i18n starts in the saved language.
 initI18n(usePreferences.getState().language, useAppState.getState().pseudoLocale);
-// Analytics and Sentry start only with consent (optIn mode waits for the consent screen).
-startCrashReporting();
+startAge();
 // Purchases subscribe to the consent answer first, so they are configured before analytics sets attributes.
 afterConsent(startPurchases);
 // The account module follows purchases, so logIn finds RevenueCat configured. Required lazily: with auth off its
@@ -41,10 +41,15 @@ afterConsent(startPurchases);
 if (features.auth) afterConsent(() => (require('@/modules/auth') as typeof import('@/modules/auth')).startAuth());
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy require: the module's code must not run while its flag is off
 if (features.remotePush) afterConsent(() => (require('@/modules/push') as typeof import('@/modules/push')).startPush());
-startAnalytics();
 startNotifications();
 startTrialReminder();
-analytics.track('app_open');
+// The splash stays until the phone has said whether a child uses the app: a fraction of a second, three at most. Analytics
+// and Sentry start only with consent (optIn mode waits for the consent screen), and never for a child.
+void waitForAge().then(() => {
+  startCrashReporting();
+  startAnalytics();
+  analytics.track('app_open');
+});
 
 function RootLayout() {
   useDatabaseStudio();

@@ -168,7 +168,16 @@ Nie. Do korzystania z aplikacji nie musisz podawać nam żadnych danych osobowyc
 
 ## Dzieci
 
-Aplikacja nie jest skierowana do dzieci. Nikogo nie pyta o wiek, a my świadomie nie przetwarzamy danych osobowych dzieci.
+Aplikacja nie jest skierowana do dzieci. Nikogo nie pyta o datę urodzenia.
+
+W niektórych miejscach, na przykład w Teksasie i Kalifornii, prawo każe nam sprawdzić przedział wiekowy osoby, która używa aplikacji. Tylko tam aplikacja pyta o niego iPhone'a. iPhone podaje sam przedział z konta Apple, na przykład „poniżej 13 lat”, i nigdy nie podaje daty urodzenia. W niektórych krajach najpierw pyta Cię, czy może go udostępnić. Aplikacja używa przedziału tylko po to, żeby spełnić te przepisy, nie zapisuje go i nie wysyła go do nas.
+
+{{#if privacySwitches}}
+Gdy iPhone poda, że ta osoba ma mniej niż 13 lat, aplikacja nie pyta o statystyki użycia ani raporty o awariach i ich nie wysyła. Nie otwiera też sama oferty subskrypcji i nie prosi o ocenę. Firmy wymienione w tej polityce dostają wtedy tylko pozostałe dane opisane wyżej. Żadnych innych danych o dzieciach poniżej 13 lat świadomie nie zbieramy.
+{{/if}}
+{{#if !privacySwitches}}
+Gdy iPhone poda, że ta osoba ma mniej niż 13 lat, aplikacja nie otwiera sama oferty {{appName}} Pro i nie prosi o ocenę. Firmy wymienione w tej polityce dostają wtedy tylko to, co jest opisane wyżej. Żadnych innych danych o dzieciach poniżej 13 lat świadomie nie zbieramy.
+{{/if}}
 
 ## Użytkownicy spoza UE
 

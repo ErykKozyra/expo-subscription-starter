@@ -1,4 +1,7 @@
-import { consentNeeded, resolveConsent } from '../consent';
+import { useAge } from '@/lib/age';
+import { usePreferences } from '@/lib/storage/preferences';
+
+import { afterConsent, consentNeeded, resolveConsent } from '../consent';
 
 const unanswered = { analyticsEnabled: null, crashReportsEnabled: null, consentAnswered: false };
 
@@ -31,5 +34,27 @@ describe('consentNeeded', () => {
     expect(consentNeeded({ ...unanswered, consentAnswered: true }, 'optIn', false)).toBe(false);
     expect(consentNeeded(unanswered, 'optOut', false)).toBe(false);
     expect(consentNeeded(unanswered, 'optIn', true)).toBe(false);
+  });
+});
+
+describe('a child', () => {
+  const yes = { analyticsEnabled: true, crashReportsEnabled: true, consentAnswered: true };
+  afterEach(() => useAge.setState({ group: 'unknown', quiet: false }));
+
+  it('is never asked and sends nothing, also after an earlier yes', () => {
+    useAge.setState({ group: 'child', quiet: true });
+    expect(consentNeeded(unanswered, 'optIn', false)).toBe(false);
+    for (const mode of ['optIn', 'optOut', 'none'] as const) expect(resolveConsent(yes, mode, false)).toEqual({ analytics: false, crashReports: false });
+  });
+
+  it('still gets purchases and restore, once, although nobody answers the question', () => {
+    const start = jest.fn();
+    afterConsent(start);
+    expect(start).not.toHaveBeenCalled();
+    useAge.setState({ group: 'teen', quiet: false });
+    expect(start).not.toHaveBeenCalled();
+    useAge.setState({ group: 'child', quiet: true });
+    usePreferences.getState().set({ consentAnswered: true });
+    expect(start).toHaveBeenCalledTimes(1);
   });
 });

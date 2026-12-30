@@ -9,6 +9,7 @@ import { Icon } from '@/components/ui/icon';
 import { Progress } from '@/components/ui/progress';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
+import { askAge } from '@/features/access/use-access-gate';
 import { analytics } from '@/lib/analytics';
 import { haptics } from '@/lib/haptics';
 import { requestNotificationPermission } from '@/lib/notifications';
@@ -19,8 +20,9 @@ import { onboardingSteps } from './steps';
 
 const content = onboardingSteps.filter((s) => s.kind !== 'paywall');
 
-function finish() {
+async function finish() {
   analytics.track('onboarding_completed');
+  await askAge();
   // The access gate takes over: paywall (onboarding placement) or home.
   useAppState.getState().set({ onboardingCompleted: true });
 }
@@ -33,7 +35,7 @@ export function OnboardingScreen() {
 
   useEffect(() => {
     if (step) analytics.track('onboarding_step_viewed', { step: step.id, index });
-    else finish();
+    else void finish();
   }, [index, step]);
 
   if (!step) return null;

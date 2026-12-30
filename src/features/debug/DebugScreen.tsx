@@ -26,6 +26,7 @@ import { resources } from '@/locales/resources';
 import { useAppState } from '@/lib/storage/app-state';
 import { usePreferences } from '@/lib/storage/preferences';
 
+import { AgeDebugSection } from './AgeDebugSection';
 import { PurchasesDebugSection } from './PurchasesDebugSection';
 import { debugSections } from './sections';
 
@@ -69,6 +70,7 @@ export function DebugScreen() {
       </Card>
 
       <PurchasesDebugSection />
+      <AgeDebugSection />
       {debugSections.map((Section, i) => (
         <Section key={i} />
       ))}

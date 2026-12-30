@@ -168,7 +168,16 @@ No. You do not need to give us any personal data to use the app. Without the pur
 
 ## Children
 
-The app is not directed at children. It asks nobody for their age, and we do not knowingly process personal data of children.
+The app is not directed at children. It asks nobody for a date of birth.
+
+In some places, such as Texas and California, the law tells us to check the age range of the person using the app. Only there does the app ask the iPhone for it. The iPhone gives just the range that belongs to the Apple Account, for example “under 13”, and never the date of birth. In some countries it first asks you whether it may share the range. The app uses the range only to follow these laws, does not store it and does not send it to us.
+
+{{#if privacySwitches}}
+If the iPhone says that this person is under 13, the app does not ask about usage statistics and crash reports and sends neither. It also does not open the subscription offer by itself and does not ask for a rating. About such a person, the companies named in this policy receive only the other data described above. Beyond that, we do not knowingly collect data about children under 13.
+{{/if}}
+{{#if !privacySwitches}}
+If the iPhone says that this person is under 13, the app does not open the offer of {{appName}} Pro by itself and does not ask for a rating. About such a person, the companies named in this policy receive only what is described above. Beyond that, we do not knowingly collect data about children under 13.
+{{/if}}
 
 ## Users outside the EU
 

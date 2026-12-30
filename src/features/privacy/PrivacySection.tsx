@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { SettingsSection, SettingsSwitch } from '@/components/system/settings-form';
 import { app, features } from '@/config/app';
+import { useAge } from '@/lib/age';
 import { usePreferences } from '@/lib/storage/preferences';
 
 import { resolveConsent } from './consent';
@@ -9,7 +10,8 @@ import { resolveConsent } from './consent';
 export function PrivacySection() {
   const { t } = useTranslation();
   const prefs = usePreferences();
-  if (app.privacy.consentMode === 'none' || (!features.analytics && !features.crashReporting)) return null;
+  const child = useAge((age) => age.group === 'child');
+  if (child || app.privacy.consentMode === 'none' || (!features.analytics && !features.crashReporting)) return null;
   // Shows what the user chose (or the mode's default), not the E2E override.
   const consent = resolveConsent(prefs, app.privacy.consentMode, false);
   return (

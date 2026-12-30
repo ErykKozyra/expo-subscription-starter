@@ -235,3 +235,7 @@ What changed after the first apps were built from 1.0, and why.
 - **"Apple Account"** replaces "Apple ID" in the app, the store texts and the legal pages, with Apple's own name in each language.
 - **A failed migration is reported to Sentry and can be tried again.** A full disk is enough to cause one, and 1.0 only offered export and support.
 - **The website workflow runs only in the starter's own repository.** `app:rename` changes the icon, which started the workflow in every app made from the template.
+
+## Age range (2026-12-30)
+
+- **The age comes only from the iPhone, and only where Apple says a law applies** (`src/lib/age`). No question of our own, nothing stored, nothing sent: the fewer places know the age, the less there is to protect. The first screen waits for the answer for a moment, but never longer than the limit in the module, and an answer that comes later is still followed. iOS may show its own sheet, so it is asked for after the introduction, before the paywall. A child gets no statistics, crash reports, automatic paywall or rating prompt. `playAs` in the debug screen shows the app as a child, a teenager or an adult.

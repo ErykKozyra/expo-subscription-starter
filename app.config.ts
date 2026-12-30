@@ -87,6 +87,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         tinted: './assets/images/icon-tinted.png',
       },
       usesAppleSignIn: features.auth,
+      // src/lib/age: the age range that iOS knows, where a law asks for it.
+      entitlements: { 'com.apple.developer.declared-age-range': true },
       infoPlist: {
         ...permissionTexts('en'),
         CFBundleAllowMixedLocalizations: true,

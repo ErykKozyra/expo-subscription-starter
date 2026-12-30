@@ -4,6 +4,7 @@ import * as StoreReview from 'expo-store-review';
 
 import { app } from '@/config/app';
 import { IS_E2E } from '@/config/env';
+import { useAge } from '@/lib/age';
 import { analytics } from '@/lib/analytics';
 import { isFirstSession, useAppState } from '@/lib/storage/app-state';
 
@@ -22,7 +23,7 @@ export function shouldRequestReview(
 export async function maybeRequestReview(): Promise<void> {
   const state = useAppState.getState();
   const now = Date.now();
-  if (IS_E2E || !shouldRequestReview({ ...state, firstSession: isFirstSession }, now)) return;
+  if (IS_E2E || useAge.getState().group === 'child' || !shouldRequestReview({ ...state, firstSession: isFirstSession }, now)) return;
   if (!(await StoreReview.isAvailableAsync())) return;
   state.set({ lastReviewRequestAt: now });
   analytics.track('review_prompt_requested');

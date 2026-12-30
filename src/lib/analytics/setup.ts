@@ -3,7 +3,8 @@
 import { getLocales } from 'expo-localization';
 
 import { env, isConfigured } from '@/config/env';
-import { resolveConsent } from '@/features/privacy/consent';
+import { isChild, resolveConsent } from '@/features/privacy/consent';
+import { useAge } from '@/lib/age';
 import { currentLanguage } from '@/lib/i18n';
 import { purchases } from '@/lib/purchases';
 import { usePreferences } from '@/lib/storage/preferences';
@@ -36,8 +37,9 @@ function apply() {
   }
   // Not allowed (opted out, optIn unanswered, no app id): nothing stays queued to be sent later.
   clearTelemetryQueue();
-  if (telemetryDeck) {
-    telemetryDeck.dispose();
+  // A child on a phone where the statistics were on before: RevenueCat still knows their id.
+  if (telemetryDeck || (isChild() && resolveConsent(usePreferences.getState(), undefined, undefined, undefined, false).analytics)) {
+    telemetryDeck?.dispose();
     telemetryDeck = null;
     purchases.setAttributes({ $telemetryDeckAppId: null, $telemetryDeckUserId: null });
   }
@@ -52,5 +54,8 @@ export function startAnalytics() {
   apply();
   usePreferences.subscribe((state, prev) => {
     if (state.analyticsEnabled !== prev.analyticsEnabled || state.consentAnswered !== prev.consentAnswered) apply();
+  });
+  useAge.subscribe((age, prev) => {
+    if (age.group !== prev.group) apply();
   });
 }

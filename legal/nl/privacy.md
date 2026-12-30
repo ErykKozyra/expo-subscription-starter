@@ -168,7 +168,16 @@ Nee. Om de app te gebruiken, hoef je ons geen persoonsgegevens te geven. Zonder 
 
 ## Kinderen
 
-De app is niet gericht op kinderen. De app vraagt niemand naar de leeftijd en we verwerken niet bewust persoonsgegevens van kinderen.
+De app is niet gericht op kinderen. De app vraagt niemand naar de geboortedatum.
+
+In sommige regio's, bijvoorbeeld in Texas en Californië, moeten we van de wet de leeftijdsgroep controleren van degene die de app gebruikt. Alleen daar vraagt de app de leeftijdsgroep op bij de iPhone. De iPhone geeft alleen de groep door die bij het Apple Account hoort, bijvoorbeeld ‘jonger dan 13’, en nooit de geboortedatum. In sommige landen vraagt de iPhone je eerst of de leeftijdsgroep gedeeld mag worden. De app gebruikt die alleen om aan deze wetten te voldoen, slaat die niet op en stuurt die niet naar ons.
+
+{{#if privacySwitches}}
+Geeft de iPhone aan dat deze persoon jonger is dan 13, dan vraagt de app niet naar gebruiksstatistieken en crashrapporten en verstuurt de app die ook niet. De app opent het abonnementsaanbod ook niet uit zichzelf en vraagt niet om een beoordeling. De in dit beleid genoemde bedrijven krijgen dan alleen de andere gegevens die hierboven beschreven staan. Verder verzamelen we niet bewust gegevens over kinderen jonger dan 13.
+{{/if}}
+{{#if !privacySwitches}}
+Geeft de iPhone aan dat deze persoon jonger is dan 13, dan opent de app het aanbod van {{appName}} Pro niet uit zichzelf en vraagt de app niet om een beoordeling. De in dit beleid genoemde bedrijven krijgen dan alleen wat hierboven beschreven staat. Verder verzamelen we niet bewust gegevens over kinderen jonger dan 13.
+{{/if}}
 
 ## Gebruikers buiten de EU
 

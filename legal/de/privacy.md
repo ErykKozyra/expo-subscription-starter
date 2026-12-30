@@ -168,7 +168,16 @@ Nein. Um die App zu nutzen, musst du uns keine personenbezogenen Daten geben. Oh
 
 ## Kinder
 
-Die App richtet sich nicht an Kinder. Sie fragt niemanden nach dem Alter, und wir verarbeiten nicht wissentlich personenbezogene Daten von Kindern.
+Die App richtet sich nicht an Kinder. Sie fragt niemanden nach dem Geburtsdatum.
+
+In manchen Regionen, zum Beispiel in Texas und Kalifornien, schreibt uns das Gesetz vor, die Altersgruppe der Person zu prüfen, die die App nutzt. Nur dort fragt die App das iPhone danach. Das iPhone nennt nur die Altersgruppe, die zum Apple Account gehört, zum Beispiel „unter 13“, und nie das Geburtsdatum. In manchen Ländern fragt es dich vorher, ob es sie teilen darf. Die App nutzt die Altersgruppe nur, um diese Gesetze einzuhalten, speichert sie nicht und sendet sie nicht an uns.
+
+{{#if privacySwitches}}
+Gibt das iPhone an, dass diese Person unter 13 ist, fragt die App nicht nach Nutzungsstatistik und Absturzberichten und sendet beides nicht. Sie öffnet auch das Abo-Angebot nicht von selbst und bittet nicht um eine Bewertung. Die in dieser Erklärung genannten Unternehmen erhalten dann nur die übrigen oben beschriebenen Daten. Darüber hinaus erheben wir wissentlich keine Daten über Kinder unter 13.
+{{/if}}
+{{#if !privacySwitches}}
+Gibt das iPhone an, dass diese Person unter 13 ist, öffnet die App das Angebot von {{appName}} Pro nicht von selbst und bittet nicht um eine Bewertung. Die in dieser Erklärung genannten Unternehmen erhalten dann nur das, was oben beschrieben ist. Darüber hinaus erheben wir wissentlich keine Daten über Kinder unter 13.
+{{/if}}
 
 ## Nutzer außerhalb der EU
 

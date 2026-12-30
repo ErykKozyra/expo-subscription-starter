@@ -168,7 +168,16 @@ No. Per usare l'app non devi fornirci alcun dato personale. Senza i dati di acqu
 
 ## Minori
 
-L'app non è rivolta ai minori. Non chiede l'età a nessuno e non trattiamo consapevolmente dati personali di minori.
+L'app non è rivolta ai minori. Non chiede la data di nascita a nessuno.
+
+In alcuni luoghi, per esempio in Texas e in California, la legge ci impone di verificare la fascia d'età di chi usa l'app. Solo lì l'app la chiede all'iPhone. L'iPhone comunica soltanto la fascia d'età legata all'Apple Account, per esempio “meno di 13 anni”, e mai la data di nascita. In alcuni Paesi ti chiede prima se può condividere la fascia d'età. L'app la usa solo per rispettare queste leggi, non la salva e non ce la invia.
+
+{{#if privacySwitches}}
+Se l'iPhone indica che questa persona ha meno di 13 anni, l'app non chiede nulla su statistiche di utilizzo e rapporti sugli arresti anomali e non li invia. Inoltre non apre da sola l'offerta di abbonamento e non chiede una valutazione. In questo caso le aziende indicate in questa informativa ricevono solo gli altri dati descritti sopra. Oltre a questo, non raccogliamo consapevolmente dati di minori di 13 anni.
+{{/if}}
+{{#if !privacySwitches}}
+Se l'iPhone indica che questa persona ha meno di 13 anni, l'app non apre da sola l'offerta di {{appName}} Pro e non chiede una valutazione. In questo caso le aziende indicate in questa informativa ricevono solo ciò che è descritto sopra. Oltre a questo, non raccogliamo consapevolmente dati di minori di 13 anni.
+{{/if}}
 
 ## Utenti fuori dall'UE
 

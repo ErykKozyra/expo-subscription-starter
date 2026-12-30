@@ -43,7 +43,8 @@ The pages in `legal/<language>/` (privacy, business information, account deletio
 | Automated decisions and profiling | GDPR Art. 13(2)(f), Art. 22 | the same section (there are none) |
 | Clear and plain language; answer within one month | GDPR Art. 12(1), 12(3) | whole page; "Your rights" |
 | Right to object, shown clearly and separately | GDPR Art. 21(1) and 21(4) | bold "Right to object" paragraph |
-| Children's consent age (16, or down to 13 by national law) | GDPR Art. 8 | "Children" (not directed at children, nobody is asked for an age; the page names no age, because the limit differs by country) |
+| Children's consent age (16, or down to 13 by national law) | GDPR Art. 8 | "Children" (not directed at children, nobody is asked for a date of birth) |
+| Age range in the app: Texas, Utah, Louisiana, California and the countries Apple adds | [Apple, Declared Age Range](https://developer.apple.com/documentation/declaredagerange) | "Children": the app asks the iPhone only where Apple says a law applies (`src/lib/age`), and says what changes for somebody under 13 |
 | Consent before storing or reading information on the device, unless strictly necessary | [ePrivacy Directive Art. 5(3)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02002L0058-20091219), Germany [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html) | usage statistics and crash reports; see "Consent modes" below |
 | SDKs that make the device send stored information, and unique identifiers, are within Art. 5(3) | [EDPB Guidelines 2/2023 v2](https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2023/guidelines-22023-technical-scope-art-53-eprivacy_en), paras. 33, 34 and 63 | see "Consent modes" |
 | First-party analytics are not exempt from consent | [WP29 Opinion 04/2012](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2012/wp194_en.pdf), section 4.3 | see "Consent modes" |
@@ -105,7 +106,7 @@ Italy: the pages show the VAT number (Partita IVA) through `vatId`. The rule tha
 
 - A business established outside the EU. You need your own home-country rules and an EU representative (GDPR Art. 27); the `representative` field only prints the name.
 - Android and Google Play: other seller, refunds, data safety form and policies.
-- Apps for children or in the Kids category, and any app that asks for age or parental consent.
+- Apps for children or in the Kids category, and any app that asks for a date of birth or for the consent of a parent itself. The template reads only the age range the iPhone declares.
 - Special categories of data (health, biometrics, religion and the other Art. 9 GDPR types) and data about criminal convictions.
 - Advertising, App Tracking Transparency, tracking SDKs, selling or sharing data.
 - Your own terms of use. The default Terms link is Apple's standard EULA. A Polish service provider must also publish its own terms of service (regulamin, [UŚUDE Art. 8](https://eli.gov.pl/api/acts/DU/2024/1513/text.html)); put them in `legal/<language>/terms.md`.
