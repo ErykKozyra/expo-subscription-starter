@@ -39,4 +39,6 @@ const devTarget = {
 export default {
   targets: [...languageTargets, devTarget],
   workers: 1,
+  // The first screen waits for the phone's answer about the age. A phone needs a moment, a simulator up to three seconds.
+  assertionTimeout: 15_000,
 } satisfies E2EConfig;
